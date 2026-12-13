@@ -1,0 +1,106 @@
+import json
+import os
+from pathlib import Path
+import sqlite3
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'skills/organizar-computador'))
+sys.path.insert(0, str(ROOT / 'scripts'))
+import organizar as org
+import colecao
+
+
+class Collection(unittest.TestCase):
+    def test_distribution(self):
+        colecao.run('validar')
+
+    def test_portable(self):
+        for folder in ('skills', 'fluxos'):
+            for file in (ROOT / folder).glob('*/SKILL.md'):
+                self.assertNotRegex(file.read_text(encoding='utf-8').lower(),
+                                    r'claude|chatgpt|gemini|copilot|codex|anthropic|95%')
+
+    def test_sequence(self):
+        s = (ROOT / 'fluxos/novo-projeto/SKILL.md').read_text(encoding='utf-8')
+        self.assertEqual(s.count('**Pesquisar**'), 1)
+        self.assertLess(s.index('Pesquisar'), s.index('Especificar'))
+
+    def test_scenarios(self):
+        cases = json.loads((ROOT / 'tests/cenarios.json').read_bytes())
+        self.assertEqual(set(cases), {f.parent.name for f in (ROOT/'skills').glob('*/SKILL.md')})
+        for pair in cases.values():
+            self.assertFalse(set(pair['sim']) & set(pair['nao']))
+
+
+class Organizer(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.db = sqlite3.connect(':memory:')
+        self.addCleanup(self.db.close)
+        self.a = self.root / 'ação.txt'
+        self.a.write_bytes(b'abc')
+        self.b = self.root / 'pasta/b'
+        self.item = dict(origem=self.a.name, destino='pasta/b', classe='texto')
+        self.data = org.plan(self.root, [self.item])
+
+    def apply(self, undo=False):
+        org.execute(self.root, self.data, self.db, undo)
+
+    def test_roundtrip(self):
+        self.assertFalse(self.b.exists())
+        self.apply()
+        self.apply()
+        self.assertFalse(self.a.exists())
+        self.apply(True)
+        self.assertEqual(self.a.read_bytes(), b'abc')
+        self.assertFalse(self.b.exists())
+
+    def test_changed_source(self):
+        stamp = self.a.stat().st_mtime_ns
+        self.a.write_bytes(b'xyz')
+        os.utime(self.a, ns=(stamp, stamp))
+        with self.assertRaises(ValueError):
+            self.apply()
+
+    def test_changed_destination(self):
+        self.apply()
+        self.b.write_bytes(b'new')
+        with self.assertRaises(ValueError):
+            self.apply(True)
+        self.assertEqual(self.b.read_bytes(), b'new')
+
+    def test_collision(self):
+        self.apply()
+        self.a.write_bytes(b'new')
+        with self.assertRaises(ValueError):
+            self.apply(True)
+        self.assertEqual(self.a.read_bytes(), b'new')
+        self.assertTrue(self.b.exists())
+
+    def test_escape(self):
+        for name in ['../escape', '/outside', '.git/config', '_registro-organizacao/x']:
+            with self.assertRaises(ValueError):
+                org.path(self.root, name)
+
+    def test_interrupted(self):
+        with patch.object(Path, 'unlink', side_effect=OSError):
+            with self.assertRaises(OSError):
+                self.apply()
+        self.assertTrue(self.a.samefile(self.b))
+        self.apply()
+        self.apply(True)
+        self.assertEqual(self.a.read_bytes(), b'abc')
+
+    def test_no_approval(self):
+        plan = self.root / 'plan.json'
+        plan.write_text(json.dumps(self.data))
+        with patch.object(sys, 'argv', ['org', 'mover', str(self.root), str(plan)]):
+            with self.assertRaises(ValueError):
+                org.main()
+        self.assertTrue(self.a.exists())

@@ -10,8 +10,8 @@
     {
       "name": "metodo-ia",
       "source": "./plugin",
-      "description": "Método completo para trabalhar com IA: 8 skills, 4 comandos (/novo-projeto, /retomar, /salvar-memoria, /organizar-pasta) e o agente revisor.",
-      "version": "1.0.4",
+      "description": "Método completo para trabalhar com IA: 10 skills, 4 comandos (/novo-projeto, /retomar, /salvar-memoria, /organizar-pasta) e o agente revisor.",
+      "version": "1.1.0",
       "license": "CC-BY-NC-SA-4.0"
     }
   ]

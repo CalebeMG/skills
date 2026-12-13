@@ -1,11 +1,12 @@
 ---
 name: projeto-sdd
-description: Use ao começar um projeto novo, ao adotar SDD numa pasta existente ou quando perguntarem em que fase o projeto está: cria a estrutura spec → plano → tarefas, conduz as fases e mantém os arquivos que fazem a IA entender o projeto na hora.
+description: >-
+  Use ao começar um projeto novo, ao adotar SDD numa pasta existente ou quando perguntarem em que fase o projeto está: cria a estrutura spec → plano → tarefas, conduz as fases e mantém os arquivos que fazem a IA entender o projeto na hora.
 ---
 
 # Projeto SDD
 
-> Versão 1.0 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada no GitHub Spec Kit e no Kiro
+> Versão 2.0 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada no GitHub Spec Kit e no Kiro
 
 **SDD (Spec-Driven Development)** significa decidir **o que** e **por quê** antes de **como**, e o **como** antes de **fazer**. Cada fase deixa um arquivo curto. Esses arquivos fazem qualquer pessoa ou IA entender o projeto em segundos: o que é, em que fase está e onde fica cada coisa.
 
@@ -53,9 +54,9 @@ nome-do-projeto/
 
 ## 2. As fases
 
-Siga as fases em ordem. **Só avance com o ok do usuário** em cada uma.
+Siga as fases em ordem. Reutilize aprovações e resultados válidos. Peça novo ok apenas diante de mudança relevante de escopo, risco ou exigência explícita.
 
-1. **Especificar → `SPEC.md`**: objetivo, para quem é, critérios de aceite, escopo (dentro, fora, para depois). Se a skill **entender-antes-de-fazer** estiver disponível, use-a e transforme o briefing confirmado na SPEC. Se a **pesquisar-referencias** estiver disponível e o projeto for algo novo, pesquise antes e guarde o resumo em `referencias/`.
+1. **Especificar → `SPEC.md`**: objetivo, público, critérios de aceite e escopo. Caso faltem decisões essenciais, esclareça e pesquise uma vez se permitido e útil. Converta o briefing existente sem repetir a entrevista.
 2. **Planejar → `PLANO.md`**: a abordagem e por que ela foi escolhida, as etapas, as ferramentas ou tecnologias, os riscos. O plano precisa atender a todos os critérios de aceite da SPEC.
 3. **Quebrar em tarefas → `TAREFAS.md`**: tarefas pequenas e verificáveis, cada uma ligada à etapa do plano e ao critério que ela atende.
 4. **Executar**: uma tarefa por vez. Marque o que terminou e atualize a memória nos marcos.
@@ -63,6 +64,13 @@ Siga as fases em ordem. **Só avance com o ok do usuário** em cada uma.
 
 **Documentos vivos**: se algo mudar no meio do caminho, atualize primeiro a `SPEC.md`, depois o `PLANO.md` e por fim as `TAREFAS.md`. Nunca deixe uma tarefa sem relação com a SPEC.
 
+**Rastreabilidade** — mantenha no próprio documento de tarefas (na SPEC em projetos pequenos) uma linha por vínculo.
+
+| Requisito | Critério | Tarefa | Evidência | Estado |
+|---|---|---|---|---|
+| R1 | CA1 | T1 | teste de importação | pendente |
+
+Antes de fechar, procure requisitos sem critérios, critérios sem tarefas, tarefas sem justificativa e conclusões sem evidência. Ao mudar um requisito, liste dependências, entregas, testes e documentos afetados. Reabra só as verificações invalidadas e teste regressões.
 **Para dizer em que fase o projeto está**, leia SPEC, PLANO, TAREFAS e MEMORIA e responda em 3 linhas: fase atual, percentual de tarefas concluídas e próximo passo.
 
 ## 3. Modelos dos arquivos
@@ -141,11 +149,9 @@ Use estes modelos. Remova o que não fizer sentido para o projeto e mantenha cad
 ```
 Use no máximo dois níveis (1, 1.1). Uma tarefa deve caber numa sessão de trabalho.
 
-## 4. Fazer a IA ler tudo sozinha
+## 4. Retomada em qualquer ambiente
 
-- **Claude Code**: no `CLAUDE.md` do projeto, coloque as linhas `@CONTEXTO.md` e `@MEMORIA.md`.
-- **Outros agentes** (Cursor, Codex, Copilot): no `AGENTS.md`, coloque: "No início de cada sessão, leia CONTEXTO.md e MEMORIA.md. Antes de trabalhar numa tarefa, leia a SPEC, o PLANO e as TAREFAS relacionadas."
-- **Apps de chat** (Claude, ChatGPT, Gemini): coloque os arquivos `.md` nos arquivos do projeto. Quando a IA atualizar algum, ela entrega o arquivo completo para você substituir.
+Use os documentos acessíveis ou o texto fornecido. Se houver instruções persistentes autorizadas, inclua uma única orientação para consultar contexto e memória, depois os documentos da tarefa. Sem escrita, devolva os documentos em blocos Markdown completos, para o usuário levar à próxima sessão. Sem arquivos, organize o mesmo conteúdo em seções na conversa.
 
 ## 5. Adotar o SDD numa pasta existente
 
@@ -168,3 +174,5 @@ Use no máximo dois níveis (1, 1.1). Uma tarefa deve caber numa sessão de trab
 - **Curto é melhor**: cada arquivo deve ser lido em menos de 2 minutos.
 - **SPEC é contrato**: nada entra no projeto sem estar nela. Ideia nova vai para "Para depois" ou vira mudança aprovada da SPEC.
 - Escreva no **idioma do usuário**.
+
+Reutilize etapas já concluídas e válidas. Sem uma ferramenta necessária, entregue a parte possível e identifique o que ficou sem verificação. Respeite o escopo autorizado.

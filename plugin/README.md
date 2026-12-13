@@ -1,4 +1,4 @@
-# 🧠 metodo-ia · v1.0.4
+# 🧠 metodo-ia · v1.1.0
 
 Um método completo para trabalhar com IA em qualquer projeto: código, faculdade, competição, vídeo, estudo, planejamento.
 
@@ -12,8 +12,10 @@ perguntar → pesquisar → especificar → organizar → lembrar → revisar �
 
 | Skill | O que faz |
 |---|---|
-| `entender-antes-de-fazer` | Faz perguntas até ter ~95% de confiança, foca no resultado e confirma um briefing antes de executar. |
-| `pesquisar-referencias` | Antes de criar algo novo, pesquisa o que já existe e sugere o que aproveitar. |
+| `coordenar-trabalho` | Seleciona etapas conforme o contexto. |
+| `diagnosticar-problema` | Investiga falhas e regressões. |
+| `entender-antes-de-fazer` | Esclarece apenas decisões relevantes. |
+| `pesquisar-referencias` | Pesquisa quando solicitado ou quando isso puder mudar a decisão. |
 | `projeto-sdd` | Estrutura o projeto com CONTEXTO, SPEC (critérios de aceite), PLANO, TAREFAS e MEMORIA. |
 | `organizar-computador` | Organiza pastas pelo método PARA, com plano aprovado, sem apagar nem sobrescrever e com registro para desfazer. |
 | `memoria-do-projeto` | Mantém o MEMORIA.md para retomar o trabalho em qualquer sessão. |
@@ -42,8 +44,8 @@ Todas as skills também funcionam como comando. Ex.: `/revisar-entrega`, `/licoe
 - **App desktop do Claude**: em **Plugins → Add marketplace**, informe `CalebeMG/skills` e instale o **metodo-ia**.
 - **Arquivo `.plugin`**: abra numa conversa do Claude e aceite a instalação pelo botão do cartão.
 
-Para usar as skills sem o plugin (Cursor, Codex, ChatGPT, Gemini), veja os guias em `extras/` no repositório.
+Para usar as skills sem o plugin (Cursor, Codex, ChatGPT, Gemini), consulte o README da raiz ou use INSTRUCOES.md como texto.
 
 ## 🔄 Versão
 
-1.0.4 · 2026-12-12 · Licença CC BY-NC-SA 4.0 (sem uso comercial) · Fonte: github.com/CalebeMG/skills. As skills são copiadas de `skills/` pelo script `scripts/montar-plugin.sh`. Edite sempre na fonte, nunca na cópia dentro de `plugin/`.
+1.1.0 · 2026-12-12 · Licença CC BY-NC-SA 4.0 (sem uso comercial) · Fonte: github.com/CalebeMG/skills. As skills são copiadas de `skills/` e `fluxos/` pelo script `scripts/montar-plugin.sh`. Edite sempre na fonte, nunca na cópia dentro de `plugin/`.

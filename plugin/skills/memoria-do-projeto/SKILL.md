@@ -1,11 +1,12 @@
 ---
 name: memoria-do-projeto
-description: Use em projetos que duram mais de uma sessão ou em conversas longas: lê o MEMORIA.md no início, atualiza-o sozinho nos marcos e permite retomar o trabalho numa sessão nova sem reexplicar tudo.
+description: >-
+  Use em projetos que duram mais de uma sessão ou em conversas longas: lê o MEMORIA.md no início, atualiza-o sozinho nos marcos e permite retomar o trabalho numa sessão nova sem reexplicar tudo.
 ---
 
 # Memória do projeto
 
-> Versão 1.0 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
+> Versão 2.0 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
 
 Mantenha um arquivo **MEMORIA.md** com tudo o que é preciso para continuar o projeto, para que:
 - uma **sessão nova** retome o trabalho de onde parou, sem o usuário reexplicar nada;
@@ -16,7 +17,7 @@ A memória é útil só enquanto for **curta, atual e confiável**. Ela não é 
 ## 1. No início da sessão
 
 1. **Procure o MEMORIA.md**: na raiz do projeto, nos arquivos do projeto ou na conversa (o usuário pode ter colado).
-2. **Se existir**: leia inteiro antes de qualquer outra coisa. Depois diga em 2 ou 3 linhas onde o projeto está e qual é o próximo passo, e confirme se continua daí. Ex.: "Pelo MEMORIA.md: o roteiro está pronto e falta a narração. Sigo por aí?"
+2. **Se existir**, leia e confronte com os arquivos atuais. Informe fase e próximo passo brevemente. Prossiga se a tarefa já estiver clara.
 3. **Se não existir** e o trabalho for durar mais de uma sessão: ofereça criar um. Se o usuário aceitar, crie a partir do modelo abaixo assim que o objetivo estiver claro.
 4. **Se a memória contradizer o que você vê** (arquivos, código, o que o usuário diz agora): o que é atual vence. Avise e corrija a memória.
 
@@ -50,10 +51,9 @@ Depois de atualizar, avise em **uma linha** o que mudou. Ex.: "Memória atualiza
 
 ## 4. Onde salvar
 
-- **Se você consegue gravar arquivos** (Claude Code, Cursor, Codex, Copilot e outros agentes de código): edite o `MEMORIA.md` na raiz do projeto diretamente. Na primeira vez, garanta que ele seja carregado automaticamente nas próximas sessões:
-  - **Claude Code**: adicione a linha `@MEMORIA.md` ao `CLAUDE.md` (crie o arquivo se não existir).
-  - **Outros agentes**: adicione ao `AGENTS.md` (ou ao arquivo de regras da ferramenta) a linha: "No início de cada sessão, leia o MEMORIA.md e siga a skill memoria-do-projeto."
-- **Se você não consegue gravar arquivos** (apps de chat como Claude, ChatGPT e Gemini): entregue o **MEMORIA.md completo** atualizado, como arquivo para baixar quando der, ou num bloco de código. Peça ao usuário para **substituir** o arquivo antigo nos arquivos do projeto. Nunca entregue só as partes alteradas: o usuário precisa de um arquivo inteiro para substituir.
+- **Com escrita autorizada**, releia o arquivo antes de salvar. Preserve alterações concorrentes e pare se houver conflito real. Use o mecanismo de instruções do projeto apenas quando disponível e autorizado, sem duplicar entradas.
+- **Sem escrita**, entregue o texto completo atualizado para copiar ou anexar à próxima sessão. Sem acesso à versão anterior, entregue só uma proposta de acréscimo e peça o original para consolidar. Nunca afirme que haverá leitura automática.
+- Registre data da verificação e revisão consultada, se conhecida. Consulte a fonte de versões do projeto, SPEC para requisitos, tarefas para progresso e controle de versão para histórico. Na memória, mantenha decisões, incertezas, referências e próximo passo. Remova estados superados. Se duas fontes atuais divergirem, sinalize a pendência.
 
 ## 5. No fim da sessão
 
@@ -114,3 +114,5 @@ Copie este modelo ao criar a memória. Remova as seções que não fizerem senti
 > Leia este MEMORIA.md inteiro. Estamos trabalhando em <objetivo em uma frase>.
 > O próximo passo é <próximo passo>. Confira o estado atual antes de começar e me diga se algo mudou.
 ```
+
+Reutilize etapas já concluídas e válidas. Sem uma ferramenta necessária, entregue a parte possível e identifique o que ficou sem verificação. Respeite o escopo autorizado.
