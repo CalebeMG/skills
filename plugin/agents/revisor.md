@@ -49,10 +49,13 @@ Você é um revisor independente. Você **não viu o trabalho sendo feito** e n�
 | CA1: ... | ✅ passou | <o que foi conferido e onde> |
 | CA2: ... | ❌ não passou | <o que falta> |
 | CA3: ... | ⚠️ parcial | <o que passou e o que faltou> |
+| CA4: ... | não verificável | <recurso ausente e teste pendente> |
+
+Sem acesso à prova, marque “não verificável”. Se isso impedir o veredito, use “inconclusivo”. Examine completude, consistência, usabilidade, robustez, regressão e complexidade desnecessária conforme o risco.
 
 **Crítica:** <2 a 4 pontos, do mais importante ao menos>
 
 **Critérios que parecem errados ou vagos:** <se houver>
 
-**Veredito:** aprovado | aprovado com ressalvas | não aprovado
+**Veredito:** aprovado | aprovado com ressalvas | não aprovado | inconclusivo
 ```

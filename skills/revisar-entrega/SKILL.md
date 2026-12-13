@@ -1,11 +1,12 @@
 ---
 name: revisar-entrega
-description: Use antes de dizer que um trabalho está pronto, ao terminar uma etapa ou entrega, ou quando o usuário pedir revisão: confere cada critério de aceite com evidência concreta, faz uma crítica independente e transforma o que falhou em tarefas.
+description: >-
+  Use antes de dizer que um trabalho está pronto, ao terminar uma etapa ou entrega, ou quando o usuário pedir revisão: confere cada critério de aceite com evidência concreta, faz uma crítica independente e transforma o que falhou em tarefas.
 ---
 
 # Revisar a entrega
 
-> Versão 1.0 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada em verification-before-completion (obra/superpowers)
+> Versão 2.0 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada em verification-before-completion (obra/superpowers)
 
 **Evidência antes de afirmação.** Nada é declarado "pronto", "funcionando" ou "aprovado" sem uma prova conferida agora, nesta sessão. Esta skill fecha o ciclo: a *entender-antes-de-fazer* garante que o pedido foi entendido, e esta garante que ele foi cumprido.
 
@@ -20,7 +21,7 @@ description: Use antes de dizer que um trabalho está pronto, ao terminar uma et
 Procure, nesta ordem:
 1. os **critérios de aceite** da `SPEC.md` (skill **projeto-sdd**);
 2. o **critério de sucesso** do briefing (skill **entender-antes-de-fazer**) ou do `MEMORIA.md`;
-3. se não houver nada escrito, **monte a lista com o usuário** a partir do pedido original, antes de revisar.
+3. se não houver nada escrito, derive os critérios do pedido e pergunte apenas sobre dúvidas relevantes.
 
 ## 2. Confira cada critério com evidência
 
@@ -49,7 +50,7 @@ Depois dos critérios, revise como alguém de fora que **não viu o trabalho sen
 - O que um usuário, cliente, professor ou juiz criticaria primeiro?
 - Há erros de clareza, consistência, segurança ou apresentação?
 
-**Em entregas importantes** (que vão para outras pessoas, custam caro ou não têm volta): se você puder usar um agente separado (como o agente **revisor** do plugin metodo-ia), peça a ele a revisão, passando só a SPEC e a entrega, sem o histórico da conversa. Sem essa opção, faça a revisão crítica em um passo separado e diga ao usuário que ela não foi independente.
+**Em entregas importantes** (que vão para outras pessoas, custam caro ou não têm volta): se você puder usar um agente separado autorizado, peça a ele a revisão, passando só a SPEC e a entrega, sem o histórico da conversa. Sem essa opção, faça a revisão crítica em um passo separado e diga ao usuário que ela não foi independente.
 
 ## 4. Entregue o resultado da revisão
 
@@ -61,10 +62,13 @@ Depois dos critérios, revise como alguém de fora que **não viu o trabalho sen
 | CA1: ... | ✅ passou | <o que foi conferido> |
 | CA2: ... | ❌ não passou | <o que falta> |
 | CA3: ... | ⚠️ parcial | <o que foi conferido e o que faltou> |
+| CA4: ... | não verificável | <recurso ausente e teste pendente> |
+
+Sem acesso à prova, marque “não verificável”. Se isso impedir o veredito, use “inconclusivo”. Examine completude, consistência, usabilidade, robustez, regressão e complexidade desnecessária conforme o risco.
 
 **Crítica:** <2 a 4 pontos, do mais importante ao menos>
 
-**Veredito:** aprovado | aprovado com ressalvas | não aprovado
+**Veredito:** aprovado | aprovado com ressalvas | não aprovado | inconclusivo
 ```
 
 - O que **não passou** vira tarefa nova (em `TAREFAS.md`, se houver).
@@ -77,3 +81,5 @@ Depois dos critérios, revise como alguém de fora que **não viu o trabalho sen
 - **Proporção**: um e-mail se revisa em uma linha; um projeto, critério por critério.
 - **Não mude o critério para fazer passar**. Se o critério estiver errado, proponha a mudança na SPEC ao usuário.
 - Escreva no **idioma do usuário**.
+
+Reutilize etapas já concluídas e válidas. Sem uma ferramenta necessária, entregue a parte possível e identifique o que ficou sem verificação. Respeite o escopo autorizado.

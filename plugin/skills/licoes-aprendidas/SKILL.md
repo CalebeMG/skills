@@ -1,11 +1,12 @@
 ---
 name: licoes-aprendidas
-description: Use no fim de uma etapa, de um projeto ou de uma sessão longa, ou quando o usuário corrigir a IA ou pedir uma retrospectiva: registra o que funcionou e o que não funcionou e propõe melhorias nas skills e instruções, que só entram com aprovação.
+description: >-
+  Use no fim de uma etapa, de um projeto ou de uma sessão longa, ou quando o usuário corrigir a IA ou pedir uma retrospectiva: registra o que funcionou e o que não funcionou e propõe melhorias nas skills e instruções, que só entram com aprovação.
 ---
 
 # Lições aprendidas
 
-> Versão 1.0 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada nas skills de self-improvement
+> Versão 2.0 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada nas skills de self-improvement
 
 Cada projeto ensina algo. Esta skill transforma esse aprendizado em **melhorias concretas**: no próximo projeto, nas instruções da IA e nas próprias skills. Assim o fluxo de trabalho melhora com o uso.
 
@@ -29,12 +30,13 @@ Responda em poucas linhas, com fatos e não impressões vagas:
 
 **Filtre o ruído**: registre só lições **duráveis**, que vão se repetir. Ficam de fora erros de digitação, falhas passageiras (internet, servidor fora do ar) e o que já está escrito nas instruções do projeto.
 
+Antes de propor uma regra, compare frequência, impacto, causa, aplicabilidade em outros projetos, custo e conflitos. Prefira remover ou simplificar instruções. Para falha pontual, registre só a correção local. Associe um teste de regressão à mudança proposta.
 ## 2. Para onde vai cada lição
 
 | Lição | Destino |
 |---|---|
 | Vale só para este projeto | `MEMORIA.md` (Decisões ou Tentativas que não deram certo) |
-| Convenção do projeto que a IA sempre deve seguir | `CONTEXTO.md`, `CLAUDE.md` ou `AGENTS.md` do projeto |
+| Convenção do projeto | `CONTEXTO.md` ou instruções persistentes autorizadas |
 | Melhora uma skill | **proposta de mudança** naquela skill |
 | Um padrão que se repetiu **3 ou mais vezes** em projetos diferentes | **candidato a skill nova** (skill **criar-skill**) |
 
@@ -70,3 +72,5 @@ Para cada melhoria, mostre:
 - **Sem culpa**: a lição é sobre o processo, não sobre a pessoa.
 - **Lição sem ação é só desabafo**: toda lição precisa de um destino (seção 2).
 - Escreva no **idioma do usuário**.
+
+Reutilize etapas já concluídas e válidas. Sem uma ferramenta necessária, entregue a parte possível e identifique o que ficou sem verificação. Respeite o escopo autorizado.
