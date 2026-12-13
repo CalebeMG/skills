@@ -1,64 +1,30 @@
 # Memória do projeto
 
-> Versão 2.1 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
+> Versão 2.2 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
 
-Mantenha um arquivo **MEMORIA.md** com tudo o que é preciso para continuar o projeto, para que:
-- uma **sessão nova** retome o trabalho de onde parou, sem o usuário reexplicar nada;
-- uma **sessão longa** não perca decisões e detalhes quando a conversa for resumida.
+## 1. Retomar
 
-A memória é útil só enquanto for **curta, atual e confiável**. Ela não é um diário: é o estado do projeto.
+Leia a memória disponível e confira as fontes atuais. Responda no idioma do usuário com fase e próximo passo. Se o pedido for continuar, avance no escopo autorizado. Em uma consulta de estado ou transferência, preserve os arquivos.
 
-## 1. No início da sessão
+- Use o pedido vigente para identificar a intenção e a especificação aprovada para os requisitos. Se uma alteração ainda não consta nela, sinalize a diferença.
+- Confira resultados nos dados originais, implementação em código e testes, progresso nas tarefas e respectivas evidências. Consulte o histórico para mudanças anteriores.
+- Se houver conflito, identifique as versões e separe o esperado do observado. Um teste que falha não redefine o requisito. Pergunte apenas se a divergência impedir uma decisão importante.
 
-1. **Procure o MEMORIA.md**: na raiz do projeto, nos arquivos do projeto ou na conversa (o usuário pode ter colado).
-2. **Se existir**, leia e confronte com os arquivos atuais. Informe fase e próximo passo brevemente. Prossiga se a tarefa já estiver clara.
-3. **Se não existir** e o trabalho for durar mais de uma sessão: ofereça criar um. Se o usuário aceitar, crie a partir do modelo abaixo assim que o objetivo estiver claro.
-4. **Se a memória contradizer o que você vê** (arquivos, código, o que o usuário diz agora): o que é atual vence. Avise e corrija a memória.
+## 2. Como atualizar
 
-## 2. Quando atualizar (sozinho, nos marcos)
+Atualize quando solicitado ou, com autorização, ao mudar uma decisão, concluir uma etapa ou encerrar uma sessão longa. Agrupe detalhes menores. Se o projeto ainda não tiver memória, ofereça criá-la quando houver perspectiva de retomada.
 
-Atualize sem esperar pedido quando:
-- uma **decisão** importante for tomada ou mudada;
-- uma **etapa** for concluída ou o próximo passo mudar;
-- surgir uma **restrição, preferência ou premissa** nova do usuário;
-- a conversa estiver **ficando longa** (muitas trocas, arquivos grandes, sinais de que o início pode ser esquecido);
-- o usuário indicar que vai **parar** ("por hoje é isso", "depois continuo").
+1. Confira fatos nas fontes. Atribua relatos a quem os forneceu. Marque premissas assumidas, hipóteses em teste e recomendações pendentes quando isso afetar o próximo passo.
+2. Registre uma escolha como decisão apenas se tomada ou aprovada, com autor e motivo. Uma sugestão sem resposta permanece proposta. Aproveite o briefing já confirmado.
+3. Reescreva estado e pendências. Preserve tentativas úteis e resuma o histórico após cinco sessões. Mantenha até cerca de 150 linhas, data, sessão, revisão consultada quando conhecida e um texto curto para retomar. Aponte os arquivos em vez de duplicar conteúdo. Exclua segredos e dados pessoais sensíveis.
+4. Antes de salvar, releia a versão atual e preserve alterações concorrentes. Pare em caso de conflito. Sem escrita, entregue Markdown completo para copiar. Se o original existir mas não estiver acessível, forneça só o acréscimo até obtê-lo. Informe o que foi salvo ou o que precisa ser levado à próxima conversa.
 
-Atualize também sempre que o usuário pedir ("salva a memória", "atualiza o MEMORIA.md").
+## 3. Handoff para outra IA
 
-**Não atualize** a cada resposta, nem por detalhes que não mudam o próximo passo. Junte várias mudanças pequenas numa única atualização.
+Entregue um bloco copiável no pedido de transferência. Use somente informações necessárias e autorizadas, com referências acessíveis ao destinatário. Se faltar acesso, indique o anexo necessário. Não presuma que a outra IA vê a conversa ou os arquivos. Só crie um arquivo separado se solicitado.
 
-## 3. Como atualizar
-
-- **Confira antes de escrever.** A atualização costuma acontecer quando a conversa já está longa e a sua lembrança é menos confiável. Antes de registrar um fato (o que está pronto, um nome de arquivo, um número), confira na fonte: reabra o arquivo, olhe o projeto ou procure na conversa. O que não der para conferir entra marcado como *(não verificado)*.
-- **Reescreva** as seções de estado (Estado atual, Em aberto). Não acrescente por cima.
-- **Decisões**: uma linha cada, com o motivo e quem decidiu. Marque "usuário" quando ele decidiu e "sugestão da IA, aprovada" quando ele só concordou. Nunca registre uma sugestão sua como decisão dele.
-- **Tentativas que não deram certo**: registre o que foi tentado e falhou, com o motivo em uma linha, para a próxima sessão não repetir o mesmo caminho. Retire o item quando ele deixar de importar.
-- **Para retomar**: mantenha no fim do arquivo um prompt curto, pronto para colar numa sessão nova, com o objetivo e o próximo passo. Reescreva-o a cada atualização.
-- **Histórico**: mantenha só as últimas 5 sessões, uma linha cada. Junte as mais antigas numa linha de resumo.
-- **Limite de ~150 linhas.** Passou disso: resuma o histórico, retire itens resolvidos e junte decisões parecidas.
-- **Não guarde** senhas, tokens, dados pessoais sensíveis, nem nada que já esteja claro nos próprios arquivos do projeto (como o código ou o documento final). Aponte o arquivo em vez de copiar.
-- Escreva a memória no **idioma do usuário**.
-- Atualize a data e o número da sessão no topo.
-
-Depois de atualizar, avise em **uma linha** o que mudou. Ex.: "Memória atualizada: decisão sobre a trilha e novo próximo passo."
-
-## 4. Onde salvar
-
-- **Com escrita autorizada**, releia o arquivo antes de salvar. Preserve alterações concorrentes e pare se houver conflito real. Use o mecanismo de instruções do projeto apenas quando disponível e autorizado, sem duplicar entradas.
-- **Sem escrita**, entregue o texto completo atualizado para copiar ou anexar à próxima sessão. Sem acesso à versão anterior, entregue só uma proposta de acréscimo e peça o original para consolidar. Nunca afirme que haverá leitura automática.
-- Registre data da verificação e revisão consultada, se conhecida. Consulte a fonte de versões do projeto, SPEC para requisitos, tarefas para progresso e controle de versão para histórico. Na memória, mantenha decisões, incertezas, referências e próximo passo. Remova estados superados. Se duas fontes atuais divergirem, sinalize a pendência.
-
-## 5. No fim da sessão
-
-Quando o usuário for parar, faça a atualização final e termine com:
-- o **próximo passo** em uma frase;
-- onde o MEMORIA.md está (ou o lembrete de substituir o arquivo, nos apps de chat);
-- para retomar: abrir uma sessão nova com o arquivo disponível e colar o prompt da seção "Para retomar" (ou só dizer "continua").
-
-## Integração com a skill entender-antes-de-fazer
-
-Se a skill **entender-antes-de-fazer** estiver disponível e um briefing tiver sido confirmado, use o briefing para preencher Objetivo, Critério de sucesso, Escopo, Decisões e Premissas. Sem essa skill, preencha essas seções com o que o usuário disser.
+- **Continuidade.** Inclua objetivo, critérios de conclusão, estado verificado, arquivos e versões, decisões e motivos, restrições, o que preservar, pendências, premissas e primeira ação. Diferencie tarefas executadas de testes ainda necessários.
+- **Revisão independente.** Envie a entrega identificada pela versão, os critérios originais, as restrições e os dados ou passos necessários para verificar. Peça evidências por critério e indicação de limitações. Omita pareceres anteriores, resultado desejado, hipóteses do autor e histórico irrelevante. Não anexe a memória inteira.
 
 ## Modelo do MEMORIA.md
 

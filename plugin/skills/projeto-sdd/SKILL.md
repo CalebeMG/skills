@@ -6,7 +6,7 @@ description: >-
 
 # Projeto SDD
 
-> Versão 2.1 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada no GitHub Spec Kit e no Kiro
+> Versão 2.2 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada no GitHub Spec Kit e no Kiro
 
 Defina o que entregar e como verificar antes de planejar a execução. Se a pergunta for apenas sobre andamento, consulte o material existente e responda sem criar nem alterar arquivos.
 
@@ -24,7 +24,7 @@ Reaproveite o que já foi aprovado. Esclareça mudanças de escopo ou risco ante
 
 1. **Especifique** objetivo, público, escopo e critérios verificáveis. Pesquise se permitido e útil. Aproveite o briefing existente.
 2. **Planeje** a abordagem de menor complexidade que atenda aos critérios. Divida o trabalho em tarefas verificáveis.
-3. **Execute e confira** cada entrega. Registre pendências e reaproveite evidências. Ao mudar um requisito, revise apenas os documentos, tarefas e testes afetados.
+3. **Execute e confira** cada entrega. Registre pendências e reaproveite evidências. Ao mudar requisito, parâmetro ou premissa, siga as dependências até as entregas finais. Por exemplo, ao corrigir uma massa, confira os cálculos derivados, gráficos, tabelas e conclusões que a usam. Atualize somente o que estiver autorizado, reabra verificações invalidadas e indique o que ficou pendente. Preserve resultados independentes.
 
 ### Rastreabilidade proporcional
 

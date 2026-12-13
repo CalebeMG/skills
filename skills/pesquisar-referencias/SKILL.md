@@ -6,23 +6,11 @@ description: >-
 
 # Pesquisar referências
 
-> Versão 2.1 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
+> Versão 2.2 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
 
-Antes de construir algo novo, descubra **o que já existe**. Assim você não reinventa a roda, aproveita ideias testadas por outras pessoas e encontra pontos que elas deixaram de fora, que são onde o nosso resultado pode ser melhor.
+## 1. Delimite a decisão
 
-## Quando usar
-
-- **Antes de criar algo novo**: uma skill, um plugin, um projeto, uma ferramenta, um processo, um modelo de documento, um conteúdo.
-- **Quando o usuário pedir**: "pesquisa referências", "tem algo parecido?", "faz um benchmark".
-
-**Não use** em pedidos simples ou pontuais (um e-mail, uma dúvida, uma correção), nem quando o usuário disser que não quer pesquisa.
-
-## 1. Defina o que procurar
-
-Antes de buscar, escreva para si mesmo em uma ou duas frases:
-- **o resultado** que o usuário quer (não a solução que ele pediu);
-- **as palavras** que outras pessoas usariam para isso, em português **e em inglês** (a maior parte das referências está em inglês);
-- **os nomes conhecidos** da área, se houver (métodos, ferramentas, padrões).
+Pesquise quando solicitado ou quando a comparação puder mudar a entrega. Respeite restrições de fontes e pedidos sem pesquisa externa. Parta do objetivo e da solução atual. Use termos técnicos e sinônimos relevantes em português ou inglês.
 
 ## 2. Pesquise na medida certa
 
@@ -37,18 +25,11 @@ Varie os ângulos, sem repetir a mesma busca com outras palavras:
 - **documentação oficial** das ferramentas envolvidas;
 - **problemas e críticas**: o que dá errado com as soluções existentes.
 
-Não pare nas primeiras respostas. Vá atrás de fontes de nicho e originais (o repositório, a documentação, o autor), não só de artigos que resumem outros artigos.
+## 3. Compare em condições equivalentes
 
-## 3. Analise
+Inclua manter ou adaptar a solução atual quando viável. Aplique os mesmos critérios de atendimento, implantação, risco e manutenção. Compare versões e cenários equivalentes. Marque lacunas de dados em vez de atribuir notas sem base.
 
-Para cada referência relevante, identifique:
-- **a ideia principal** e o que ela faz bem;
-- **o que falta** ou não serve para o nosso caso;
-- **o que dá para aproveitar**, adaptado à nossa situação.
-
-Separe **fato** (o que a fonte faz ou diz) de **opinião** (o que a fonte acha). Desconfie de fontes muito promocionais e de listas do tipo "as 10 melhores".
-
-**Inspire-se, não copie**: use as ideias com as suas palavras e a sua estrutura. Respeite as licenças. Se for usar um trecho de código ou texto alheio, verifique a licença e dê o crédito.
+Diferencie afirmação do fornecedor, resultado medido e inferência própria. Indique as premissas que sustentam a recomendação e o que poderia invertê-la. Confira licenças antes de reutilizar material e dê crédito às fontes.
 
 ## 4. Entregue
 
@@ -63,8 +44,7 @@ Leve as opções para a decisão em andamento. Pergunte apenas se houver uma esc
 
 ## Integração com outras skills
 - **entender-antes-de-fazer**: devolva as descobertas antes do briefing sem iniciar outra entrevista.
-- **entender-antes-de-fazer**: quando ela estiver em uso, faça a pesquisa no passo "Desafiar e melhorar a ideia". As descobertas viram as alternativas e os cortes sugeridos.
-- **memoria-do-projeto**: se houver um MEMORIA.md, registre em "Arquivos e referências" os links das referências escolhidas e, em "Decisões", o que foi aproveitado de cada uma.
+- **memoria-do-projeto**: com escrita autorizada, guarde referências úteis e registre como decisões apenas escolhas confirmadas.
 - **projeto-sdd**: se o projeto tiver a pasta `referencias/` e o usuário quiser guardar a pesquisa, salve-a lá.
 
 Sem essas skills, a pesquisa funciona normalmente.

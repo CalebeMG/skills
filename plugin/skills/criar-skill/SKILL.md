@@ -6,7 +6,7 @@ description: >-
 
 # Criar skill
 
-> Versão 2.1 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
+> Versão 2.2 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
 
 Crie instruções autônomas que também funcionem como texto colado. Integrações e ferramentas especializadas são opcionais.
 
@@ -19,7 +19,7 @@ Crie instruções autônomas que também funcionem como texto colado. Integraç�
 
 1. Defina o resultado e exemplos de quando acionar ou evitar a skill.
 2. Confira o catálogo e as referências disponíveis. Pesquise apenas se permitido e útil.
-3. Se um ajuste em uma instrução existente resolver, prefira esse ajuste. Crie uma skill quando houver uma tarefa recorrente distinta que justifique manutenção própria.
+3. Teste o pedido com o método atual. Se ele já atender, encerre. Se bastar corrigir um exemplo ou gatilho, proponha essa alteração. Antes de criar uma skill, mostre qual tarefa recorrente fica descoberta e por que o ganho compensa manter e testar um módulo separado.
 
 ## 2. Escrever
 
