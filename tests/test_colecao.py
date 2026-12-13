@@ -97,7 +97,8 @@ class Organizer(unittest.TestCase):
             with self.assertRaises(ValueError):
                 org.path(self.root, name)
 
-    def test_interrupted(self):
+    @unittest.skipIf(os.name == 'nt', 'No Windows o movimento usa rename')
+    def test_interrupted_link(self):
         with patch.object(Path, 'unlink', side_effect=OSError):
             with self.assertRaises(OSError):
                 self.apply()
@@ -105,6 +106,40 @@ class Organizer(unittest.TestCase):
         self.apply()
         self.apply(True)
         self.assertEqual(self.a.read_bytes(), b'abc')
+
+    @unittest.skipUnless(os.name == 'nt', 'Renomeação exclusiva do Windows')
+    def test_interrupted_rename(self):
+        rename = os.rename
+
+        def interrupt(a, b):
+            rename(a, b)
+            raise OSError('Interrupção antes de concluir o registro')
+
+        with patch.object(os, 'rename', side_effect=interrupt):
+            with self.assertRaisesRegex(OSError, 'Interrupção'):
+                self.apply()
+        self.assertFalse(self.a.exists())
+        self.assertEqual(self.b.read_bytes(), b'abc')
+        self.apply()
+        self.apply(True)
+        self.assertEqual(self.a.read_bytes(), b'abc')
+        self.assertFalse(self.b.exists())
+
+    def test_destination_appears_during_move(self):
+        operation = 'rename' if os.name == 'nt' else 'link'
+        move = getattr(os, operation)
+
+        def collide(a, b):
+            b.write_bytes(b'outro')
+            move(a, b)
+
+        with patch.object(os, operation, side_effect=collide):
+            with self.assertRaises(FileExistsError):
+                self.apply()
+        self.assertEqual(self.a.read_bytes(), b'abc')
+        self.assertEqual(self.b.read_bytes(), b'outro')
+        with self.assertRaises(ValueError):
+            self.apply()
 
     def test_no_approval(self):
         plan = self.root / 'plan.json'

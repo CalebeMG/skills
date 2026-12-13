@@ -1,5 +1,10 @@
 # Histórico
 
+## 1.4.1
+
+- No Windows, o organizador move e desfaz sem exigir permissão para criar links físicos. Se o destino aparecer durante a operação, preserva os dois arquivos e interrompe o lote.
+- A montagem grava os manifestos com a mesma quebra de linha nos dois sistemas.
+
 ## 1.4.0
 
 - Distingue discussão, análise autorizada e execução desde o primeiro pedido.

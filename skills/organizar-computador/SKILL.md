@@ -6,7 +6,7 @@ description: >-
 
 # Organizar o computador
 
-> Versão 2.1 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
+> Versão 2.1.1 · 2026-12-13 · Fonte: github.com/CalebeMG/skills
 
 Organize pastas para que o usuário (e qualquer IA) **ache qualquer coisa sem buscar**. A estrutura de cima segue o método **PARA**. Dentro de cada projeto, vale a skill **projeto-sdd**.
 

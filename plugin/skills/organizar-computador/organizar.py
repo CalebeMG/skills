@@ -77,7 +77,11 @@ def execute(root, data, db, undo=False, limit=50):
                        (num, 'revertendo' if undo else 'movendo'))
         if not b.exists():
             b.parent.mkdir(parents=True, exist_ok=True)
-            os.link(a, b)  # criação exclusiva, falha se ocupado ou em outro volume
+            if os.name == 'nt':
+                # No Windows, rename falha se o destino existe. Em POSIX pode sobrescrever.
+                os.rename(a, b)
+            else:
+                os.link(a, b)
         if a.exists():
             check(a.samefile(b) and identity(b) == row['identidade'], 'Interrompido por alteração')
             a.unlink()  # remove só o nome antigo do mesmo arquivo já vinculado
@@ -85,7 +89,7 @@ def execute(root, data, db, undo=False, limit=50):
         with db:
             db.execute('INSERT INTO log(id,estado) VALUES (?,?)',
                        (num, 'desfeito' if undo else 'concluído'))
-        print(num, a, '→', b)
+        print(num, a, '->', b)
         limit -= 1
         if not limit:
             break
