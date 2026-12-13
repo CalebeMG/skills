@@ -1,4 +1,4 @@
-# 🧠 metodo-ia · v1.0.3
+# 🧠 metodo-ia · v1.0.4
 
 Um método completo para trabalhar com IA em qualquer projeto: código, faculdade, competição, vídeo, estudo, planejamento.
 
@@ -45,4 +45,4 @@ Para usar as skills sem o plugin (Cursor, Codex, ChatGPT, Gemini), veja os guias
 
 ## 🔄 Versão
 
-1.0.3 · 2026-12-12 · Fonte: github.com/CalebeMG/skills. As skills são copiadas de `skills/` pelo script `scripts/montar-plugin.sh`. Edite sempre na fonte, nunca na cópia.
+1.0.4 · 2026-12-12 · Licença CC BY-NC-SA 4.0 (sem uso comercial) · Fonte: github.com/CalebeMG/skills. As skills são copiadas de `skills/` pelo script `scripts/montar-plugin.sh`. Edite sempre na fonte, nunca na cópia.

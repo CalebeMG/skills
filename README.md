@@ -2,7 +2,7 @@
 
 Minha coleção pessoal de **skills** para o Claude e outros agentes de IA compatíveis com o formato `SKILL.md` (Claude Code, Cursor, Codex e outros).
 
-> 🇬🇧 **English:** a personal collection of AI agent skills (SKILL.md format) for Claude, Claude Code and other compatible agents: ask before doing, research references, spec-driven projects, PARA folder organization, project memory, evidence-based review and lessons learned. The files are written in Portuguese, but every skill tells the AI to **reply in the user's language**, so they work in English too. MIT licensed.
+> 🇬🇧 **English:** a personal collection of AI agent skills (SKILL.md format) for Claude, Claude Code and other compatible agents: ask before doing, research references, spec-driven projects, PARA folder organization, project memory, evidence-based review and lessons learned. The files are written in Portuguese, but every skill tells the AI to **reply in the user's language**, so they work in English too. Licensed under CC BY-NC-SA 4.0 (non-commercial).
 
 Cada skill é um conjunto de instruções que ensina a IA a fazer um tipo de tarefa do meu jeito. Este repositório é a **fonte oficial**: as mudanças são feitas aqui primeiro e depois copiadas para onde a skill for usada.
 
@@ -21,9 +21,9 @@ Cada skill é um conjunto de instruções que ensina a IA a fazer um tipo de tar
 | [**licoes-aprendidas**](skills/licoes-aprendidas/SKILL.md) · v1.0 | Qualidade | Retrospectiva no fim de etapas e projetos: registra o que funcionou e o que não funcionou e propõe melhorias nas skills, que só entram com aprovação. |
 | [**criar-skill**](skills/criar-skill/SKILL.md) · v1.1 | Meta | Cria ou muda skills no padrão desta coleção (versão, catálogo, versão para colar, pacote), usando a skill-creator da Anthropic para escrever e testar. |
 
-## 🔌 Plugin metodo-ia · v1.0.3
+## 🔌 Plugin metodo-ia · v1.0.4
 
-As 8 skills acima juntas num plugin para Claude e Claude Code, com 4 comandos (`/novo-projeto`, `/retomar`, `/salvar-memoria`, `/organizar-pasta`) e o agente **revisor**. Detalhes em [plugin/README.md](plugin/README.md). Para gerar o pacote: `./scripts/montar-plugin.sh` → `dist/metodo-ia-v1.0.3.plugin`.
+As 8 skills acima juntas num plugin para Claude e Claude Code, com 4 comandos (`/novo-projeto`, `/retomar`, `/salvar-memoria`, `/organizar-pasta`) e o agente **revisor**. Detalhes em [plugin/README.md](plugin/README.md). Para gerar o pacote: `./scripts/montar-plugin.sh` → `dist/metodo-ia-v1.0.4.plugin`.
 
 O andamento do projeto está no [MEMORIA.md](MEMORIA.md).
 
@@ -87,3 +87,9 @@ Cada pacote traz a skill, o guia de instalação para cada IA e a versão para c
 - Não coloque senhas, tokens nem dados pessoais nas skills: este repositório é público.
 - Mantenha cada skill focada em **um tipo de tarefa**.
 - Prefira instruções claras e concretas a textos longos e genéricos.
+
+---
+
+## 📄 Licença
+
+[CC BY-NC-SA 4.0](LICENSE): use, compartilhe e adapte à vontade, **sem fins comerciais**, dando o crédito e mantendo a mesma licença nas adaptações. Uso comercial só com autorização.

@@ -18,7 +18,7 @@ Numa pasta qualquer, uma IA entende em segundos o que é o projeto, em que fase 
 - **Também pronto:** plugin metodo-ia v1.0.0 (8 skills + 4 comandos + agente revisor), validado com `claude plugin validate`; montado por scripts/montar-plugin.sh.
 - **Em andamento:** nada.
 - **Teste na Downloads (2026-12-12):** 1.250 de 1.330 arquivos soltos organizados dentro da própria Downloads (PARA), 0 apagados, 0 sobrescritos; ficaram 29 sensíveis, 50 recentes e 1 falso duplicado; registro e desfazer.ps1 em Downloads/_registro-organizacao.
-- **Lições do teste aplicadas:** organizar-computador v1.1 (inventário pelo nível de cima, lixo `~$`/.tmp, classificação pelo conteúdo já na primeira rodada, com o nome só como pista, jeito padrão de executar com plano.tsv + log.tsv, conferência final); plugin v1.0.3 (exemplos neutros; só português).
+- **Lições do teste aplicadas:** organizar-computador v1.1 (inventário pelo nível de cima, lixo `~$`/.tmp, classificação pelo conteúdo já na primeira rodada, com o nome só como pista, jeito padrão de executar com plano.tsv + log.tsv, conferência final); plugin v1.0.4 (exemplos neutros; só português; CC BY-NC-SA 4.0).
 - **Próximo passo:** nenhum pendente. Quando o usuário pedir: gerar o zip para os amigos; criar novas skills com a criar-skill.
 
 ## 🧭 Decisões
@@ -36,12 +36,13 @@ Numa pasta qualquer, uma IA entende em segundos o que é o projeto, em que fase 
 - 2026-12-12 · Aplicar as 4 lições do teste na organizar-computador (v1.1); não fazer a segunda rodada na Downloads agora · usuário
 - 2026-12-12 · Classificar pelo conteúdo na rodada principal, não numa segunda rodada opcional · o nome engana · usuário
 - 2026-12-12 · Juntar o histórico num único commit e publicar o repositório · usuário
+- 2026-12-12 · Licença sem uso comercial: CC BY-NC-SA 4.0 para conteúdo, PolyForm Noncommercial 1.0.0 para código; aplicada aos repositórios pessoais e ao EDF (com o acordo do Rodrigo) · usuário
 - 2026-12-12 · Aplicar no computador do usuário começando por uma pasta de teste · usuário
 
 ## 📌 Premissas, restrições e preferências
 - O usuário prefere ser muito questionado antes de executar (usar entender-antes-de-fazer).
 - Amigos usam Claude, ChatGPT, Gemini, Cursor, Codex e Copilot.
-- Repositório público: CalebeMG/skills (MIT). Histórico juntado num commit inicial antes de publicar.
+- Repositório público: CalebeMG/skills (CC BY-NC-SA 4.0, sem uso comercial). Histórico juntado num commit inicial antes de publicar.
 
 ## ❓ Em aberto
 - Triagem da 00-Entrada da Downloads (696 arquivos) e das 74 pastas: o usuário decidiu não fazer agora.
