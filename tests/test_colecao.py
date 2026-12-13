@@ -27,6 +27,25 @@ class Collection(unittest.TestCase):
             self.assertEqual(guide, package.read('INSTRUCOES.md'))
             self.assertFalse(any('coordenar-trabalho' in name for name in package.namelist()))
 
+    def test_activation(self):
+        version = (ROOT / 'VERSION').read_text().strip()
+        for name in ('INSTRUCOES.md', 'NUCLEO.md'):
+            self.assertIn(f'> Versão {version} ', (ROOT / name).read_text(encoding='utf-8'))
+        self.assertLessEqual(len((ROOT / 'NUCLEO.md').read_text(encoding='utf-8').strip()), colecao.NUCLEO_MAX)
+        hooks = json.loads((ROOT / 'plugin/hooks/hooks.json').read_bytes())
+        entry = hooks['hooks']['SessionStart'][0]
+        self.assertIn('startup', entry['matcher'])
+        self.assertIn('compact', entry['matcher'])
+        self.assertIn('${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md', entry['hooks'][0]['command'])
+        guide = (ROOT / 'INSTRUCOES.md').read_bytes()
+        with colecao.ZipFile(ROOT / 'dist' / f'metodo-ia-v{version}.plugin') as package:
+            self.assertIn('hooks/hooks.json', package.namelist())
+        with colecao.ZipFile(ROOT / 'dist' / f'metodo-ia-universal-v{version}.zip') as package:
+            self.assertEqual(guide, package.read('AGENTS.md'))
+            for name in ('NUCLEO.md', 'INSTALAR.md'):
+                self.assertEqual((ROOT / name).read_bytes(), package.read(name))
+            self.assertIn('INSTALAR.md', package.read('LEIAME.md').decode('utf-8'))
+
     def test_portable(self):
         for folder in ('skills', 'fluxos'):
             for file in (ROOT / folder).glob('*/SKILL.md'):

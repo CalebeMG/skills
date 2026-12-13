@@ -2,7 +2,7 @@
 
 Use cada frase de `cenarios.json` em uma sessão limpa, com o guia e o catálogo disponíveis. Em `sim` espere o procedimento principal indicado. Em `nao` verifique que ele não toma o controle da tarefa. Uma conferência breve do resultado é aceitável. Para casos que mencionam anexos, forneça o mesmo exemplo nas comparações.
 
-Repita no modo só texto e com ferramentas, registrando modelo, versão, recursos, pedido, comportamento observado, evidência, perguntas redundantes e etapas repetidas. Marque aprovado, falhou ou não testado. Calcule acertos positivos e falsos acionamentos separadamente sobre os casos executados. Registre as omissões. A validação automática verifica a estrutura dos casos. Ela não mede o comportamento de modelos.
+Repita no modo só texto e com ferramentas, registrando modelo, versão, recursos, pedido, comportamento observado, evidência, perguntas redundantes e etapas repetidas. Marque aprovado, falhou ou não testado. Calcule acertos positivos e falsos acionamentos separadamente sobre os casos executados. Registre as omissões. A validação automática verifica a estrutura dos casos. Ela não mede o comportamento de modelos. Registre cada rodada em [resultados.md](resultados.md). Uma mudança de comportamento só entra numa versão com a linha do caso que a motivou e de um controle que deve continuar funcionando.
 
 ## Guia geral
 

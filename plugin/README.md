@@ -6,7 +6,7 @@ Um método completo para trabalhar com IA em qualquer projeto: código, faculdad
 perguntar → pesquisar → especificar → organizar → lembrar → revisar → aprender
 ```
 
-Para aplicar as orientações gerais, use [INSTRUCOES.md](INSTRUCOES.md) nas instruções do projeto. Esse guia substitui a antiga skill `coordenar-trabalho`.
+O guia geral ([INSTRUCOES.md](INSTRUCOES.md)) é carregado automaticamente no início de cada sessão do Claude Code por um hook (`hooks/hooks.json`). Não é preciso colá-lo. Esse guia substitui a antiga skill `coordenar-trabalho`.
 
 ## 🧩 O que vem no plugin
 

@@ -33,6 +33,17 @@ def header(p):
     return body.strip() + '\n'
 
 
+NUCLEO_MAX = 1500
+
+
+def stamp(path, ver, build):
+    raw = path.read_text(encoding='utf-8')
+    new = re.sub(r'^> Versão \d+\.\d+\.\d+ ', f'> Versão {ver} ', raw, count=1, flags=re.M)
+    if build and new != raw:
+        path.write_text(new, encoding='utf-8', newline='\n')
+    require(f'> Versão {ver} ' in path.read_text(encoding='utf-8'), f'{path.name}: versão diferente de VERSION')
+
+
 def archive(target, entries, build):
     if build:
         target.parent.mkdir(exist_ok=True, parents=True)
@@ -91,6 +102,15 @@ def run(action, choice=None):
             entries['LICENSE'] = (ROOT / 'LICENSE').read_bytes()
             archive(dist / 'individuais' / f'{name}-v{versions[name]}.zip', entries, True)
         return
+    for name in ('INSTRUCOES.md', 'NUCLEO.md'):
+        stamp(ROOT / name, ver, build)
+    nucleo = (ROOT / 'NUCLEO.md').read_text(encoding='utf-8')
+    require(len(nucleo.strip()) <= NUCLEO_MAX, f'NUCLEO.md passa de {NUCLEO_MAX} caracteres')
+    install = (ROOT / 'INSTALAR.md').read_bytes()
+    require(install.strip(), 'INSTALAR.md vazio')
+    hooks = json.loads((plugin / 'hooks/hooks.json').read_bytes())
+    command = hooks['hooks']['SessionStart'][0]['hooks'][0]['command']
+    require('${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md' in command, 'Hook não carrega o guia')
     guide = (ROOT / 'INSTRUCOES.md').read_bytes()
     require(guide.strip(), 'Guia vazio')
     generated = {'plugin/INSTRUCOES.md': guide,
@@ -119,10 +139,14 @@ def run(action, choice=None):
     portable = {f'{s.parent.name}/{s.name}/{p}': b for s in sources.values() for p,b in files(s).items()}
     portable.update({f'colar/{n}.md': b for n,b in texts.items()})
     portable['LEIAME.md'] = (readme.split('## Comece')[0] +
-        '## Uso sem instalação\n\nCole INSTRUCOES.md e seu pedido. Em colar/ escolha apenas o módulo necessário. '
+        '## Primeiro passo\n\nEntregue esta pasta ou o zip à sua IA e peça: '
+        '“Instale o Método IA seguindo o INSTALAR.md.” Ela identifica o ambiente e indica o que fazer.\n\n'
+        '## Uso sem instalação\n\nCole INSTRUCOES.md e seu pedido. Se o campo de instruções for curto, use NUCLEO.md. '
+        'Em colar/ escolha apenas o módulo necessário. '
         'Para agentes compatíveis, use skills/ e fluxos/. Não envie dados privados. '
         'O utilitário de organização é opcional e exige leitura prévia de USO.md.\n').encode()
-    portable.update({'INSTRUCOES.md': guide, 'LICENSE': (ROOT / 'LICENSE').read_bytes()})
+    portable.update({'INSTRUCOES.md': guide, 'AGENTS.md': guide, 'NUCLEO.md': (ROOT / 'NUCLEO.md').read_bytes(),
+                     'INSTALAR.md': install, 'LICENSE': (ROOT / 'LICENSE').read_bytes()})
     archive(dist / f'metodo-ia-universal-v{ver}.zip', portable, build)
     archive(dist / f'metodo-ia-v{ver}.plugin', files(plugin), build)
     for filename in (f'metodo-ia-universal-v{ver}.zip', f'metodo-ia-v{ver}.plugin'):
