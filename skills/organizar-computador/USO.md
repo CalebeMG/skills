@@ -1,6 +1,6 @@
 # Organização local opcional
 
-Use Python 3.10+ numa pasta local controlada, sem outros processos alterando os arquivos. Faça backup. Exige suporte a links físicos, arquivos regulares no mesmo volume e caminhos relativos à raiz. Exclua projetos, pastas sincronizadas, links, arquivos sensíveis e destinos ocupados. A classificação e verificação de duplicados entre candidatos são responsabilidade de quem prepara a lista. Resolva colisões antes da simulação. Não use planos recebidos de terceiros.
+Use Python 3.10+ numa pasta local controlada, sem outros processos alterando os arquivos. Faça backup. Use arquivos regulares no mesmo volume e caminhos relativos à raiz. Fora do Windows, o volume precisa aceitar links físicos. Exclua projetos, pastas sincronizadas, links, arquivos sensíveis e destinos ocupados. A classificação e verificação de duplicados entre candidatos são responsabilidade de quem prepara a lista. Resolva colisões antes da simulação. Não use planos recebidos de terceiros.
 
 Crie `pares.json` fora da pasta organizada, em UTF-8, por exemplo:
 
@@ -22,7 +22,7 @@ python organizar.py estado PASTA pares.plano.json
 python organizar.py mover PASTA pares.plano.json --aprovar HASH
 ```
 
-Repita o último comando em lotes de até 50 por padrão. O log SQLite local em `_registro-organizacao/` associa cada ID ao plano. Preserve ambos. Após interrupção, confira caminhos e log, depois repita a ação. O utilitário cria o novo vínculo, verifica a identidade e só então retira o nome antigo. Se houver conflito, pare e revise sem forçar. Não execute em paralelo.
+Repita o último comando em lotes de até 50 por padrão. O log SQLite local em `_registro-organizacao/` associa cada ID ao plano. Preserve ambos. Após interrupção, confira caminhos e log, depois repita a ação. No Windows, o utilitário renomeia o arquivo sem substituir um destino ocupado. Nos demais sistemas, cria o novo vínculo, verifica a identidade e só então retira o nome antigo. Nos dois casos, confere a identidade e o conteúdo antes de registrar a conclusão. Se houver conflito, pare e revise sem forçar. Não execute em paralelo.
 
 Para reverter, após autorização, repita em lotes até terminar:
 

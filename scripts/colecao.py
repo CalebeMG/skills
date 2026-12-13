@@ -59,7 +59,8 @@ def run(action, choice=None):
             require(entry['source'] == './plugin', manifest)
         if build and entry['version'] != ver:
             entry['version'] = ver
-            manifest.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+            manifest.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n',
+                                encoding='utf-8', newline='\n')
         require(entry['version'] == ver, manifest)
     header(ROOT / 'templates/SKILL.md')
     header(plugin / 'agents/revisor.md')
