@@ -12,6 +12,7 @@ A pessoa pediu para instalar o Método IA no ambiente em que você roda. Siga es
 
 - Copie os textos do método **sem alterar uma palavra**. Use `INSTRUCOES.md` (guia completo) onde houver espaço e `NUCLEO.md` (versão curta, até 1.500 caracteres) em campos pequenos. O `AGENTS.md` do pacote é uma cópia idêntica do guia completo. As skills e os fluxos estão em `skills/` e `fluxos/`, e os mesmos módulos em texto simples em `colar/`.
 - Nunca apague nem sobrescreva um arquivo ou instrução que já exista. Acrescente uma seção delimitada ou entregue o texto para a pessoa colar.
+- Uma cópia do guia (um `AGENTS.md`, um `CLAUDE.md` ou um texto colado em instruções) não se atualiza sozinha. Só o plugin acompanha as versões novas. Antes de instalar, procure no destino um guia do método já presente (a linha `> Versão`). Se o plugin for entregar o guia, mostre a cópia à pessoa e proponha retirá-la, para não ficarem duas versões ativas. Ao atualizar uma cópia, troque só o trecho entre os marcadores.
 - Não mude nenhuma configuração antes de a pessoa aprovar o plano do passo 3.
 - O que só a pessoa pode fazer (cliques em configurações, comandos com `/`) vira um passo para ela, com o caminho exato. No máximo três passos por ambiente.
 
@@ -76,7 +77,7 @@ Peça para a pessoa abrir uma **conversa ou sessão nova** e enviar, sem mencion
 - **Funcionou** se a resposta discute a ideia e pergunta sobre o objetivo ou a rotina dela, sem começar a construir o app nem escrever código.
 - **Não funcionou** se a resposta já entrega um projeto, um plano de telas ou código. Confira se o texto foi colado no lugar certo e se a conversa é mesmo nova (no Claude app e no ChatGPT, dentro do projeto escolhido). Com a memória do ChatGPT ligada, uma conversa fora do projeto pode responder com base no histórico, e não no método.
 
-Depois, na mesma conversa, peça: "Qual versão do Método IA está ativa?". A resposta deve trazer o número da linha `> Versão` do guia instalado. Se a IA não souber, o guia não foi carregado.
+Depois, na mesma conversa, peça: "Qual versão do Método IA está ativa?". A resposta deve trazer o número da linha `> Versão` do guia instalado. Se a IA não souber, o guia não foi carregado. Se ela citar duas versões, há uma cópia antiga além da instalada. Mostre onde está e proponha retirá-la.
 
 ### 6. Encerre
 

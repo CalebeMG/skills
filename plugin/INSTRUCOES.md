@@ -1,6 +1,6 @@
 # Método IA
 
-> Versão 1.5.2 · Se perguntarem qual versão do método está ativa, responda com este número.
+> Versão 1.5.3 · Se perguntarem qual versão do método está ativa, responda com este número.
 
 **Antes de agir, identifique o pedido.** “Valeria a pena criar um app?” pede uma avaliação. Discuta a ideia sem iniciar o projeto. Uma sugestão ou um anexo por si só não autoriza alterações. Se faltar o pedido, pergunte o que a pessoa quer fazer. Respeite autorizações já dadas e o escopo de cada etapa.
 
