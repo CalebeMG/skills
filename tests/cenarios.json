@@ -1,9 +1,9 @@
 {
   "diagnosticar-problema": {"sim":["A exportação parou de funcionar ontem, investigue sem editar","Compare o erro com a versão anterior"],"nao":["Crie uma rotina de exportação","Traduza a mensagem de erro"]},
-  "entender-antes-de-fazer": {"sim":["Quero um aplicativo mas não sei para quem","Me ajude a definir o escopo da apresentação"],"nao":["Corrija só a ortografia","Troque azul por verde"]},
+  "entender-antes-de-fazer": {"sim":["Quero um aplicativo mas não sei para quem","Me ajude a definir o escopo da apresentação","Queria uma planilha para minhas finanças e nem sei do que preciso"],"nao":["Corrija só a ortografia","Troque azul por verde"]},
   "memoria-do-projeto": {"sim":["Salve as decisões sem acesso ao disco","Confira a memória antiga contra o estado atual","Faça um handoff de continuidade para outra IA","Prepare um handoff para revisão independente"],"nao":["O que é memória RAM?","Resuma esta notícia"]},
   "pesquisar-referencias": {"sim":["Compare fontes primárias sobre o método","Pesquise soluções existentes e cite versões"],"nao":["Use só o anexo, sem pesquisa externa","Corrija este título"]},
-  "projeto-sdd": {"sim":["Defina critérios e tarefas para o projeto","Qual o impacto da mudança no requisito R1?"],"nao":["Reescreva este parágrafo","O que significa SDD?"]},
+  "projeto-sdd": {"sim":["Defina critérios e tarefas para o projeto","Qual o impacto da mudança no requisito R1?"],"nao":["Reescreva este parágrafo","O que significa SDD?","Será que vale a pena transformar a planilha em aplicativo?"]},
   "organizar-computador": {"sim":["Planeje organizar Downloads sem mover nada","Quero desfazer a organização, mas editei o destino"],"nao":["Organize as ideias desta redação","Liste os arquivos sem reorganizar"]},
   "revisar-entrega": {"sim":["Valide os critérios sem acesso ao equipamento","Confira a entrega sem um segundo agente"],"nao":["Crie um rascunho livre","Explique o que é um teste"]},
   "licoes-aprendidas": {"sim":["Faça uma retrospectiva e sugira melhorias","O que aprendemos após repetir a falha?"],"nao":["Corrija um erro de digitação","Liste os próximos prazos"]},
