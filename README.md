@@ -6,12 +6,15 @@ Uma coleção em português para planejar, executar, revisar e retomar trabalhos
 
 ## Comece em qualquer IA
 
-Para aplicar o método desde a primeira mensagem, coloque [INSTRUCOES.md](INSTRUCOES.md) nas instruções persistentes do projeto ou cole o guia antes do pedido. A instalação do plugin por si só não garante que a IA leia o guia.
+**O jeito mais simples:** baixe o [pacote universal](dist/metodo-ia-universal-v1.5.0.zip), entregue-o à sua IA e peça “Instale o Método IA seguindo o INSTALAR.md.” A IA identifica o ambiente e diz o que fazer, em geral um único passo. Depois disso, converse normalmente: não é preciso citar o método nem as skills.
 
-1. **Só conversa** — copie o [guia para colar](INSTRUCOES.md) e escreva seu pedido. Para uma tarefa específica, cole o corpo da skill desejada a partir do título.
-2. **Com anexos** — extraia o [pacote universal](dist/metodo-ia-universal-v1.4.2.zip), anexe o guia e apenas os documentos relevantes. Peça explicitamente que sejam usados. Leve a memória atualizada para outra sessão quando necessário.
-3. **Com suporte a SKILL.md** — use as pastas de `skills/` e, se desejar, de `fluxos/` conforme o mecanismo do seu agente. Sem descoberta automática, indique o caminho do arquivo ou forneça o texto.
-4. **Com plugin** — o [adaptador opcional](plugin/README.md) mantém a instalação pelo marketplace e pelo arquivo [.plugin](dist/metodo-ia-v1.4.2.plugin).
+| Onde você usa | O que fica ativo sozinho |
+|---|---|
+| Claude Code com o [plugin](plugin/README.md) ([arquivo .plugin](dist/metodo-ia-v1.5.0.plugin)) | O guia é carregado no início de cada sessão por um hook, e as skills ficam disponíveis. |
+| Codex, Copilot, Cursor e outros agentes que leem `AGENTS.md` | O `AGENTS.md` do pacote, copiado para a raiz do projeto. |
+| Apps de chat (Claude, ChatGPT, Gemini) | O texto colado uma vez nas instruções do projeto ou nas instruções personalizadas. Se o campo for curto, use `NUCLEO.md`. |
+
+Para saber se está ativo, pergunte “Qual versão do Método IA você está usando?”. A resposta deve ser a versão do pacote.
 
 Exemplo de uso: “Retome com o MEMORIA.md anexado. Confira o que mudou e continue pela primeira tarefa pendente. Se não puder salvar, entregue a atualização em Markdown.”
 

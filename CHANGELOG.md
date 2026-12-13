@@ -1,5 +1,12 @@
 # Histórico
 
+## 1.5.0
+
+- O guia passa a chegar à IA sem ser colado: no Claude Code, o plugin o carrega no início de cada sessão; o pacote traz `AGENTS.md` para agentes que leem esse arquivo; `NUCLEO.md` cabe em campos curtos de instruções; `INSTALAR.md` orienta a própria IA a configurar o método no ambiente em que está. Motivo: em todas as avaliações até a 1.4.2 o guia só funcionou quando colado à mão, e o plugin instalava as skills sem ele.
+- O guia traz a versão no topo, para a IA dizer qual está ativa. Motivo: uma conta usada na avaliação tinha skills antigas sem nenhum aviso.
+- O guia passa a encaminhar para os procedimentos instalados sem esperar o nome e a oferecer o registro do estado nos marcos de um trabalho. Motivo: conferir antes de dizer “pronto” e salvar a memória dependiam de skills que só são lidas depois de acionadas.
+- Resultados das avaliações anteriores registrados em `tests/resultados.md`.
+
 ## 1.4.2
 
 - Quando a pessoa ainda está descobrindo o que precisa, o assistente apresenta uma proposta breve e aguarda aprovação mesmo em tarefas simples. Preserva aprovações e delegações anteriores.
