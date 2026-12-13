@@ -38,11 +38,12 @@ Todas as skills também funcionam como comando. Ex.: `/revisar-entrega`, `/licoe
 
 ## ⚙️ Como instalar
 
-- **Claude (app)**: abra o arquivo `metodo-ia.plugin` numa conversa e aceite a instalação pelo botão do cartão.
-- **Claude Code**: descompacte o `.plugin` (é um zip) numa pasta e rode `claude --plugin-dir <pasta>`, ou adicione a pasta a um marketplace local.
+- **Claude Code**: `/plugin marketplace add CalebeMG/skills` e depois `/plugin install metodo-ia@calebemg-skills`.
+- **App desktop do Claude**: em **Plugins → Add marketplace**, informe `CalebeMG/skills` e instale o **metodo-ia**.
+- **Arquivo `.plugin`**: abra numa conversa do Claude e aceite a instalação pelo botão do cartão.
 
 Para usar as skills sem o plugin (Cursor, Codex, ChatGPT, Gemini), veja os guias em `extras/` no repositório.
 
 ## 🔄 Versão
 
-1.0.4 · 2026-12-12 · Licença CC BY-NC-SA 4.0 (sem uso comercial) · Fonte: github.com/CalebeMG/skills. As skills são copiadas de `skills/` pelo script `scripts/montar-plugin.sh`. Edite sempre na fonte, nunca na cópia.
+1.0.4 · 2026-12-12 · Licença CC BY-NC-SA 4.0 (sem uso comercial) · Fonte: github.com/CalebeMG/skills. As skills são copiadas de `skills/` pelo script `scripts/montar-plugin.sh`. Edite sempre na fonte, nunca na cópia dentro de `plugin/`.

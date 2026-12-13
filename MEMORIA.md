@@ -37,6 +37,7 @@ Numa pasta qualquer, uma IA entende em segundos o que é o projeto, em que fase 
 - 2026-12-12 · Classificar pelo conteúdo na rodada principal, não numa segunda rodada opcional · o nome engana · usuário
 - 2026-12-12 · Juntar o histórico num único commit e publicar o repositório · usuário
 - 2026-12-12 · Licença sem uso comercial: CC BY-NC-SA 4.0 para conteúdo, PolyForm Noncommercial 1.0.0 para código; aplicada aos repositórios pessoais e ao EDF (com o acordo do Rodrigo) · usuário
+- 2026-12-12 · Repositório vira marketplace de plugins; a pasta `plugin/` fica completa no repositório, montada pelo script a partir de `skills/` · instalar pelo link do repo · usuário
 - 2026-12-12 · Aplicar no computador do usuário começando por uma pasta de teste · usuário
 
 ## 📌 Premissas, restrições e preferências
@@ -55,7 +56,8 @@ Numa pasta qualquer, uma IA entende em segundos o que é o projeto, em que fase 
 - `skills/`: fonte oficial de cada skill
 - `extras/`: guias de instalação e versões para colar
 - `scripts/empacotar-memoria.sh`: gera o zip da memoria-do-projeto
-- `plugin/` + `scripts/montar-plugin.sh`: partes do plugin e script que monta `dist/metodo-ia-v<versao>.plugin`
+- `plugin/` + `scripts/montar-plugin.sh`: o plugin completo (as skills são copiadas de `skills/` pelo script) e o `.plugin` em `dist/`
+- `.claude-plugin/marketplace.json`: torna o repositório um marketplace (`/plugin marketplace add CalebeMG/skills`)
 - Referências: GitHub Spec Kit (github.github.com/spec-kit), Kiro specs (kiro.dev/docs/specs), cc-sdd (github.com/gotalab/cc-sdd), skills file-organizer (ComposioHQ/awesome-claude-skills), Cline Memory Bank, skills de handoff, obra/superpowers brainstorming e verification-before-completion, mattpocock grill-me, skills de self-improvement (pskoett, jdrhyne), anthropics/skills skill-creator
 
 ## 🕓 Histórico

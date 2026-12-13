@@ -23,7 +23,19 @@ Cada skill é um conjunto de instruções que ensina a IA a fazer um tipo de tar
 
 ## 🔌 Plugin metodo-ia · v1.0.4
 
-As 8 skills acima juntas num plugin para Claude e Claude Code, com 4 comandos (`/novo-projeto`, `/retomar`, `/salvar-memoria`, `/organizar-pasta`) e o agente **revisor**. Detalhes em [plugin/README.md](plugin/README.md). Para gerar o pacote: `./scripts/montar-plugin.sh` → `dist/metodo-ia-v1.0.4.plugin`.
+As 8 skills acima juntas num plugin para Claude e Claude Code, com 4 comandos (`/novo-projeto`, `/retomar`, `/salvar-memoria`, `/organizar-pasta`) e o agente **revisor**. Detalhes em [plugin/README.md](plugin/README.md).
+
+**Instalar pelo GitHub** (este repositório é um marketplace de plugins):
+
+- **Claude Code:**
+  ```
+  /plugin marketplace add CalebeMG/skills
+  /plugin install metodo-ia@calebemg-skills
+  ```
+- **App desktop do Claude:** na página de **Plugins**, escolha **Add marketplace**, informe `CalebeMG/skills` e instale o **metodo-ia**.
+- **Arquivo:** baixe `dist/metodo-ia-v1.0.4.plugin` e abra no Claude.
+
+> A pasta `plugin/` é montada pelo script `./scripts/montar-plugin.sh` a partir de `skills/`. Edite sempre em `skills/` e rode o script antes do commit.
 
 O andamento do projeto está no [MEMORIA.md](MEMORIA.md).
 
@@ -42,7 +54,8 @@ skills/
 │       └── SKILL.md           ← instruções da skill (é só isso que vai para a IA)
 ├── extras/
 │   └── <nome-da-skill>/       ← guia de instalação e versões para colar (ChatGPT, Gemini)
-├── plugin/                    ← partes próprias do plugin (manifesto, comandos, agente)
+├── .claude-plugin/            ← marketplace.json (instalação pelo GitHub)
+├── plugin/                    ← o plugin completo (montado pelo script; não edite as skills aqui)
 ├── scripts/                   ← scripts que geram os pacotes para distribuir
 └── dist/                      ← pacotes .zip prontos para mandar a amigos
 ```
