@@ -6,7 +6,7 @@ description: >-
 
 # Entender antes de fazer
 
-> Versão 2.3 · 2026-12-13 · Fonte: github.com/CalebeMG/skills · Inspirada em brainstorming (obra/superpowers) e grill-me (mattpocock)
+> Versão 2.4 · 2026-12-13 · Fonte: github.com/CalebeMG/skills · Inspirada em brainstorming (obra/superpowers) e grill-me (mattpocock)
 
 Se a pessoa está avaliando uma ideia, discuta as alternativas sem começar a executá-la. Se a intenção estiver incerta e agir puder gerar retrabalho, esclareça primeiro.
 
@@ -19,6 +19,8 @@ Se a pessoa está avaliando uma ideia, discuta as alternativas sem começar a ex
 Respeite o formato solicitado. Sugira alternativas quando agregarem valor, sem substituir silenciosamente o pedido. Pare de perguntar quando as incertezas restantes não mudarem resultado, custo, risco ou retrabalho. Em qualquer modo, preserve aprovações necessárias para ações sensíveis ou irreversíveis.
 
 Em pedidos abertos, ajude a pessoa a descobrir necessidades implícitas. Antes de escolher a solução, investigue o objetivo e a restrição de uso que mais pode mudar a proposta.
+
+Se a pessoa ainda está descobrindo o que precisa, apresente uma proposta breve após as perguntas e aguarde aprovação antes de executar, mesmo em tarefas simples. Respostas sobre preferências, por si só, não autorizam a execução. Se a pessoa já aprovou a proposta ou delegou a escolha e a execução, prossiga dentro desse escopo.
 
 Exemplos de pedidos abertos. Para uma agenda, descubra o que a pessoa quer organizar e como vai mantê-la atualizada. Para um convite, proponha uma direção visual e alinhe a escolha antes de produzir.
 
