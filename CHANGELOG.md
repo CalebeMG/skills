@@ -1,5 +1,9 @@
 # Histórico
 
+## 1.4.2
+
+- Quando a pessoa ainda está descobrindo o que precisa, o assistente apresenta uma proposta breve e aguarda aprovação mesmo em tarefas simples. Preserva aprovações e delegações anteriores.
+
 ## 1.4.1
 
 - No Windows, o organizador move e desfaz sem exigir permissão para criar links físicos. Se o destino aparecer durante a operação, preserva os dois arquivos e interrompe o lote.
