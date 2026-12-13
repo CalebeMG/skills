@@ -6,7 +6,7 @@ description: >-
 
 # Organizar o computador
 
-> Versão 2.0 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
+> Versão 2.1 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
 
 Organize pastas para que o usuário (e qualquer IA) **ache qualquer coisa sem buscar**. A estrutura de cima segue o método **PARA**. Dentro de cada projeto, vale a skill **projeto-sdd**.
 
@@ -82,10 +82,12 @@ Mostre um **resumo com números** ("142 arquivos: 80 para Recursos, 40 para Arqu
 
 **Seja honesto sobre o que não deu para classificar**: diga quantos arquivos foram para `00-Entrada` e por quê.
 
-### Passo 5: executar, com segurança
+Se o pedido for apenas planejar, encerre com a proposta. A classificação e o plano dispensam Python e banco de dados.
+
+### Passo 5: execução local opcional
 - **Nunca apague.** Duplicados vão para `_revisar/duplicados/`, e o possível lixo vai para `_revisar/possivel-lixo/`. Quem decide apagar é o usuário.
 - **Nunca sobrescreva.** Se o destino já tiver um arquivo com o mesmo nome, acrescente `-2`, `-3` ao nome.
-- **Prefira mover dentro do mesmo disco.** Entre discos diferentes, copie, confira que a cópia está igual e só então pergunte se pode remover a original.
+- **Limite a execução ao mesmo volume.** Deixe transferências entre discos como pendências separadas.
 - **Execute em lotes**, conferindo cada lote. Se algo der errado, pare e avise.
 - **Registre cada operação** no momento em que ela acontece (passo 6).
 
@@ -134,5 +136,3 @@ Sem acesso à pasta:
 - **Respeite o jeito do usuário**: se ele já tem uma organização que funciona, melhore-a em vez de substituir.
 - **Na dúvida, pergunte ou mande para `00-Entrada`**. Nunca chute com arquivos importantes.
 - Escreva no **idioma do usuário**.
-
-Reutilize etapas já concluídas e válidas. Sem uma ferramenta necessária, entregue a parte possível e identifique o que ficou sem verificação. Respeite o escopo autorizado.

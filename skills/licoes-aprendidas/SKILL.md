@@ -6,7 +6,7 @@ description: >-
 
 # Lições aprendidas
 
-> Versão 2.0 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada nas skills de self-improvement
+> Versão 2.1 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada nas skills de self-improvement
 
 Cada projeto ensina algo. Esta skill transforma esse aprendizado em **melhorias concretas**: no próximo projeto, nas instruções da IA e nas próprias skills. Assim o fluxo de trabalho melhora com o uso.
 
@@ -72,5 +72,3 @@ Para cada melhoria, mostre:
 - **Sem culpa**: a lição é sobre o processo, não sobre a pessoa.
 - **Lição sem ação é só desabafo**: toda lição precisa de um destino (seção 2).
 - Escreva no **idioma do usuário**.
-
-Reutilize etapas já concluídas e válidas. Sem uma ferramenta necessária, entregue a parte possível e identifique o que ficou sem verificação. Respeite o escopo autorizado.

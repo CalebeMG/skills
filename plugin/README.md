@@ -1,4 +1,4 @@
-# 🧠 metodo-ia · v1.1.0
+# Método IA
 
 Um método completo para trabalhar com IA em qualquer projeto: código, faculdade, competição, vídeo, estudo, planejamento.
 
@@ -6,17 +6,18 @@ Um método completo para trabalhar com IA em qualquer projeto: código, faculdad
 perguntar → pesquisar → especificar → organizar → lembrar → revisar → aprender
 ```
 
+Para aplicar as orientações gerais, use [INSTRUCOES.md](INSTRUCOES.md) nas instruções do projeto. Esse guia substitui a antiga skill `coordenar-trabalho`.
+
 ## 🧩 O que vem no plugin
 
 ### Skills (a IA usa sozinha quando fazem sentido, ou você chama pelo nome)
 
 | Skill | O que faz |
 |---|---|
-| `coordenar-trabalho` | Seleciona etapas conforme o contexto. |
 | `diagnosticar-problema` | Investiga falhas e regressões. |
 | `entender-antes-de-fazer` | Esclarece apenas decisões relevantes. |
 | `pesquisar-referencias` | Pesquisa quando solicitado ou quando isso puder mudar a decisão. |
-| `projeto-sdd` | Estrutura o projeto com CONTEXTO, SPEC (critérios de aceite), PLANO, TAREFAS e MEMORIA. |
+| `projeto-sdd` | Organiza as tarefas e os critérios com o detalhamento necessário. |
 | `organizar-computador` | Organiza pastas pelo método PARA, com plano aprovado, sem apagar nem sobrescrever e com registro para desfazer. |
 | `memoria-do-projeto` | Mantém o MEMORIA.md para retomar o trabalho em qualquer sessão. |
 | `revisar-entrega` | Confere cada critério com evidência antes de dizer "pronto". |
@@ -36,7 +37,7 @@ Todas as skills também funcionam como comando. Ex.: `/revisar-entrega`, `/licoe
 
 ### Agente
 
-- **revisor**: revisor independente que confere a entrega contra a SPEC sem ver o histórico da conversa. É usado pela `revisar-entrega` em entregas importantes.
+- **revisor**: revisor independente que confere a entrega contra a SPEC sem ver o histórico da conversa. Pode ser usado em entregas importantes quando disponível e autorizado.
 
 ## ⚙️ Como instalar
 
@@ -48,4 +49,4 @@ Para usar as skills sem o plugin (Cursor, Codex, ChatGPT, Gemini), consulte o RE
 
 ## 🔄 Versão
 
-1.1.0 · 2026-12-12 · Licença CC BY-NC-SA 4.0 (sem uso comercial) · Fonte: github.com/CalebeMG/skills. As skills são copiadas de `skills/` e `fluxos/` pelo script `scripts/montar-plugin.sh`. Edite sempre na fonte, nunca na cópia dentro de `plugin/`.
+Consulte a versão em `.claude-plugin/plugin.json`. Licença CC BY-NC-SA 4.0 (sem uso comercial) · Fonte: github.com/CalebeMG/skills. As skills são copiadas de `skills/` e `fluxos/` pelo script `scripts/montar-plugin.sh`. Edite sempre na fonte, nunca na cópia dentro de `plugin/`.

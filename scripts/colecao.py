@@ -51,11 +51,16 @@ def run(action, choice=None):
     dist = ROOT / 'dist'
     plugin = ROOT / 'plugin'
     ver = (ROOT / 'VERSION').read_text().strip()
-    require(json.loads((plugin / '.claude-plugin/plugin.json').read_bytes())['version'] == ver,
-            'Versão do adaptador')
-    market = json.loads((ROOT / '.claude-plugin/marketplace.json').read_bytes())['plugins'][0]
-    require(market['version'] == ver and market['source'] == './plugin'
-            and re.fullmatch(r'\d+\.\d+\.\d+', ver), 'Versão ou marketplace')
+    require(re.fullmatch(r'\d+\.\d+\.\d+', ver), 'VERSION')
+    for manifest in (plugin / '.claude-plugin/plugin.json', ROOT / '.claude-plugin/marketplace.json'):
+        data = json.loads(manifest.read_bytes())
+        entry = data if manifest.name == 'plugin.json' else data['plugins'][0]
+        if manifest.name == 'marketplace.json':
+            require(entry['source'] == './plugin', manifest)
+        if build and entry['version'] != ver:
+            entry['version'] = ver
+            manifest.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        require(entry['version'] == ver, manifest)
     header(ROOT / 'templates/SKILL.md')
     header(plugin / 'agents/revisor.md')
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
@@ -72,7 +77,7 @@ def run(action, choice=None):
             require(version, folder)
             versions[name] = version[1]
             link = f'({group}/{name}/SKILL.md)'
-            require(link + (' · v' + version[1] if group == 'skills' else '') in readme, link)
+            require(link in readme, link)
             if group == 'skills':
                 require(all(len(cases[name][key]) >= 2 for key in ('sim', 'nao')), name)
             sources[name] = folder
@@ -85,7 +90,9 @@ def run(action, choice=None):
             entries['LICENSE'] = (ROOT / 'LICENSE').read_bytes()
             archive(dist / 'individuais' / f'{name}-v{versions[name]}.zip', entries, True)
         return
-    generated = {'INSTRUCOES.md': texts['coordenar-trabalho'],
+    guide = (ROOT / 'INSTRUCOES.md').read_bytes()
+    require(guide.strip(), 'Guia vazio')
+    generated = {'plugin/INSTRUCOES.md': guide,
                  'extras/memoria-do-projeto/colar-nas-instrucoes.md': texts['memoria-do-projeto']}
     for file, data in generated.items():
         if build:
@@ -114,9 +121,11 @@ def run(action, choice=None):
         '## Uso sem instalação\n\nCole INSTRUCOES.md e seu pedido. Em colar/ escolha apenas o módulo necessário. '
         'Para agentes compatíveis, use skills/ e fluxos/. Não envie dados privados. '
         'O utilitário de organização é opcional e exige leitura prévia de USO.md.\n').encode()
-    portable.update({'INSTRUCOES.md': generated['INSTRUCOES.md'], 'LICENSE': (ROOT / 'LICENSE').read_bytes()})
+    portable.update({'INSTRUCOES.md': guide, 'LICENSE': (ROOT / 'LICENSE').read_bytes()})
     archive(dist / f'metodo-ia-universal-v{ver}.zip', portable, build)
     archive(dist / f'metodo-ia-v{ver}.plugin', files(plugin), build)
+    for filename in (f'metodo-ia-universal-v{ver}.zip', f'metodo-ia-v{ver}.plugin'):
+        require(f'(dist/{filename})' in readme, filename)
     for link in re.findall(r'\]\(([^)#]+)\)', readme):
         require('://' in link or (ROOT / link).exists(), link)
     print(f'{len(sources)} módulos, cabeçalhos, catálogo, adaptador e pacotes OK')

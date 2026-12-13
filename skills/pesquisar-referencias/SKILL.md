@@ -6,7 +6,7 @@ description: >-
 
 # Pesquisar referências
 
-> Versão 2.0 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
+> Versão 2.1 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
 
 Antes de construir algo novo, descubra **o que já existe**. Assim você não reinventa a roda, aproveita ideias testadas por outras pessoas e encontra pontos que elas deixaram de fora, que são onde o nosso resultado pode ser melhor.
 
@@ -75,5 +75,3 @@ Sem essas skills, a pesquisa funciona normalmente.
 - **Seja honesto sobre o que não achou**: "não encontrei nada parecido" também é uma descoberta útil.
 - **Sem ferramenta de busca**, diga isso e ofereça o que você já sabe sobre o assunto, avisando que pode estar desatualizado.
 - Responda no **idioma do usuário**, mesmo que as fontes estejam em inglês.
-
-Reutilize etapas já concluídas e válidas. Sem uma ferramenta necessária, entregue a parte possível e identifique o que ficou sem verificação. Respeite o escopo autorizado.

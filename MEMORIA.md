@@ -1,6 +1,6 @@
 # Memória do projeto: coleção de skills + plugin metodo-ia
 
-> Atualizado em 2026-12-12 · sessão 2 · base verificada em 6b48839
+> Atualizado em 2026-12-12 · sessão 3 · base verificada em b3c6f1f
 
 ## 🎯 Objetivo
 Montar uma coleção de skills que melhora qualquer trabalho com IA (perguntar → pesquisar → especificar → organizar → lembrar → revisar → aprender, mais a fábrica de skills) e juntá-las no plugin `metodo-ia`, para uso próprio e para distribuir a amigos.
@@ -11,11 +11,12 @@ Numa pasta qualquer, uma IA entende em segundos o que é o projeto, em que fase 
 ## Estado atual
 
 - A coleção é independente da plataforma por solicitação do usuário. O plugin é opcional. O README descreve os modos de uso.
-- Fonte de instruções em `skills/` e `fluxos/`. Confira as versões em cada cabeçalho e a distribuição no manifesto. Histórico em CHANGELOG.md.
+- A coordenação está em `INSTRUCOES.md`. As fontes específicas ficam em `skills/` e `fluxos/`. A versão da distribuição vem de `VERSION`. Histórico em CHANGELOG.md.
 - Próxima verificação externa: comparar respostas reais nos ambientes disponíveis conforme tests/README.md.
 - Teste histórico em Downloads (2026-12-12): 1.250 de 1.330 arquivos soltos organizados. Esse teste precede o utilitário atual.
 
 ## 🧭 Decisões
+- 2026-12-12 · Simplificar o método e só adicionar etapas com benefício concreto. A matriz é opcional e o guia substitui a skill coordenadora. · usuário
 - 2026-12-12 · Coleção só em português, sem traduções; README com um parágrafo em inglês · as skills mandam responder no idioma do usuário, e manter duas versões dobraria a manutenção · usuário
 - 2026-12-12 · Distribuição por zip direto aos amigos, com versão no topo dos arquivos · escolha do usuário · usuário
 - 2026-12-12 · Duas camadas: PARA no computador + SDD dentro de cada projeto · SDD não serve para Downloads/documentos pessoais · sugestão da IA, aprovada
