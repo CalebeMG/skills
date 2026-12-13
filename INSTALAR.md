@@ -45,7 +45,7 @@ Pergunte, se ainda não souber: o método vale **para todos os projetos** ou **s
 
 **Claude app (claude.ai ou desktop)**
 1. Só este projeto: em **Projetos**, abra ou crie o projeto, edite as **instruções do projeto** e cole o texto completo de `INSTRUCOES.md`. Para todas as conversas: em **Configurações**, no campo de preferências pessoais, cole `NUCLEO.md`.
-2. Opcional: no app desktop, **Customize → Plugins → Add → Add marketplace → Add from a repository** (os rótulos podem aparecer traduzidos), informe `CalebeMG/skills` e instale o **metodo-ia** para ganhar as skills e os comandos. O passo 1 continua obrigatório: os hooks do plugin rodam no Cowork e no Claude Code, mas não no chat, então o plugin não entrega o guia nas conversas.
+2. Opcional: em claude.ai ou no app desktop, abra **Plugins → Adicionar → Adicionar marketplace → Adicionar de um repositório** (em inglês, **Customize → Plugins → Add → Add marketplace → Add from a repository**), informe `CalebeMG/skills`, clique em **Sincronizar** e adicione o **metodo-ia**. As skills e os comandos passam a valer no chat, no Cowork e no Claude Code, e o plugin acompanha o repositório com **Sincronizar automaticamente** ligado. Se a pessoa já tiver enviado skills do método à conta, desative as antigas para não haver duas versões. O passo 1 continua obrigatório: os hooks do plugin rodam no Cowork e no Claude Code, mas não no chat, então o plugin não entrega o guia nas conversas.
 3. Abra uma conversa nova (dentro do projeto, se escolheu projeto) para o teste.
 
 **ChatGPT**
