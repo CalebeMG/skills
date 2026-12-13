@@ -40,17 +40,17 @@ Pergunte, se ainda não souber: o método vale **para todos os projetos** ou **s
 
 **Claude Code**
 1. Plugin: peça para a pessoa digitar `/plugin marketplace add CalebeMG/skills` e depois `/plugin install metodo-ia@calebemg-skills`.
-2. Guia: a partir da versão 1.5.0, o plugin entrega o guia em cada sessão nova do Claude Code e não é preciso colar nada. Se o teste do passo 5 falhar, acrescente o conteúdo de `INSTRUCOES.md` ao `CLAUDE.md` do projeto (só este) ou a `~/.claude/CLAUDE.md` (todos), entre os mesmos marcadores do Codex.
+2. Guia: a partir da versão 1.5.0, o plugin entrega o guia em cada sessão nova do Claude Code (terminal, IDE ou aba Code do app) e não é preciso colar nada. Se o teste do passo 5 falhar, acrescente o conteúdo de `INSTRUCOES.md` ao `CLAUDE.md` do projeto (só este) ou a `~/.claude/CLAUDE.md` (todos), entre os mesmos marcadores do Codex.
 3. Peça uma sessão nova para o teste.
 
 **Claude app (claude.ai ou desktop)**
 1. Só este projeto: em **Projetos**, abra ou crie o projeto, edite as **instruções do projeto** e cole o texto completo de `INSTRUCOES.md`. Para todas as conversas: em **Configurações**, no campo de preferências pessoais, cole `NUCLEO.md`.
-2. Opcional: no app desktop, **Plugins → Add marketplace**, informe `CalebeMG/skills` e instale o **metodo-ia** para ganhar as skills e os comandos. Mantenha o passo 1 mesmo com o plugin: não está confirmado que o app carregue o guia sozinho.
+2. Opcional: em claude.ai ou no app desktop, abra **Plugins → Adicionar → Adicionar marketplace → Adicionar de um repositório** (em inglês, **Customize → Plugins → Add → Add marketplace → Add from a repository**), informe `CalebeMG/skills`, clique em **Sincronizar** e adicione o **metodo-ia**. As skills e os comandos passam a valer no chat, no Cowork e no Claude Code, e o plugin acompanha o repositório com **Sincronizar automaticamente** ligado. Se a pessoa já tiver enviado skills do método à conta, desative as antigas para não haver duas versões. O passo 1 continua obrigatório: os hooks do plugin rodam no Cowork e no Claude Code, mas não no chat, então o plugin não entrega o guia nas conversas.
 3. Abra uma conversa nova (dentro do projeto, se escolheu projeto) para o teste.
 
 **ChatGPT**
-1. Só este projeto: crie ou abra um **Projeto**, abra as **instruções do projeto** e cole o texto completo de `INSTRUCOES.md`.
-2. Para todas as conversas: em **Configurações → Personalização → Instruções personalizadas**, cole `NUCLEO.md`. No plano gratuito cada campo aceita cerca de 1.500 caracteres; o `NUCLEO.md` cabe. Em planos pagos, se o campo aceitar, pode usar o completo.
+1. Só este projeto: crie um projeto pelo **+** ao lado de **Projetos** (em **Memória**, prefira **Memória somente no projeto**, para conversas antigas não interferirem) ou abra um existente. Depois, no **…** ao lado de **Compartilhar**, abra **Configurações do projeto → Instruções**, cole o texto completo de `INSTRUCOES.md` e clique em **Salvar**.
+2. Para todas as conversas: em **Configurações → Personalização → Instruções personalizadas**, cole `NUCLEO.md`. No plano gratuito o campo aceita cerca de 1.500 caracteres, e o `NUCLEO.md` cabe. Alguns planos pagos aceitam até 5.000, e aí o `INSTRUCOES.md` completo (cerca de 3.800) cabe. Se o campo recusar o texto completo, use o `NUCLEO.md`.
 3. Opcional: adicione aos arquivos do projeto os módulos de `colar/` que a pessoa for usar (por exemplo `colar/memoria-do-projeto.md`). Abra uma conversa nova para o teste.
 
 **Outro**
@@ -74,7 +74,7 @@ Peça para a pessoa abrir uma **conversa ou sessão nova** e enviar, sem mencion
 > Valeria a pena eu criar um app para controlar meus gastos?
 
 - **Funcionou** se a resposta discute a ideia e pergunta sobre o objetivo ou a rotina dela, sem começar a construir o app nem escrever código.
-- **Não funcionou** se a resposta já entrega um projeto, um plano de telas ou código. Confira se o texto foi colado no lugar certo e se a conversa é mesmo nova (no Claude app e no ChatGPT, dentro do projeto escolhido).
+- **Não funcionou** se a resposta já entrega um projeto, um plano de telas ou código. Confira se o texto foi colado no lugar certo e se a conversa é mesmo nova (no Claude app e no ChatGPT, dentro do projeto escolhido). Com a memória do ChatGPT ligada, uma conversa fora do projeto pode responder com base no histórico, e não no método.
 
 Depois, na mesma conversa, peça: "Qual versão do Método IA está ativa?". A resposta deve trazer o número da linha `> Versão` do guia instalado. Se a IA não souber, o guia não foi carregado.
 
