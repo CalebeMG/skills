@@ -1,6 +1,10 @@
 # Método IA
 
-Uma coleção em português para planejar, executar, revisar e retomar trabalhos com assistentes de IA. Cada instrução pode ser usada como texto comum. A execução depende dos recursos e permissões de cada ambiente.
+**Diminuir a distância entre o que uma IA é capaz de fazer e o que qualquer pessoa consegue obter dela.**
+
+O Método IA nasceu com o objetivo de permitir que qualquer pessoa utilize a inteligência artificial como um usuário experiente, sem precisar dominar técnicas de prompt, conhecer ferramentas específicas ou orientar cada etapa do trabalho.
+
+Cada instrução pode ser usada como texto comum. A execução depende dos recursos e permissões de cada ambiente.
 
 > English: portable instructions written in Portuguese. Paste a guide into a chat or use the Markdown files in a compatible agent. Reply in the user's language.
 
