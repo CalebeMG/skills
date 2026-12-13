@@ -1,6 +1,6 @@
 # Memória do projeto
 
-> Versão 2.0 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
+> Versão 2.1 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
 
 Mantenha um arquivo **MEMORIA.md** com tudo o que é preciso para continuar o projeto, para que:
 - uma **sessão nova** retome o trabalho de onde parou, sem o usuário reexplicar nada;
@@ -108,5 +108,3 @@ Copie este modelo ao criar a memória. Remova as seções que não fizerem senti
 > Leia este MEMORIA.md inteiro. Estamos trabalhando em <objetivo em uma frase>.
 > O próximo passo é <próximo passo>. Confira o estado atual antes de começar e me diga se algo mudou.
 ```
-
-Reutilize etapas já concluídas e válidas. Sem uma ferramenta necessária, entregue a parte possível e identifique o que ficou sem verificação. Respeite o escopo autorizado.

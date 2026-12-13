@@ -1,5 +1,4 @@
 {
-  "coordenar-trabalho": {"sim":["Planeje, execute e revise sem repetir a pesquisa anexa","Retome o projeto com as decisões aprovadas"],"nao":["Converta 1 km para metros","Corrija uma vírgula"]},
   "diagnosticar-problema": {"sim":["A exportação parou de funcionar ontem, investigue sem editar","Compare o erro com a versão anterior"],"nao":["Crie uma rotina de exportação","Traduza a mensagem de erro"]},
   "entender-antes-de-fazer": {"sim":["Quero um aplicativo mas não sei para quem","Me ajude a definir o escopo da apresentação"],"nao":["Corrija só a ortografia","Troque azul por verde"]},
   "memoria-do-projeto": {"sim":["Salve as decisões sem acesso ao disco","Confira a memória antiga contra o estado atual"],"nao":["O que é memória RAM?","Resuma esta notícia"]},

@@ -18,6 +18,15 @@ class Collection(unittest.TestCase):
     def test_distribution(self):
         colecao.run('validar')
 
+    def test_standalone_guide(self):
+        guide = (ROOT / 'INSTRUCOES.md').read_bytes()
+        self.assertEqual(guide, (ROOT / 'plugin/INSTRUCOES.md').read_bytes())
+        self.assertFalse((ROOT / 'skills/coordenar-trabalho').exists())
+        version = (ROOT / 'VERSION').read_text().strip()
+        with colecao.ZipFile(ROOT / 'dist' / f'metodo-ia-universal-v{version}.zip') as package:
+            self.assertEqual(guide, package.read('INSTRUCOES.md'))
+            self.assertFalse(any('coordenar-trabalho' in name for name in package.namelist()))
+
     def test_portable(self):
         for folder in ('skills', 'fluxos'):
             for file in (ROOT / folder).glob('*/SKILL.md'):
