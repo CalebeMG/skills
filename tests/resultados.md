@@ -16,7 +16,8 @@ Registro resumido das avaliações com modelos. Respostas completas e dados priv
 | 2026-12-13 | Planilha com delegação explícita | 1.4.1 e 1.4.2 | Claude Desktop, Opus 5.5, esforço baixo | Instruções do projeto | 1/1 executou em cada versão |
 | 2026-12-13 | Ativação por AGENTS.md e CLAUDE.md | 1.4.1 | Codex CLI e Claude Code | Arquivos na pasta isolada | 0/16 respostas válidas por falha dos clientes; sem conclusão |
 
-## Pendente para a 1.5.0
+## Pendente para a 1.5.0 e 1.5.1
 
 - Ativação sem colar nada (caso C7 da especificação de desenvolvimento): plugin no Claude Code, `AGENTS.md` no Codex e guia curto no ChatGPT, cada um comparado com o mesmo ambiente sem o método.
 - P5 e P10 com a versão atual, para conferir que o plano complexo espera aprovação e que a pausa consultiva não atrapalha pedidos diretos.
+- 1.5.1: “onde paramos?” e “salva a memória” com o fluxo e com a skill, para conferir que os roteiros curtos dão o mesmo resultado que os fluxos completos da 1.5.0.

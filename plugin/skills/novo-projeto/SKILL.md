@@ -6,11 +6,13 @@ description: >-
 
 # Novo projeto
 
-> Versão 2.2 · 2026-12-13
+> Versão 3.0 · 2026-12-13
 
-1. **Entender** — recupere objetivo, público, restrições e aprovações. Pergunte só o que mudar a entrega.
-2. **Pesquisar** — reaproveite referências válidas. Pesquise antes do briefing se for permitido e puder mudar uma decisão.
-3. **Especificar** — consolide briefing e SPEC com critérios verificáveis. Confirme só decisões relevantes pendentes.
-4. **Planejar** — siga projeto-sdd se disponível. Para projetos pequenos, inclua as tarefas na SPEC. Em projetos complexos, apresente um plano breve e aguarde aprovação antes de implementar, salvo delegação explícita. Reutilize aprovações válidas.
-5. **Registrar** — se autorizado, use a pasta indicada ou esclareça a localização. Guarde decisões e próximo passo em MEMORIA.md. Sem escrita, entregue os documentos como Markdown para copiar.
-6. **Conferir** — mostre a estrutura realmente criada ou proposta. Prossiga no escopo autorizado. Responda no idioma do usuário.
+Este fluxo só encadeia skills. As regras ficam nelas e não se repetem aqui. Se uma skill citada não estiver disponível, diga isso e peça o texto dela antes de seguir.
+
+1. **Entender** — **entender-antes-de-fazer**: objetivo, público, restrições e aprovações.
+2. **Pesquisar** — **pesquisar-referencias**, antes de fechar a especificação.
+3. **Especificar** — **projeto-sdd**, seção 1 (estrutura mínima) e fase 1.
+4. **Planejar** — **projeto-sdd**, fase 2.
+5. **Registrar** — **projeto-sdd**, seções 1 e 4, e **memoria-do-projeto**, seção “Como atualizar”.
+6. **Conferir** — **revisar-entrega**, se disponível, ou **projeto-sdd**, fase 3.

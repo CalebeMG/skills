@@ -6,7 +6,7 @@ description: >-
 
 # Projeto SDD
 
-> Versão 2.3 · 2026-12-13 · Fonte: github.com/CalebeMG/skills · Inspirada no GitHub Spec Kit e no Kiro
+> Versão 2.4 · 2026-12-13 · Fonte: github.com/CalebeMG/skills · Inspirada no GitHub Spec Kit e no Kiro
 
 Defina o que entregar e como verificar antes de planejar a execução. Se a pessoa apenas consulta o andamento ou avalia uma ideia, responda sem criar nem alterar arquivos.
 
@@ -16,7 +16,7 @@ Defina o que entregar e como verificar antes de planejar a execução. Se a pess
 - **Projeto pequeno** — use uma lista na `SPEC.md` com objetivo, critérios e tarefas. Para retomar em outra sessão, guarde decisões e próximo passo em `MEMORIA.md`.
 - **Várias frentes ou responsáveis** — separe contexto permanente, plano e tarefas quando tiverem usos distintos. Em projetos grandes, use `specs/001-cadastro/` por frente se isso facilitar o acompanhamento.
 
-Respeite a estrutura existente, inclusive as convenções do código. Crie `docs/`, `referencias/` e `entregas/` só quando tiver conteúdo para elas.
+Respeite a estrutura existente, inclusive as convenções do código. Crie `docs/`, `referencias/` e `entregas/` só quando tiver conteúdo para elas. Com escrita autorizada, use a pasta indicada ou pergunte onde criar. Ao final, mostre a estrutura realmente criada ou apenas proposta.
 
 ## 2. As fases
 

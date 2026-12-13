@@ -1,23 +1,24 @@
 # Memória do projeto
 
-> Versão 2.2 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
+> Versão 2.3 · 2026-12-13 · Fonte: github.com/CalebeMG/skills
 
 ## 1. Retomar
 
-Leia a memória disponível e confira as fontes atuais. Responda no idioma do usuário com fase e próximo passo. Se o pedido for continuar, avance no escopo autorizado. Em uma consulta de estado ou transferência, preserve os arquivos.
+Procure `MEMORIA.md`, `CONTEXTO.md`, `SPEC.md`, `PLANO.md` e `TAREFAS.md` na pasta, nos arquivos do projeto ou na conversa, e leia nessa ordem. Se houver uma pasta `specs/`, veja qual frente está em andamento. Confira as fontes atuais e responda no idioma do usuário em até quatro linhas: o projeto em uma frase, a fase, o andamento (tarefas concluídas sobre o total, se houver uma lista) e o próximo passo, citando a tarefa. Se o pedido for continuar, avance no escopo autorizado. Em uma consulta de estado ou transferência, preserve os arquivos.
 
 - Use o pedido vigente para identificar a intenção e a especificação aprovada para os requisitos. Se uma alteração ainda não consta nela, sinalize a diferença.
 - Confira resultados nos dados originais, implementação em código e testes, progresso nas tarefas e respectivas evidências. Consulte o histórico para mudanças anteriores.
-- Se houver conflito, identifique as versões e separe o esperado do observado. Um teste que falha não redefine o requisito. Pergunte apenas se a divergência impedir uma decisão importante.
+- Se houver conflito, identifique as versões e separe o esperado do observado. Um teste que falha não redefine o requisito. Avise a divergência e corrija a memória só se o pedido incluir escrita. Pergunte apenas se a divergência impedir uma decisão importante.
+- Sem memória, diga isso numa linha e ofereça criá-la a partir do que existe na pasta ou iniciar o projeto com objetivo, critérios e tarefas.
 
 ## 2. Como atualizar
 
-Atualize quando solicitado ou, com autorização, ao mudar uma decisão, concluir uma etapa ou encerrar uma sessão longa. Agrupe detalhes menores. Se o projeto ainda não tiver memória, ofereça criá-la quando houver perspectiva de retomada.
+Atualize na hora quando solicitado, sem esperar um marco, ou, com autorização, ao mudar uma decisão, concluir uma etapa ou encerrar uma sessão longa. Agrupe detalhes menores. Se o projeto ainda não tiver memória, ofereça criá-la quando houver perspectiva de retomada.
 
-1. Confira fatos nas fontes. Atribua relatos a quem os forneceu. Marque premissas assumidas, hipóteses em teste e recomendações pendentes quando isso afetar o próximo passo.
+1. Confira fatos nas fontes, reabrindo os arquivos e revendo a conversa. Marque como *(não verificado)* o que não conseguir conferir. Atribua relatos a quem os forneceu. Marque premissas assumidas, hipóteses em teste e recomendações pendentes quando isso afetar o próximo passo.
 2. Registre uma escolha como decisão apenas se tomada ou aprovada, com autor e motivo. Uma sugestão sem resposta permanece proposta. Aproveite o briefing já confirmado.
-3. Reescreva estado e pendências. Preserve tentativas úteis e resuma o histórico após cinco sessões. Mantenha até cerca de 150 linhas, data, sessão, revisão consultada quando conhecida e um texto curto para retomar. Aponte os arquivos em vez de duplicar conteúdo. Exclua segredos e dados pessoais sensíveis.
-4. Antes de salvar, releia a versão atual e preserve alterações concorrentes. Pare em caso de conflito. Sem escrita, entregue Markdown completo para copiar. Se o original existir mas não estiver acessível, forneça só o acréscimo até obtê-lo. Informe o que foi salvo ou o que precisa ser levado à próxima conversa.
+3. Reescreva estado, pendências e próximo passo juntos. Preserve tentativas úteis e resuma o histórico após cinco sessões. Mantenha até cerca de 150 linhas, data, sessão, revisão consultada quando conhecida e um texto curto para retomar. Aponte os arquivos em vez de duplicar conteúdo. Exclua segredos e dados pessoais sensíveis.
+4. Antes de salvar, releia a versão atual e preserve alterações concorrentes. Pare em caso de conflito. Sem escrita, entregue Markdown completo para copiar. Se o original existir mas não estiver acessível, forneça só o acréscimo até obtê-lo. Informe em uma linha o que foi salvo ou o que precisa ser levado à próxima conversa.
 
 ## 3. Handoff para outra IA
 

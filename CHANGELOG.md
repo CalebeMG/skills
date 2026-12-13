@@ -1,5 +1,9 @@
 # Histórico
 
+## 1.5.1
+
+- Os quatro fluxos (`novo-projeto`, `retomar`, `salvar-memoria`, `organizar-pasta`) viram roteiros curtos que só indicam a skill de cada etapa. O que eles tinham de próprio passou para as skills: a ordem de leitura, a resposta em quatro linhas e o caso sem memória para `memoria-do-projeto`, junto com a marca *(não verificado)* e a atualização na hora; o recorte de uma pasta só e o destino por tipo de pasta para `organizar-computador`; a pasta de destino e a estrutura mostrada ao final para `projeto-sdd`. Motivo: a mesma regra estava em até cinco arquivos e cada ajuste num deles deixava os outros com a versão antiga (R12.4; avaliação independente, seções 3.2 e 3.3). O fluxo pedido pelo nome continua existindo e chega às mesmas regras da skill que concorre com ele. Controles que precisam continuar funcionando: a retomada sem perguntas repetidas (consulta de estado sem alterar arquivos) e a organização sem aprovação limitada ao plano. Sem avaliação comportamental nesta versão.
+
 ## 1.5.0
 
 - O guia passa a chegar à IA sem ser colado: no Claude Code, o plugin o carrega no início de cada sessão; o pacote traz `AGENTS.md` para agentes que leem esse arquivo; `NUCLEO.md` cabe em campos curtos de instruções; `INSTALAR.md` orienta a própria IA a configurar o método no ambiente em que está. Motivo: em todas as avaliações até a 1.4.2 o guia só funcionou quando colado à mão, e o plugin instalava as skills sem ele.

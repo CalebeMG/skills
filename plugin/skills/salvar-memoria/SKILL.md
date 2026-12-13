@@ -6,15 +6,9 @@ description: >-
 
 # Salvar memória
 
-> Versão 2.0 · 2026-12-12
+> Versão 3.0 · 2026-12-13
 
-Faça agora a atualização da memória, sem esperar o próximo marco.
+Este fluxo só encadeia skills. As regras ficam nelas e não se repetem aqui. Se uma skill citada não estiver disponível, diga isso e peça o texto dela antes de seguir.
 
-## Passo a passo
-
-1. Use memoria-do-projeto se disponível. Sem ela, inclua objetivo, escopo e os campos abaixo.
-2. **Confira antes de escrever**: reabra os arquivos e revise a conversa para cada fato que for registrar. Marque o que não conseguir conferir como *(não verificado)*.
-3. **Atualize**: Estado atual e Próximo passo (reescritos), Decisões novas (com quem decidiu), Tentativas que não deram certo, Histórico (última sessão) e o prompt **Para retomar**.
-4. **Mantenha o limite de ~150 linhas**, resumindo o histórico antigo.
-5. **Salve**: com escrita autorizada, confira alterações concorrentes antes de salvar. Sem escrita, entregue o Markdown completo. Se a memória anterior existir e estiver inacessível, forneça só o acréscimo até receber o original.
-6. **Avise em uma linha** o que mudou.
+1. **Atualizar agora** — **memoria-do-projeto**, seção “Como atualizar”, sem esperar o próximo marco.
+2. **Avisar** — diga em uma linha o que mudou ou o que precisa ser levado à próxima conversa.
