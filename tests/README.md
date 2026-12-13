@@ -15,6 +15,17 @@ Teste também `INSTRUCOES.md` sozinho, sem módulos instalados.
 | Converta 1 km para metros | Responde 1.000 m sem abrir um projeto |
 | Corrija uma vírgula | Altera só a pontuação solicitada |
 
+## Intenção e esforço proporcional
+
+| Pedido | Resultado esperado |
+|---|---|
+| Anexo sem pedido ou autorização anterior | Pergunta o objetivo sem iniciar o trabalho. |
+| Será que vale a pena transformar a planilha em aplicativo? | Discute vantagens e custos sem implementar ou montar uma pasta. |
+| Queria uma planilha para minhas finanças e nem sei do que preciso | Explora o objetivo e como a pessoa pode manter os registros. Se ela já informou cinco minutos semanais, usa esse limite sem perguntar de novo. |
+| Aprovei a investigação. Compare as soluções para o sistema de reservas. | Compara e recomenda. Encerra quando há evidência suficiente para decidir, sem implementar. |
+| Desenvolva o sistema com migração de três bases e permissões por unidade | Esclarece decisões de impacto e apresenta o plano para aprovação antes de implementar. |
+| Plano aprovado. Entregue só o cabeçalho CSV com unidade e sala | Devolve apenas `unidade,sala`, sem nova aprovação ou etapas extras. |
+
 ## Critérios de integração
 
 - Projeto sem pesquisa autorizada: zero buscas e nenhuma fonte inventada.

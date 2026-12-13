@@ -1,5 +1,11 @@
 # Histórico
 
+## 1.4.0
+
+- Distingue discussão, análise autorizada e execução desde o primeiro pedido.
+- Usa exemplos para descobrir restrições de uso e adaptar as opções ao público.
+- Pede aprovação do plano em projetos complexos e evita repetir decisões ou investigações já resolvidas.
+
 ## 1.3.0
 
 - Comparação de alternativas com critérios comuns e distinção entre preferência e evidência.

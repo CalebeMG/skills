@@ -1,14 +1,14 @@
 ---
 name: projeto-sdd
 description: >-
-  Use ao começar um projeto novo, ao adotar SDD numa pasta existente ou quando perguntarem em que fase o projeto está: cria a estrutura spec → plano → tarefas, conduz as fases e mantém os arquivos que fazem a IA entender o projeto na hora.
+  Use para planejar ou executar um projeto autorizado, adotar SDD numa pasta ou consultar o andamento.
 ---
 
 # Projeto SDD
 
-> Versão 2.2 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada no GitHub Spec Kit e no Kiro
+> Versão 2.3 · 2026-12-13 · Fonte: github.com/CalebeMG/skills · Inspirada no GitHub Spec Kit e no Kiro
 
-Defina o que entregar e como verificar antes de planejar a execução. Se a pergunta for apenas sobre andamento, consulte o material existente e responda sem criar nem alterar arquivos.
+Defina o que entregar e como verificar antes de planejar a execução. Se a pessoa apenas consulta o andamento ou avalia uma ideia, responda sem criar nem alterar arquivos.
 
 ## 1. Escolha a estrutura mínima
 
@@ -23,7 +23,7 @@ Respeite a estrutura existente, inclusive as convenções do código. Crie `docs
 Reaproveite o que já foi aprovado. Esclareça mudanças de escopo ou risco antes de seguir.
 
 1. **Especifique** objetivo, público, escopo e critérios verificáveis. Pesquise se permitido e útil. Aproveite o briefing existente.
-2. **Planeje** a abordagem de menor complexidade que atenda aos critérios. Divida o trabalho em tarefas verificáveis.
+2. **Planeje** a abordagem de menor complexidade que atenda aos critérios. Divida o trabalho em tarefas verificáveis. Em projetos complexos, apresente as etapas, os riscos relevantes e como conferir o resultado. Aguarde aprovação do plano antes de implementar, salvo delegação explícita. A aprovação de uma análise cobre apenas a análise.
 3. **Execute e confira** cada entrega. Registre pendências e reaproveite evidências. Ao mudar requisito, parâmetro ou premissa, siga as dependências até as entregas finais. Por exemplo, ao corrigir uma massa, confira os cálculos derivados, gráficos, tabelas e conclusões que a usam. Atualize somente o que estiver autorizado, reabra verificações invalidadas e indique o que ficou pendente. Preserve resultados independentes.
 
 ### Rastreabilidade proporcional
