@@ -1,5 +1,12 @@
 # Histórico
 
+## 1.3.0
+
+- Comparação de alternativas com critérios comuns e distinção entre preferência e evidência.
+- Análise de dependências, preservação do escopo e verificação de regressões.
+- Handoff de continuidade e de revisão independente na própria memória.
+- Revisão de regras existentes antes de criar novas instruções.
+
 ## 1.2.0
 
 - A coordenação passa para `INSTRUCOES.md`. Quem usava `coordenar-trabalho` pode colar o guia nas instruções do projeto.

@@ -1,27 +1,18 @@
 ---
 name: revisar-entrega
 description: >-
-  Use antes de dizer que um trabalho está pronto, ao terminar uma etapa ou entrega, ou quando o usuário pedir revisão: confere cada critério de aceite com evidência concreta, faz uma crítica independente e transforma o que falhou em tarefas.
+  Use antes de dizer que um trabalho está pronto, ao terminar uma etapa ou entrega, ou quando o usuário pedir revisão: confere cada critério de aceite com evidência concreta, revisa o resultado e transforma o que falhou em tarefas.
 ---
 
 # Revisar a entrega
 
-> Versão 2.1 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada em verification-before-completion (obra/superpowers)
+> Versão 2.2 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada em verification-before-completion (obra/superpowers)
 
-**Evidência antes de afirmação.** Nada é declarado "pronto", "funcionando" ou "aprovado" sem uma prova conferida agora, nesta sessão. Esta skill fecha o ciclo: a *entender-antes-de-fazer* garante que o pedido foi entendido, e esta garante que ele foi cumprido.
+## 1. Delimite a revisão
 
-## Quando usar
+Recupere o pedido vigente e os critérios aprovados na especificação ou no briefing. Use a memória como pista e resolva divergências pelas fontes. Se faltar um critério, derive-o do objetivo explícito ou esclareça uma dúvida que afete a avaliação.
 
-- **Antes de dizer que terminou** qualquer trabalho que tenha critério de sucesso.
-- **No fim de uma etapa** ou antes de mover algo para `entregas/final/` (skill **projeto-sdd**).
-- **Quando o usuário pedir**: "revisa", "confere se está tudo certo", "está pronto?".
-
-## 1. Levante os critérios
-
-Procure, nesta ordem:
-1. os **critérios de aceite** da `SPEC.md` (skill **projeto-sdd**);
-2. o **critério de sucesso** do briefing (skill **entender-antes-de-fazer**) ou do `MEMORIA.md`;
-3. se não houver nada escrito, derive os critérios do pedido e pergunte apenas sobre dúvidas relevantes.
+Compare a entrega com a versão anterior, quando disponível. Identifique alterações alheias ao pedido, confira o que deveria permanecer intacto e verifique um caso relacionado que antes funcionava. Quando a verificação de regressões exigir uma versão ausente, diga que não foi possível excluir regressões. Uma revisão sem autorização de edição termina com os achados.
 
 ## 2. Confira cada critério com evidência
 
@@ -51,7 +42,7 @@ Depois dos critérios, revise como alguém de fora que **não viu o trabalho sen
 - Há erros de clareza, consistência, segurança ou apresentação?
 - Que etapa, dependência ou documento pode ser removido sem perder qualidade ou proteção?
 
-**Em entregas importantes** (que vão para outras pessoas, custam caro ou não têm volta): se você puder usar um agente separado autorizado, peça a ele a revisão, passando só a SPEC e a entrega, sem o histórico da conversa. Sem essa opção, faça a revisão crítica em um passo separado e diga ao usuário que ela não foi independente.
+**Em entregas importantes** (que vão para outras pessoas, custam caro ou não têm volta): se você puder usar um agente separado autorizado, peça a ele a revisão, passando a SPEC e a entrega com os dados e passos essenciais para conferir os critérios, sem pareceres anteriores. Sem essa opção, faça a revisão crítica em um passo separado e diga ao usuário que ela não foi independente.
 
 ## 4. Entregue o resultado da revisão
 
@@ -72,7 +63,7 @@ Para um ajuste simples, informe o resultado em uma frase. Use a tabela quando ho
 **Veredito:** aprovado | aprovado com ressalvas | não aprovado | inconclusivo
 ```
 
-- O que **não passou** vira tarefa nova (em `TAREFAS.md`, se houver).
+- Proponha uma tarefa para cada falha confirmada.
 - Só diga "pronto" com **todos os critérios ✅**. Com pendências, diga exatamente o que falta.
 - Em revisão somente de leitura, apresente as pendências na resposta. Atualize arquivos apenas se autorizado.
 

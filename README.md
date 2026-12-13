@@ -7,11 +7,18 @@ Uma coleção em português para planejar, executar, revisar e retomar trabalhos
 ## Comece em qualquer IA
 
 1. **Só conversa** — copie o [guia para colar](INSTRUCOES.md) e escreva seu pedido. Para uma tarefa específica, cole o corpo da skill desejada a partir do título.
-2. **Com anexos** — extraia o [pacote universal](dist/metodo-ia-universal-v1.2.0.zip), anexe o guia e apenas os documentos relevantes. Peça explicitamente que sejam usados. Leve a memória atualizada para outra sessão quando necessário.
+2. **Com anexos** — extraia o [pacote universal](dist/metodo-ia-universal-v1.3.0.zip), anexe o guia e apenas os documentos relevantes. Peça explicitamente que sejam usados. Leve a memória atualizada para outra sessão quando necessário.
 3. **Com suporte a SKILL.md** — use as pastas de `skills/` e, se desejar, de `fluxos/` conforme o mecanismo do seu agente. Sem descoberta automática, indique o caminho do arquivo ou forneça o texto.
-4. **Com plugin** — o [adaptador opcional](plugin/README.md) mantém a instalação pelo marketplace e pelo arquivo [.plugin](dist/metodo-ia-v1.2.0.plugin).
+4. **Com plugin** — o [adaptador opcional](plugin/README.md) mantém a instalação pelo marketplace e pelo arquivo [.plugin](dist/metodo-ia-v1.3.0.plugin).
 
 Exemplo de uso: “Retome com o MEMORIA.md anexado. Confira o que mudou e continue pela primeira tarefa pendente. Se não puder salvar, entregue a atualização em Markdown.”
+
+## Como transferir o trabalho para outra IA
+
+Use [memoria-do-projeto](skills/memoria-do-projeto/SKILL.md) e peça uma das duas modalidades. O resultado pode ser copiado para outra conversa.
+
+- **“Faça um handoff de continuidade.”** Inclui as decisões, o que preservar, as pendências e a próxima ação.
+- **“Prepare um handoff de revisão independente.”** Fornece a entrega, os dados e critérios necessários para conferir o trabalho, sem revelar o parecer anterior.
 
 ## Quando detalhar o plano
 

@@ -19,7 +19,7 @@ Para aplicar as orientações gerais, use [INSTRUCOES.md](INSTRUCOES.md) nas ins
 | `pesquisar-referencias` | Pesquisa quando solicitado ou quando isso puder mudar a decisão. |
 | `projeto-sdd` | Organiza as tarefas e os critérios com o detalhamento necessário. |
 | `organizar-computador` | Organiza pastas pelo método PARA, com plano aprovado, sem apagar nem sobrescrever e com registro para desfazer. |
-| `memoria-do-projeto` | Mantém o MEMORIA.md para retomar o trabalho em qualquer sessão. |
+| `memoria-do-projeto` | Mantém o MEMORIA.md e prepara transferências de continuidade ou revisão independente. |
 | `revisar-entrega` | Confere cada critério com evidência antes de dizer "pronto". |
 | `licoes-aprendidas` | Retrospectiva e propostas de melhoria nas próprias skills. |
 | `criar-skill` | Cria skills novas no padrão da coleção. |
