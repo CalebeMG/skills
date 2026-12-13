@@ -1,0 +1,19 @@
+{
+  "name": "metodo-ia",
+  "version": "1.0.3",
+  "description": "Método completo para trabalhar com IA: perguntar antes de fazer, pesquisar referências, especificar (SDD), organizar pastas (PARA), manter memória entre sessões, revisar com evidência e aprender com cada projeto.",
+  "author": {
+    "name": "CalebeMG"
+  },
+  "repository": "https://github.com/CalebeMG/skills",
+  "license": "MIT",
+  "keywords": [
+    "sdd",
+    "spec-driven-development",
+    "para",
+    "organizacao",
+    "memoria",
+    "produtividade",
+    "portugues"
+  ]
+}
