@@ -6,7 +6,7 @@ description: >-
 
 # Organizar o computador
 
-> Versão 2.1.1 · 2026-12-13 · Fonte: github.com/CalebeMG/skills
+> Versão 2.2 · 2026-12-13 · Fonte: github.com/CalebeMG/skills
 
 Organize pastas para que o usuário (e qualquer IA) **ache qualquer coisa sem buscar**. A estrutura de cima segue o método **PARA**. Dentro de cada projeto, vale a skill **projeto-sdd**.
 
@@ -54,6 +54,11 @@ Combine com o usuário:
 - **qual pasta** organizar. Comece por uma pasta pequena de teste, nunca pelo computador inteiro de uma vez;
 - **o que deixar de fora** (projetos em andamento, pastas que ele usa com caminho fixo);
 - **o quanto mexer**: só mover para o lugar certo, ou também renomear.
+
+**Uma pasta só.** Se o pedido for arrumar uma pasta específica, limite todo o processo a ela. Se a pessoa não disse qual, pergunte. Escolha o destino pelo tipo de pasta:
+- **Pasta de um projeto** (código, documentos de um trabalho, entregas): ofereça a estrutura da skill **projeto-sdd** (seção 5).
+- **Pasta de entrada** (Downloads, área de trabalho): distribua os arquivos pelas pastas PARA, se existirem. Se não existirem, pergunte se a pessoa quer criá-las ou só arrumar a pasta por dentro.
+- **Outra pasta** (fotos, materiais de uma disciplina, uma área): arrume por dentro, com subpastas por tema ou por data.
 
 ### Passo 2: inventário (só leitura)
 Sem mudar nada, levante: quantos arquivos, tipos, tamanhos, datas, pastas que parecem projetos, **duplicados** (compare pelo conteúdo, com hash, e não só pelo nome) e possíveis sensíveis. Mostre um resumo curto.
