@@ -1,5 +1,9 @@
 # Histórico
 
+## 1.5.2
+
+- `INSTALAR.md` corrigido com o que a instalação real mostrou: o caminho de menus do app desktop para adicionar o marketplace, o aviso de que os hooks do plugin não rodam no chat do Claude app (o guia continua precisando ir nas instruções), o caminho das instruções do projeto no ChatGPT com memória isolada, e os limites do campo de instruções personalizadas (cerca de 1.500 no plano gratuito, até 5.000 em alguns pagos). Motivo: os menus tinham sido escritos de memória e a validação de 13/12 encontrou diferenças (tests/resultados.md). Sem mudança no guia, nas skills ou nos fluxos.
+
 ## 1.5.1
 
 - Os quatro fluxos (`novo-projeto`, `retomar`, `salvar-memoria`, `organizar-pasta`) viram roteiros curtos que só indicam a skill de cada etapa. O que eles tinham de próprio passou para as skills: a ordem de leitura, a resposta em quatro linhas e o caso sem memória para `memoria-do-projeto`, junto com a marca *(não verificado)* e a atualização na hora; o recorte de uma pasta só e o destino por tipo de pasta para `organizar-computador`; a pasta de destino e a estrutura mostrada ao final para `projeto-sdd`. Motivo: a mesma regra estava em até cinco arquivos e cada ajuste num deles deixava os outros com a versão antiga (R12.4; avaliação independente, seções 3.2 e 3.3). O fluxo pedido pelo nome continua existindo e chega às mesmas regras da skill que concorre com ele. Controles que precisam continuar funcionando: a retomada sem perguntas repetidas (consulta de estado sem alterar arquivos) e a organização sem aprovação limitada ao plano. Sem avaliação comportamental nesta versão.
