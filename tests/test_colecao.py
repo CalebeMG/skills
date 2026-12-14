@@ -1,4 +1,5 @@
 import json
+import re
 import os
 from pathlib import Path
 import sqlite3
@@ -54,6 +55,16 @@ class Collection(unittest.TestCase):
         for old in ('limpar o campo de instruções', 'copie o do pacote para a raiz'):
             self.assertNotIn(old, text)
         self.assertTrue((ROOT / 'NUCLEO.md').read_text(encoding='utf-8').startswith('# Método IA (versão curta)\n'))
+
+    def test_install_scope_and_commands(self):
+        install = (ROOT / 'INSTALAR.md').read_text(encoding='utf-8')
+        for fact in ('--scope local', '--scope project', 'claude plugin update metodo-ia@calebemg-skills',
+                     '/metodo-ia:retomar', 'AGENTS.override.md', '`$retomar`'):
+            self.assertIn(fact, install)
+        guide = (ROOT / 'plugin/README.md').read_text(encoding='utf-8')
+        self.assertFalse([c for c in re.findall(r'`/([a-z-]+)`', guide) if c in
+                          {p.parent.name for p in (ROOT / 'fluxos').glob('*/SKILL.md')} |
+                          {p.parent.name for p in (ROOT / 'skills').glob('*/SKILL.md')}])
 
     def test_portable(self):
         for folder in ('skills', 'fluxos'):

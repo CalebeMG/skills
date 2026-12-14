@@ -34,15 +34,20 @@ Se ficar em dúvida entre dois, faça uma pergunta só: "Você está usando o __
 
 ### 2. Escolha o caminho
 
-Pergunte, se ainda não souber: o método vale **para todos os projetos** ou **só para este**? Sem resposta, prefira só este projeto, que é mais fácil de desfazer.
+Pergunte, se ainda não souber, para quem o método vale: **só para você neste projeto**, **para todos que usam este projeto** (compartilhado, por exemplo um repositório da equipe) ou **para todos os seus projetos**. Sem resposta, prefira só para você neste projeto, que é mais fácil de desfazer. Nos apps de chat não existe o compartilhado: o projeto do app é o "só este".
 
 **Codex**
 1. Guia: o bloco do método (conteúdo do `AGENTS.md` do pacote, entre os marcadores) vai no `AGENTS.md` da raiz do projeto (só este) ou em `~/.codex/AGENTS.md` (todos). Se o arquivo não existe, crie-o só com o bloco. Se existe, acrescente o bloco ao final ou atualize o que já estiver lá.
-2. Skills (opcional, recomendado): copie cada pasta de `skills/` e de `fluxos/` para `.agents/skills/` do projeto ou `~/.agents/skills/` (todos). Se já existir uma pasta com o mesmo nome, pare e pergunte.
+   O Codex lê primeiro um `AGENTS.override.md`, se existir, no lugar do `AGENTS.md` da mesma pasta, e para de juntar arquivos ao passar de 32 KiB no total. Se houver um override, mostre-o à pessoa antes de seguir. O `AGENTS.md` do projeto vale para todos que usam o repositório; para só você, use o `~/.codex/AGENTS.md`.
+2. Skills (opcional, recomendado): copie cada pasta de `skills/` e de `fluxos/` para `.agents/skills/` do projeto ou `~/.agents/skills/` (todos). Se já existir uma pasta com o mesmo nome, pare e pergunte. Para chamar uma skill pelo nome, digite `$` e o nome (por exemplo `$retomar`) ou use `/skills`. Para atualizar, troque as pastas pelas do pacote novo.
 3. Peça para a pessoa abrir uma sessão nova do Codex para o teste.
 
 **Claude Code**
-1. Plugin: peça para a pessoa digitar `/plugin marketplace add CalebeMG/skills` e depois `/plugin install metodo-ia@calebemg-skills`.
+1. Plugin: peça para a pessoa digitar `/plugin marketplace add CalebeMG/skills`. Depois, conforme o escopo:
+   - só você neste projeto: `/plugin install metodo-ia` (só o nome) e, na tela do plugin, a opção de instalar só neste repositório (escopo local); no terminal, fora da sessão, `claude plugin install metodo-ia@calebemg-skills --scope local`;
+   - todos que usam o repositório: a opção para todos os colaboradores (escopo de projeto, `--scope project`), que grava `.claude/settings.json`; cada colaborador ainda instala uma vez;
+   - todos os seus projetos: `/plugin install metodo-ia@calebemg-skills`, que instala direto no escopo de usuário.
+   Atualização: este marketplace não se atualiza sozinho por padrão. Em `/plugin`, aba **Marketplaces**, escolha `calebemg-skills` e ligue a atualização automática, ou atualize quando quiser com `claude plugin update metodo-ia@calebemg-skills`. Os comandos do plugin têm o nome dele na frente: `/metodo-ia:retomar`, `/metodo-ia:salvar-memoria`, `/metodo-ia:novo-projeto`, `/metodo-ia:organizar-pasta`.
 2. Guia: a partir da versão 1.5.0, o plugin entrega o guia em cada sessão nova do Claude Code (terminal, IDE ou aba Code do app) e não é preciso colar nada. Se o teste do passo 5 falhar, coloque o bloco com `INSTRUCOES.md` no `CLAUDE.md` do projeto (só este) ou em `~/.claude/CLAUDE.md` (todos), criando o arquivo ou acrescentando ao final, como no Codex.
 3. Peça uma sessão nova para o teste.
 
