@@ -71,7 +71,7 @@ python scripts/colecao.py validar
 python -m unittest discover -s tests
 ```
 
-Para publicar uma versão, ajuste `VERSION` e os links dos pacotes neste README antes de montar. A montagem atualiza os manifestos. Gere pacotes individuais somente sob demanda com `python scripts/colecao.py pacote memoria-do-projeto` ou use `--all` no lugar do nome. Os arquivos ficam em `dist/individuais/`. Consulte o [histórico](CHANGELOG.md), o [roteiro de avaliação](tests/README.md) e o [uso do organizador](skills/organizar-computador/USO.md).
+Para publicar uma versão, ajuste `VERSION` e os links dos pacotes neste README antes de montar. A montagem confere tudo antes de gravar e, se algo falhar, não altera nenhum arquivo. Ela atualiza os manifestos e registra o hash de cada pacote em `dist/SHA256SUMS`. Um pacote publicado não muda: se as fontes mudarem sem nova versão, a montagem para e pede outra versão. As versões anteriores continuam em `dist/`. Gere pacotes individuais somente sob demanda com `python scripts/colecao.py pacote memoria-do-projeto` ou use `--all` no lugar do nome. Os arquivos ficam em `dist/individuais/`. Consulte o [histórico](CHANGELOG.md), o [roteiro de avaliação](tests/README.md) e o [uso do organizador](skills/organizar-computador/USO.md).
 
 ## 🔒 Boas práticas
 

@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 from pathlib import Path
 import sqlite3
 import sys
@@ -167,3 +168,93 @@ class Organizer(unittest.TestCase):
             with self.assertRaises(ValueError):
                 org.main()
         self.assertTrue(self.a.exists())
+
+
+def copy_repo(dest):
+    shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns('.git', '__pycache__', 'individuais'))
+    return dest
+
+
+def snapshot(root):
+    return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob('*') if p.is_file()}
+
+
+class Publication(unittest.TestCase):
+    """Montagem que valida antes de gravar e não regrava versões publicadas."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.root = copy_repo(self.base / 'repo')
+        self.ver = (self.root / 'VERSION').read_text().strip()
+
+    def edit_skill(self, root):
+        skill = root / 'skills/criar-skill/SKILL.md'
+        skill.write_bytes(skill.read_bytes() + b'\nLinha de teste.\n')
+
+    def new_version(self, root, ver='9.9.9'):
+        (root / 'VERSION').write_text(ver + '\n')
+        readme = root / 'README.md'
+        text = readme.read_text(encoding='utf-8')
+        readme.write_text(text.replace(f'v{self.ver}.', f'v{ver}.'), encoding='utf-8', newline='\n')
+
+    def assertFailsUnchanged(self, action, pattern, choice=None):
+        before = snapshot(self.root)
+        with self.assertRaisesRegex(ValueError, pattern):
+            colecao.run(action, choice, root=self.root)
+        self.assertEqual(before, snapshot(self.root))
+
+    def test_version_without_link_changes_nothing(self):
+        (self.root / 'VERSION').write_text('9.9.9\n')
+        self.assertFailsUnchanged('montar', 'README sem o link')
+
+    def test_nucleo_over_limit_changes_nothing(self):
+        nucleo = self.root / 'NUCLEO.md'
+        nucleo.write_bytes(nucleo.read_bytes() + b'x' * colecao.NUCLEO_MAX)
+        self.assertFailsUnchanged('montar', 'NUCLEO.md passa')
+
+    def test_published_version_is_not_rewritten(self):
+        self.edit_skill(self.root)
+        self.assertFailsUnchanged('montar', 'já existe com outro conteúdo')
+
+    def test_changed_published_package_is_detected(self):
+        target = self.root / 'dist/metodo-ia-universal-v1.5.0.zip'
+        with colecao.ZipFile(target, 'a') as z:
+            z.writestr('extra.md', b'alterado')
+        self.assertFailsUnchanged('validar', 'mudou depois de publicado')
+        self.assertFailsUnchanged('montar', 'mudou depois de publicado')
+
+    def test_unknown_module(self):
+        self.assertFailsUnchanged('pacote', 'Módulo desconhecido', 'nao-existe')
+
+    def test_unchanged_build_is_a_no_op(self):
+        before = snapshot(self.root)
+        colecao.run('montar', root=self.root)
+        self.assertEqual(before, snapshot(self.root))
+
+    def test_new_version_keeps_previous(self):
+        old = {n: b for n, b in snapshot(self.root / 'dist').items() if n != colecao.SUMS}
+        self.edit_skill(self.root)
+        self.new_version(self.root)
+        colecao.run('montar', root=self.root)
+        colecao.run('validar', root=self.root)
+        after = snapshot(self.root / 'dist')
+        for name, data in old.items():
+            self.assertEqual(data, after[name], name)
+        for name in ('metodo-ia-universal-v9.9.9.zip', 'metodo-ia-v9.9.9.plugin'):
+            self.assertIn(name, colecao.read_sums(self.root / 'dist'))
+        with colecao.ZipFile(self.root / 'dist/metodo-ia-v9.9.9.plugin') as package:
+            self.assertIn(b'Linha de teste.', package.read('skills/criar-skill/SKILL.md'))
+
+    def test_reproducible(self):
+        other = copy_repo(self.base / 'outro')
+        for root in (self.root, other):
+            self.edit_skill(root)
+            self.new_version(root)
+            colecao.run('montar', root=root)
+        for name in ('metodo-ia-universal-v9.9.9.zip', 'metodo-ia-v9.9.9.plugin'):
+            first, second = self.root / 'dist' / name, other / 'dist' / name
+            # Contrato: mesmo conteúdo. Na mesma máquina, os bytes também coincidem.
+            self.assertEqual(colecao.zip_entries(first), colecao.zip_entries(second))
+            self.assertEqual(first.read_bytes(), second.read_bytes())

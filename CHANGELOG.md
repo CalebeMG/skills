@@ -1,5 +1,19 @@
 # Histórico
 
+## Próxima versão (em integração)
+
+- A montagem (`scripts/colecao.py`) calcula e confere tudo em memória antes de gravar. Gera os pacotes numa área temporária, confere o conteúdo e só então os move para `dist/`. Motivo: com `VERSION` nova e o README sem o link, `montar` falhava depois de já ter alterado os manifestos, o guia, o núcleo, a cópia do plugin e criado os pacotes (6 arquivos alterados e 2 criados num ensaio sobre a 1.5.3). Controle: com a mesma entrada, a montagem agora falha sem alterar nenhum arquivo.
+- Um pacote publicado não é regravado. Se as fontes mudam e a versão não, `montar` e `pacote` param e pedem nova versão. `dist/SHA256SUMS` registra o hash de cada pacote, e `validar` (inclusive na CI) acusa um pacote alterado depois de publicado. As versões anteriores continuam em `dist/`. Motivo: o `metodo-ia-universal-v1.5.3.zip` mudou depois de publicado (a5b5666, só o `LEIAME.md` interno, de 59.083 para 59.212 bytes), e o Claude Code só atualiza um plugin quando a versão muda. O registro parte dos arquivos atuais, então o hash da 1.5.3 é o do zip corrigido.
+- Reprodutibilidade definida por conteúdo: as mesmas fontes geram as mesmas entradas, com os mesmos nomes e bytes. Remontar a 1.5.3 no Linux gerou também os mesmos bytes, mas os bytes podem variar com o zlib de cada sistema.
+- `pacote` com um nome desconhecido mostra as opções em vez de um erro interno.
+- Testes novos (`tests/test_colecao.py`, classe `Publication`), numa cópia isolada do repositório:
+  - versão sem link e núcleo acima do limite: falham sem alterar nada;
+  - skill alterada sem nova versão: é recusada;
+  - pacote publicado e alterado: é detectado;
+  - montar sem mudanças: não altera nada;
+  - nova versão: preserva as anteriores;
+  - duas montagens: mesmo conteúdo.
+
 ## 1.5.3
 
 - `INSTALAR.md` avisa que uma cópia do guia (`AGENTS.md`, `CLAUDE.md` ou texto colado) não se atualiza sozinha: antes de instalar, a IA procura um guia já presente e propõe retirá-lo quando o plugin for entregar o guia, e no teste de versão trata duas versões citadas como sinal de cópia antiga. Motivo: depois do merge da 1.5.2, o plugin se atualizou sozinho, mas numa pasta com `AGENTS.md` 1.5.1 a IA tratou a versão antiga como a do projeto (tests/resultados.md). Sem mudança no guia, nas skills ou nos fluxos.
