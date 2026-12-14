@@ -325,6 +325,18 @@ class Organizer(unittest.TestCase):
         self.assertTrue(self.a.exists())
 
 
+def hook_shell():
+    """O bash que o Claude Code usa: no Windows, o do Git (o bash.exe do sistema é o do WSL)."""
+    if os.name != 'nt':
+        return shutil.which('bash')
+    git = shutil.which('git')
+    if git:
+        for candidate in (Path(git).parents[1] / 'bin/bash.exe', Path(git).parents[1] / 'usr/bin/bash.exe'):
+            if candidate.exists():
+                return str(candidate)
+    return None
+
+
 def copy_repo(dest):
     shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns('.git', '__pycache__', 'individuais'))
     return dest
@@ -467,12 +479,16 @@ class Integrity(unittest.TestCase):
         flow.write_bytes(flow.read_bytes() + b'\n3. **Conferir** \xe2\x80\x94 **skill-inexistente**.\n')
         self.assertInvalid('skill-inexistente')
 
-    @unittest.skipUnless(shutil.which('bash'), 'Sem bash para executar o hook')
+    @unittest.skipUnless(hook_shell(), 'Sem o bash que o Claude Code usa para executar o hook')
     def test_hook_output_is_the_whole_guide(self):
         plugin = self.root / 'plugin'
         env = dict(os.environ, CLAUDE_PLUGIN_ROOT=plugin.as_posix())
-        run = lambda command: subprocess.run(['bash', '-c', command], env=env, capture_output=True,
-                                             timeout=10, check=True).stdout
+
+        def run(command):
+            done = subprocess.run([hook_shell(), '-c', command], env=env, capture_output=True, timeout=10)
+            self.assertEqual(done.returncode, 0, done.stderr.decode(errors='replace'))
+            return done.stdout
+
         guide = (ROOT / 'INSTRUCOES.md').read_bytes()
         self.assertEqual(run(colecao.HOOK_COMMAND), guide)
         self.assertNotEqual(run('echo "${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md"'), guide)
