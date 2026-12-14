@@ -121,6 +121,14 @@ class Collection(unittest.TestCase):
                           {p.parent.name for p in (ROOT / 'fluxos').glob('*/SKILL.md')} |
                           {p.parent.name for p in (ROOT / 'skills').glob('*/SKILL.md')}])
 
+    def test_guide_harmony(self):
+        text = lambda rel: (ROOT / rel).read_text(encoding='utf-8')
+        self.assertIn('aprovação ou delegação, sim', text('NUCLEO.md'))
+        self.assertIn('Preferência não autoriza execução', text('NUCLEO.md'))
+        self.assertIn('Numa saída de formato exato', text('INSTRUCOES.md'))
+        self.assertIn('se permitido e útil', text('fluxos/novo-projeto/SKILL.md'))
+        self.assertIn('formato exato', text('skills/licoes-aprendidas/SKILL.md').split('---')[1])
+
     def test_portable(self):
         for folder in ('skills', 'fluxos'):
             for file in (ROOT / folder).glob('*/SKILL.md'):
