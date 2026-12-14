@@ -42,6 +42,30 @@ def header(p):
     return body.strip() + '\n'
 
 
+TIPOS = ('positivo', 'negativo', 'controle-proximo', 'ambiguo', 'inedito')
+
+
+def scenarios(data, skills, flows):
+    """Confere IDs, tipos e cobertura dos casos de avaliação."""
+    cases, tasks = data['casos'], data['tarefas']
+    ids = [c['id'] for c in cases] + [t['id'] for t in tasks]
+    require(len(ids) == len(set(ids)), 'cenarios.json: ID repetido')
+    for c in cases:
+        require(re.fullmatch(r'[a-z0-9-]+-\d{2}', c['id']) and c['id'].startswith(c['modulo'] + '-'), c['id'])
+        require(c['modulo'] in skills + flows and c['tipo'] in TIPOS, c['id'])
+        require(c['pedido'].strip() and c['esperado'].strip(), c['id'])
+    for name in skills + flows:
+        mine = [c for c in cases if c['modulo'] == name]
+        pos = {c['pedido'] for c in mine if c['tipo'] == 'positivo'}
+        neg = {c['pedido'] for c in mine if c['tipo'] in ('negativo', 'controle-proximo')}
+        least = 2 if name in skills else 1
+        require(len(pos) >= least and len(neg) >= least and not pos & neg, f'cenarios.json: {name}')
+    require(set(TIPOS) == {c['tipo'] for c in cases}, 'cenarios.json: falta um tipo de caso')
+    for t in tasks:
+        require(re.fullmatch(r'T-[A-Z0-9-]+', t['id']) and t['pedido'].strip() and t['referencia'].strip()
+                and t['criterios'], t['id'])
+
+
 def stamp(path, ver, build):
     """Devolve o texto com a versão carimbada, sem gravar."""
     raw = path.read_bytes()
@@ -168,7 +192,7 @@ def run(action, choice=None, root=ROOT):
     header(plugin / 'agents/revisor.md')
     readme = (root / 'README.md').read_text(encoding='utf-8')
     cases = json.loads((root / 'tests/cenarios.json').read_bytes())
-    sources, texts, versions = {}, {}, {}
+    sources, texts, versions, groups = {}, {}, {}, {'skills': [], 'fluxos': []}
     for group in ('skills', 'fluxos'):
         for folder in sorted((root / group).iterdir()):
             if not folder.is_dir():
@@ -181,10 +205,10 @@ def run(action, choice=None, root=ROOT):
             versions[name] = version[1]
             link = f'({group}/{name}/SKILL.md)'
             require(link in readme, link)
-            if group == 'skills':
-                require(all(len(cases[name][key]) >= 2 for key in ('sim', 'nao')), name)
+            groups[group].append(name)
             sources[name] = folder
             texts[name] = body.encode()
+    scenarios(cases, groups['skills'], groups['fluxos'])
     licenses = {'LICENSE': (root / 'LICENSE').read_bytes()}
     licenses.update({f'LICENSES/{k}': v for k, v in files(root / 'LICENSES').items()})
     require(len(licenses) == 3 and all(v.strip() for v in licenses.values()), 'LICENSE e LICENSES/ incompletos')

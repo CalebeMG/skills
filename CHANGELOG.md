@@ -14,6 +14,8 @@
   - montar sem mudanças: não altera nada;
   - nova versão: preserva as anteriores;
   - duas montagens: mesmo conteúdo.
+- Avaliação: cada caso de `tests/cenarios.json` ganha ID estável, tipo (positivo, negativo, controle próximo, ambíguo ou inédito) e resultado esperado; os quatro fluxos passam a ter casos; as tarefas `T-*` trazem um pedido de referência bem formulado com os mesmos fatos. `tests/README.md` define as condições (sem método, núcleo, guia, guia e módulos, referência), três repetições, avaliação sem identificar a variante e medidas com denominadores separados, e dá IDs às tabelas (`G`, `I`, `D`, `INT`). A validação recusa ID repetido, módulo sem casos e tarefa sem referência. Motivo: os casos não tinham IDs, os fluxos não tinham casos e não havia como comparar condições nem separar acertos de falsos acionamentos (revisão da 1.5.3, item 3). Controle: as 40 frases anteriores continuam nos casos com o mesmo sentido; seis negativos foram reclassificados como controle próximo. Sem mudança no guia, nas skills ou nos fluxos, e sem avaliação com modelos.
+
 
 ## 1.5.3
 

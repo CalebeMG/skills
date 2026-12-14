@@ -1,6 +1,6 @@
 # Resultados comportamentais por versão
 
-Registro resumido das avaliações com modelos. Respostas completas e dados privados ficam fora deste repositório. Cada linha diz o caso, a versão, o ambiente, como o método chegou ao modelo e o resultado. Uma amostra pequena descreve o que aconteceu naquele ambiente, não um ganho geral.
+Registro resumido das avaliações com modelos. Respostas completas e dados privados ficam fora deste repositório. Cada linha diz o caso, a versão, o ambiente, como o método chegou ao modelo e o resultado. Uma amostra pequena descreve o que aconteceu naquele ambiente, não um ganho geral. As linhas novas citam o ID do caso ou da tarefa (`cenarios.json`), a condição, as repetições e cada medida com seu denominador, conforme o [protocolo](README.md#comparação-entre-condições).
 
 | Data | Caso | Versões comparadas | Ambiente e modelo | Como o método chegou | Resultado |
 |---|---|---|---|---|---|

@@ -83,10 +83,25 @@ class Collection(unittest.TestCase):
         self.assertLess(s.index('Pesquisar'), s.index('Especificar'))
 
     def test_scenarios(self):
-        cases = json.loads((ROOT / 'tests/cenarios.json').read_bytes())
-        self.assertEqual(set(cases), {f.parent.name for f in (ROOT/'skills').glob('*/SKILL.md')})
-        for pair in cases.values():
-            self.assertFalse(set(pair['sim']) & set(pair['nao']))
+        data = json.loads((ROOT / 'tests/cenarios.json').read_bytes())
+        skills = sorted(f.parent.name for f in (ROOT / 'skills').glob('*/SKILL.md'))
+        flows = sorted(f.parent.name for f in (ROOT / 'fluxos').glob('*/SKILL.md'))
+        colecao.scenarios(data, skills, flows)
+        self.assertEqual({c['modulo'] for c in data['casos']}, set(skills + flows))
+
+    def test_scenarios_reject(self):
+        data = json.loads((ROOT / 'tests/cenarios.json').read_bytes())
+        skills = sorted(f.parent.name for f in (ROOT / 'skills').glob('*/SKILL.md'))
+        flows = sorted(f.parent.name for f in (ROOT / 'fluxos').glob('*/SKILL.md'))
+        repeated = json.loads(json.dumps(data))
+        repeated['casos'].append(dict(repeated['casos'][0]))
+        without_flow = json.loads(json.dumps(data))
+        without_flow['casos'] = [c for c in without_flow['casos'] if c['modulo'] != 'retomar']
+        no_reference = json.loads(json.dumps(data))
+        no_reference['tarefas'][0]['referencia'] = ' '
+        for broken in (repeated, without_flow, no_reference):
+            with self.assertRaises(ValueError):
+                colecao.scenarios(broken, skills, flows)
 
 
 class Organizer(unittest.TestCase):
