@@ -3,6 +3,7 @@ import os
 import shutil
 from pathlib import Path
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -385,3 +386,66 @@ class Publication(unittest.TestCase):
             # Contrato: mesmo conteúdo. Na mesma máquina, os bytes também coincidem.
             self.assertEqual(colecao.zip_entries(first), colecao.zip_entries(second))
             self.assertEqual(first.read_bytes(), second.read_bytes())
+
+
+class Integrity(unittest.TestCase):
+    """Limites de nome e descrição, módulos citados e hook do guia."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.root = copy_repo(self.base / 'repo')
+
+    def assertInvalid(self, pattern):
+        with self.assertRaisesRegex(ValueError, pattern):
+            colecao.run('validar', root=self.root)
+
+    def set_hook(self, change):
+        path = self.root / 'plugin/hooks/hooks.json'
+        data = json.loads(path.read_bytes())
+        change(data)
+        path.write_text(json.dumps(data), encoding='utf-8')
+
+    def write_skill(self, name, description='Use para testar.'):
+        folder = self.root / 'skills' / name
+        folder.mkdir()
+        (folder / 'SKILL.md').write_text(
+            f'---\nname: {name}\ndescription: {description}\n---\n\n> Versão 1.0 · teste\n', encoding='utf-8')
+
+    def test_hook_that_only_prints_the_path(self):
+        def change(data):
+            data['hooks']['SessionStart'][0]['hooks'][0]['command'] = 'echo "${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md"'
+        self.set_hook(change)
+        self.assertInvalid('Hook diferente')
+
+    def test_extra_hook_event(self):
+        self.set_hook(lambda data: data['hooks'].update(PreToolUse=[]))
+        self.assertInvalid('só o SessionStart')
+
+    def test_name_over_limit(self):
+        self.write_skill('a' * 65)
+        self.assertInvalid('nome passa de 64')
+
+    def test_name_with_double_hyphen(self):
+        self.write_skill('a--b')
+        self.assertInvalid('a--b')
+
+    def test_description_over_limit(self):
+        self.write_skill('descricao-longa', 'x' * 1025)
+        self.assertInvalid('descrição passa de 1024')
+
+    def test_cited_module_must_exist(self):
+        flow = self.root / 'fluxos/retomar/SKILL.md'
+        flow.write_bytes(flow.read_bytes() + b'\n3. **Conferir** \xe2\x80\x94 **skill-inexistente**.\n')
+        self.assertInvalid('skill-inexistente')
+
+    @unittest.skipUnless(shutil.which('bash'), 'Sem bash para executar o hook')
+    def test_hook_output_is_the_whole_guide(self):
+        plugin = self.root / 'plugin'
+        env = dict(os.environ, CLAUDE_PLUGIN_ROOT=plugin.as_posix())
+        run = lambda command: subprocess.run(['bash', '-c', command], env=env, capture_output=True,
+                                             timeout=10, check=True).stdout
+        guide = (ROOT / 'INSTRUCOES.md').read_bytes()
+        self.assertEqual(run(colecao.HOOK_COMMAND), guide)
+        self.assertNotEqual(run('echo "${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md"'), guide)

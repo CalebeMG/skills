@@ -17,6 +17,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 NUCLEO_MAX = 1500
+NAME_MAX, DESCRIPTION_MAX = 64, 1024  # limites da especificação Agent Skills
+# O hook é comparado com este texto, nunca executado a partir do hooks.json de uma contribuição.
+HOOK_COMMAND = 'cat "${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md"'
+HOOK_MATCHER = 'startup|resume|clear|compact'
 SUMS = 'SHA256SUMS'
 SPDX = 'CC-BY-NC-SA-4.0 AND PolyForm-Noncommercial-1.0.0'
 
@@ -37,6 +41,10 @@ def header(p):
     data = yaml.safe_load(meta)
     require(not first and all(isinstance(data[k], str) and data[k].strip()
                               for k in ('name', 'description')), p)
+    if p.name == 'SKILL.md':
+        require(len(data['name']) <= NAME_MAX, f'{p}: nome passa de {NAME_MAX} caracteres')
+        require(len(data['description'].strip()) <= DESCRIPTION_MAX,
+                f'{p}: descrição passa de {DESCRIPTION_MAX} caracteres')
     if p.name == 'SKILL.md' and p.parent.name != 'templates':
         require(data['name'] == p.parent.name and re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', data['name']), p)
     return body.strip() + '\n'
@@ -233,6 +241,10 @@ def run(action, choice=None, root=ROOT):
             groups[group].append(name)
             sources[name] = folder
             texts[name] = body.encode()
+    for name, body in texts.items():
+        cited = set(re.findall(r'\*\*([a-z0-9]+(?:-[a-z0-9]+)+)\*\*', body.decode('utf-8')))
+        missing = sorted(cited - set(sources))
+        require(not missing, f'{name} cita módulo inexistente: {", ".join(missing)}')
     scenarios(cases, groups['skills'], groups['fluxos'])
     licenses = {'LICENSE': (root / 'LICENSE').read_bytes()}
     licenses.update({f'LICENSES/{k}': v for k, v in files(root / 'LICENSES').items()})
@@ -284,8 +296,13 @@ def run(action, choice=None, root=ROOT):
     require(install.strip(), 'INSTALAR.md vazio')
     same_request(readme, install.decode('utf-8'))
     hooks = json.loads((plugin / 'hooks/hooks.json').read_bytes())
-    command = hooks['hooks']['SessionStart'][0]['hooks'][0]['command']
-    require('${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md' in command, 'Hook não carrega o guia')
+    require(list(hooks['hooks']) == ['SessionStart'] and len(hooks['hooks']['SessionStart']) == 1,
+            'hooks.json: só o SessionStart do guia é esperado')
+    entry = hooks['hooks']['SessionStart'][0]
+    require(entry.get('matcher') == HOOK_MATCHER and len(entry['hooks']) == 1, 'hooks.json: matcher ou lista')
+    hook = entry['hooks'][0]
+    require(hook.get('type') == 'command' and hook.get('command') == HOOK_COMMAND,
+            f'Hook diferente do revisado: {hook.get("command")!r}')
     guide = stamped['INSTRUCOES.md']
     require(guide.strip(), 'Guia vazio')
     generated = {plugin / 'INSTRUCOES.md': guide,
