@@ -22,7 +22,7 @@ NAME_MAX, DESCRIPTION_MAX = 64, 1024  # limites da especificação Agent Skills
 HOOK_COMMAND = 'cat "${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md"'
 HOOK_MATCHER = 'startup|resume|clear|compact'
 # Só estes arquivos entram nos pacotes. Um arquivo fora da lista faz a validação falhar.
-MODULE_FILES = {'organizar-computador': {'USO.md', 'organizar.py'}}
+MODULE_FILES = {'organizar-computador': {'USO.md', 'organizar.py'}, 'criar-skill': {'modelo.md'}}
 PLUGIN_FILES = {'.claude-plugin/plugin.json', '.claude-plugin/icon.png', 'INSTRUCOES.md', 'README.md',
                 'agents/revisor.md', 'hooks/hooks.json'}
 SUMS = 'SHA256SUMS'
@@ -51,6 +51,12 @@ def header(p):
     if p.name == 'SKILL.md' and p.parent.name != 'templates':
         require(data['name'] == p.parent.name and re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', data['name']), p)
     return body.strip() + '\n'
+
+
+def requires(p):
+    """Dependências declaradas em metadata: requer (obrigatórias) e opcional."""
+    meta = yaml.safe_load(p.read_text(encoding='utf-8').split('---', 2)[1]).get('metadata') or {}
+    return tuple(str(meta.get(key, '')).split() for key in ('requer', 'opcional'))
 
 
 def stamp(path, ver, build):
@@ -178,7 +184,7 @@ def run(action, choice=None, root=ROOT):
     header(plugin / 'agents/revisor.md')
     readme = (root / 'README.md').read_text(encoding='utf-8')
     cases = json.loads((root / 'tests/cenarios.json').read_bytes())
-    sources, texts, versions = {}, {}, {}
+    sources, texts, versions, deps, flows = {}, {}, {}, {}, set()
     for group in ('skills', 'fluxos'):
         for folder in sorted((root / group).iterdir()):
             if not folder.is_dir():
@@ -199,10 +205,28 @@ def run(action, choice=None, root=ROOT):
                 require(all(len(cases[name][key]) >= 2 for key in ('sim', 'nao')), name)
             sources[name] = folder
             texts[name] = body.encode()
+            deps[name] = requires(folder / 'SKILL.md')
+            if group == 'fluxos':
+                flows.add(name)
     for name, body in texts.items():
         cited = set(re.findall(r'\*\*([a-z0-9]+(?:-[a-z0-9]+)+)\*\*', body.decode('utf-8')))
         missing = sorted(cited - set(sources))
         require(not missing, f'{name} cita módulo inexistente: {", ".join(missing)}')
+        required, optional = deps[name]
+        declared = set(required) | set(optional)
+        require(declared <= set(sources) - {name} and not set(required) & set(optional),
+                f'{name}: dependência inválida {sorted(declared)}')
+        if name in flows:
+            require(cited == declared, f'{name}: declare em metadata as skills citadas '
+                    f'(citadas {sorted(cited)}, declaradas {sorted(declared)})')
+    for name, (required, optional) in deps.items():
+        note = ''.join(f'> {label}: ' + ', '.join(f'{d} (colar/{d}.md)' for d in items) + '.\n'
+                       for label, items in (('Requer', required), ('Opcional', optional)) if items)
+        if note:
+            texts[name] = (note + '\n').encode() + texts[name]
+    if 'criar-skill' in sources:
+        require((sources['criar-skill'] / 'modelo.md').read_bytes() == (root / 'templates/SKILL.md').read_bytes(),
+                'skills/criar-skill/modelo.md difere de templates/SKILL.md')
     license_text = (root / 'LICENSE').read_bytes()
 
     if action == 'pacote':
@@ -211,8 +235,9 @@ def run(action, choice=None, root=ROOT):
         require(not unknown, f'Módulo desconhecido: {", ".join(unknown)}. Opções: {", ".join(sources)}')
         archives = {}
         for name in names:
-            entries = {f'{name}/{f}': b for f, b in files(sources[name]).items()}
-            entries['colar.md'] = texts[name]
+            required = deps[name][0]
+            entries = {f'{n}/{f}': b for n in (name, *required) for f, b in files(sources[n]).items()}
+            entries['colar.md'] = b'\n---\n\n'.join(texts[n] for n in (name, *required))
             entries['LICENSE'] = license_text
             target = dist / 'individuais' / f'{name}-v{versions[name]}.zip'
             if not published(target, entries):
