@@ -101,6 +101,14 @@ class Collection(unittest.TestCase):
         version = (ROOT / 'VERSION').read_text().strip()
         with colecao.ZipFile(ROOT / 'dist' / f'metodo-ia-universal-v{version}.zip') as package:
             self.assertIn(nucleo.strip(), package.read('LEIAME.md').decode('utf-8'))
+    def test_install_preserves_existing_text(self):
+        text = (ROOT / 'INSTALAR.md').read_text(encoding='utf-8')
+        for rule in ('<!-- metodo-ia:inicio X.Y.Z -->', '<!-- metodo-ia:fim -->', 'nunca acrescente um segundo bloco',
+                     'não corte nada da pessoa', 'Nunca limpe o campo', '# Método IA (versão curta)'):
+            self.assertIn(rule, text)
+        for old in ('limpar o campo de instruções', 'copie o do pacote para a raiz'):
+            self.assertNotIn(old, text)
+        self.assertTrue((ROOT / 'NUCLEO.md').read_text(encoding='utf-8').startswith('# Método IA (versão curta)\n'))
 
     def test_portable(self):
         for folder in ('skills', 'fluxos'):
