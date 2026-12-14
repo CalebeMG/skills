@@ -1,12 +1,36 @@
 Copyright (c) 2026 CalebeMG
 
-This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+This work uses two non-commercial licenses, one for content and one for code.
+Commercial use of any part requires prior written permission from the copyright holder.
 
-You may share and adapt it for non-commercial purposes only, as long as you give appropriate credit, provide a link to the license, indicate if changes were made, and distribute your adaptations under the same license. Commercial use requires prior written permission from the copyright holder.
+Code: PolyForm Noncommercial License 1.0.0 (SPDX: PolyForm-Noncommercial-1.0.0)
+  Applies to files ending in .py and .sh, to GitHub workflows (.github/workflows/)
+  and to plugin hooks (hooks/hooks.json), in this repository and in every package.
+  Full text: LICENSES/PolyForm-Noncommercial-1.0.0.txt
+  https://polyformproject.org/licenses/noncommercial/1.0.0
 
-Full license text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+  Required Notice: Copyright (c) 2026 CalebeMG (https://github.com/CalebeMG/skills)
+
+Content: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(SPDX: CC-BY-NC-SA-4.0)
+  Applies to everything else: guides, skills, flows, documentation, templates,
+  test scenarios and images.
+  Full text: LICENSES/CC-BY-NC-SA-4.0.txt
+  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+  You may share and adapt the content for non-commercial purposes only, as long
+  as you give appropriate credit, provide a link to the license, indicate if
+  changes were made, and distribute your adaptations under the same license.
+
+Versions published before 1.5.4 were distributed under CC BY-NC-SA 4.0 alone and
+keep that license.
 
 ---
 
-Este trabalho está licenciado sob a CC BY-NC-SA 4.0. Você pode compartilhar e adaptar, sem fins comerciais, dando o crédito e mantendo a mesma licença nas adaptações. Uso comercial exige autorização prévia por escrito do autor.
-Resumo em português: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br
+Este trabalho usa duas licenças sem uso comercial: uma para o conteúdo e outra para o código. Uso comercial de qualquer parte exige autorização prévia por escrito do autor.
+
+- Código (arquivos .py e .sh, workflows em .github/workflows/ e hooks/hooks.json do plugin): PolyForm Noncommercial 1.0.0.
+- Todo o restante (guias, skills, fluxos, documentação, modelos, cenários de teste e imagens): CC BY-NC-SA 4.0. Você pode compartilhar e adaptar, sem fins comerciais, dando o crédito e mantendo a mesma licença nas adaptações.
+
+Resumo da CC BY-NC-SA em português: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br
+As versões publicadas antes da 1.5.4 saíram só sob a CC BY-NC-SA 4.0 e mantêm essa licença.

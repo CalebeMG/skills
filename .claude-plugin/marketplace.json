@@ -12,7 +12,7 @@
       "source": "./plugin",
       "description": "Método completo para trabalhar com IA: skills, comandos (/novo-projeto, /retomar, /salvar-memoria, /organizar-pasta) e o agente revisor.",
       "version": "1.5.3",
-      "license": "CC-BY-NC-SA-4.0"
+      "license": "CC-BY-NC-SA-4.0 AND PolyForm-Noncommercial-1.0.0"
     }
   ]
 }

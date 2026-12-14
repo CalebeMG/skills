@@ -49,4 +49,4 @@ Para usar as skills sem o plugin (Cursor, Codex, ChatGPT, Gemini), consulte o RE
 
 ## 🔄 Versão
 
-Consulte a versão em `.claude-plugin/plugin.json`. Licença CC BY-NC-SA 4.0 (sem uso comercial) · Fonte: github.com/CalebeMG/skills. As skills são copiadas de `skills/` e `fluxos/` pelo script `scripts/montar-plugin.sh`. Edite sempre na fonte, nunca na cópia dentro de `plugin/`.
+Consulte a versão em `.claude-plugin/plugin.json`. Licenças sem uso comercial: CC BY-NC-SA 4.0 para o conteúdo e PolyForm Noncommercial 1.0.0 para o código (veja `LICENSE`) · Fonte: github.com/CalebeMG/skills. As skills são copiadas de `skills/` e `fluxos/` pelo script `scripts/montar-plugin.sh`. Edite sempre na fonte, nunca na cópia dentro de `plugin/`.

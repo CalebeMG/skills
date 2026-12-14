@@ -47,6 +47,30 @@ class Collection(unittest.TestCase):
                 self.assertEqual((ROOT / name).read_bytes(), package.read(name))
             self.assertIn('INSTALAR.md', package.read('LEIAME.md').decode('utf-8'))
 
+    def test_licenses(self):
+        version = (ROOT / 'VERSION').read_text().strip()
+        expected = {'LICENSE': (ROOT / 'LICENSE').read_bytes()}
+        for file in (ROOT / 'LICENSES').iterdir():
+            expected[f'LICENSES/{file.name}'] = file.read_bytes()
+        self.assertEqual(set(expected), {'LICENSE', 'LICENSES/CC-BY-NC-SA-4.0.txt',
+                                         'LICENSES/PolyForm-Noncommercial-1.0.0.txt'})
+        self.assertIn('Required Notice: Copyright', expected['LICENSE'].decode())
+        for name, data in expected.items():
+            self.assertEqual(data, (ROOT / 'plugin' / name).read_bytes(), name)
+        for manifest in ('plugin/.claude-plugin/plugin.json', '.claude-plugin/marketplace.json'):
+            data = json.loads((ROOT / manifest).read_bytes())
+            entry = data if manifest.startswith('plugin/') else data['plugins'][0]
+            self.assertEqual(entry['license'], colecao.SPDX)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_repo(Path(tmp) / 'repo')
+            colecao.run('pacote', 'organizar-computador', root=root)
+            individual = next((root / 'dist/individuais').glob('organizar-computador-v*.zip'))
+            for package in (ROOT / 'dist' / f'metodo-ia-universal-v{version}.zip',
+                            ROOT / 'dist' / f'metodo-ia-v{version}.plugin', individual):
+                with colecao.ZipFile(package) as z:
+                    for name, data in expected.items():
+                        self.assertEqual(data, z.read(name), f'{package.name}: {name}')
+
     def test_portable(self):
         for folder in ('skills', 'fluxos'):
             for file in (ROOT / folder).glob('*/SKILL.md'):

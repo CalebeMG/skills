@@ -83,4 +83,4 @@ Para publicar uma versão, ajuste `VERSION` e os links dos pacotes neste README 
 
 ## 📄 Licença
 
-[CC BY-NC-SA 4.0](LICENSE): use, compartilhe e adapte à vontade, **sem fins comerciais**, dando o crédito e mantendo a mesma licença nas adaptações. Uso comercial só com autorização.
+Duas licenças, ambas **sem fins comerciais** ([LICENSE](LICENSE)). O conteúdo (guias, skills, fluxos e documentação) usa a [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt): use, compartilhe e adapte, dando o crédito e mantendo a mesma licença nas adaptações. O código (arquivos `.py` e `.sh`, workflows e o hook do plugin) usa a [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.txt). Uso comercial só com autorização. As versões anteriores à 1.5.4 saíram só sob a CC BY-NC-SA 4.0.
