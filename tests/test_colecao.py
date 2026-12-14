@@ -160,6 +160,61 @@ class Organizer(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.apply()
 
+    def logged(self):
+        return self.db.execute('SELECT id, estado FROM log ORDER BY rowid').fetchall()
+
+    def test_destination_parent_is_file(self):
+        (self.root / 'pasta').write_bytes(b'nota')
+        with self.assertRaisesRegex(ValueError, 'ancestral'):
+            org.plan(self.root, [self.item])
+        self.assertEqual((self.root / 'pasta').read_bytes(), b'nota')
+        self.assertEqual(self.a.read_bytes(), b'abc')
+
+    def test_parent_becomes_file_after_plan(self):
+        (self.root / 'pasta').write_bytes(b'nota')
+        with self.assertRaisesRegex(ValueError, 'ancestral'):
+            self.apply()
+        self.assertEqual(self.logged(), [])
+        self.assertEqual(self.a.read_bytes(), b'abc')
+        self.assertEqual((self.root / 'pasta').read_bytes(), b'nota')
+
+    def test_batch_checked_before_first_move(self):
+        c = self.root / 'c.txt'
+        c.write_bytes(b'c')
+        data = org.plan(self.root, [self.item, dict(origem='c.txt', destino='outra/c.txt', classe='texto')])
+        (self.root / 'outra').write_bytes(b'nota')
+        with self.assertRaisesRegex(ValueError, 'ancestral'):
+            org.execute(self.root, data, self.db)
+        self.assertEqual(self.logged(), [])
+        self.assertTrue(self.a.exists() and c.exists() and not self.b.exists())
+
+    def test_later_conflict_stops_at_item(self):
+        c = self.root / 'c.txt'
+        c.write_bytes(b'c')
+        data = org.plan(self.root, [self.item, dict(origem='c.txt', destino='outra/c.txt', classe='texto')])
+        (self.root / 'outra').mkdir()
+        (self.root / 'outra/c.txt').write_bytes(b'ocupado')
+        with self.assertRaisesRegex(ValueError, 'Arquivo diferente'):
+            org.execute(self.root, data, self.db)
+        self.assertEqual(self.logged(), [(1, 'movendo'), (1, 'concluído')])
+        self.assertEqual(self.b.read_bytes(), b'abc')
+        self.assertEqual(c.read_bytes(), b'c')
+        self.assertEqual((self.root / 'outra/c.txt').read_bytes(), b'ocupado')
+
+    def test_undo_when_origin_parent_is_file(self):
+        (self.root / 'orig').mkdir()
+        a = self.root / 'orig/a.txt'
+        a.write_bytes(b'abc')
+        data = org.plan(self.root, [dict(origem='orig/a.txt', destino='pasta/a.txt', classe='texto')])
+        org.execute(self.root, data, self.db)
+        (self.root / 'orig').rmdir()
+        (self.root / 'orig').write_bytes(b'nota')
+        with self.assertRaisesRegex(ValueError, 'ancestral'):
+            org.execute(self.root, data, self.db, True)
+        self.assertEqual(self.logged()[-1], (1, 'concluído'))
+        self.assertEqual((self.root / 'pasta/a.txt').read_bytes(), b'abc')
+        self.assertEqual((self.root / 'orig').read_bytes(), b'nota')
+
     def test_no_approval(self):
         plan = self.root / 'plan.json'
         plan.write_text(json.dumps(self.data))

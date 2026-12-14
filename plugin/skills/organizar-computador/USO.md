@@ -14,7 +14,7 @@ Execute na pasta do utilitário. Substitua PASTA e os caminhos pelos valores loc
 python organizar.py simular PASTA pares.json
 ```
 
-Isso lê os arquivos e gera `pares.plano.json` ao lado da lista, sem mover nada. A identidade registra volume, identificador, tamanho, modificação em nanossegundos e SHA-256. Confira todo o plano. Somente após aprovação explícita, substitua HASH pelo SHA-256 exibido. O hash vincula a execução ao plano, sem substituir a autorização humana.
+Isso lê os arquivos e gera `pares.plano.json` ao lado da lista, sem mover nada. A simulação recusa um destino em que alguma pasta do caminho já existe como arquivo, e o `mover` e o `desfazer` repetem essa conferência para todo o lote antes de registrar o primeiro movimento. A identidade registra volume, identificador, tamanho, modificação em nanossegundos e SHA-256. Confira todo o plano. Somente após aprovação explícita, substitua HASH pelo SHA-256 exibido. O hash vincula a execução ao plano, sem substituir a autorização humana.
 
 ```sh
 python organizar.py mover PASTA pares.plano.json --aprovar HASH --lote 1

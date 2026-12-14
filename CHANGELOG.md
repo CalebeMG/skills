@@ -1,5 +1,9 @@
 # Histórico
 
+## Não lançado
+
+- Organizador (`organizar-computador` 2.3): a simulação recusa destino cuja pasta do caminho já existe como arquivo, e `mover`/`desfazer` conferem as pastas de todo o lote antes de registrar o primeiro movimento. Motivo: com `pasta` sendo um arquivo e destino `pasta/b.txt`, a 1.5.3 aceitava o plano e, ao mover, gravava `movendo` no log antes de falhar, sem mover nada. Caso motivador e controles em `tests/test_colecao.py` (`test_destination_parent_is_file`, `test_parent_becomes_file_after_plan`, `test_batch_checked_before_first_move`, `test_undo_when_origin_parent_is_file`; controles `test_later_conflict_stops_at_item` e os testes de ida e volta, colisão e interrupção). Sem mudança no guia, nos fluxos ou nas outras skills.
+
 ## 1.5.3
 
 - `INSTALAR.md` avisa que uma cópia do guia (`AGENTS.md`, `CLAUDE.md` ou texto colado) não se atualiza sozinha: antes de instalar, a IA procura um guia já presente e propõe retirá-lo quando o plugin for entregar o guia, e no teste de versão trata duas versões citadas como sinal de cópia antiga. Motivo: depois do merge da 1.5.2, o plugin se atualizou sozinho, mas numa pasta com `AGENTS.md` 1.5.1 a IA tratou a versão antiga como a do projeto (tests/resultados.md). Sem mudança no guia, nas skills ou nos fluxos.

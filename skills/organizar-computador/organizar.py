@@ -17,10 +17,12 @@ def path(root, name):
     rel = Path(name)
     check(rel.parts and not rel.anchor and '..' not in rel.parts, name)
     current = root
-    for part in rel.parts:
+    for i, part in enumerate(rel.parts, 1):
         check(part.casefold() not in {'.git', '_registro-organizacao'} and ':' not in part, part)
         current /= part
         check(not current.is_symlink() and current.resolve() == current, str(current))
+        if i < len(rel.parts):
+            check(not current.exists() or current.is_dir(), f'Pasta ancestral não é pasta: {current}')
     return current
 
 
@@ -52,15 +54,22 @@ def plan(root, pairs):
 def execute(root, data, db, undo=False, limit=50):
     check(data['raiz'] == str(root) and limit > 0, 'Raiz ou lote inválido')
     db.execute('CREATE TABLE IF NOT EXISTS log(id INTEGER, estado TEXT, hora DEFAULT CURRENT_TIMESTAMP)')
-    rows = data['itens']
-    for row in (reversed(rows) if undo else rows):
-        num = row['id']
+    batch = []
+    for row in (reversed(data['itens']) if undo else data['itens']):
         record = db.execute('SELECT estado FROM log WHERE id=? ORDER BY rowid DESC LIMIT 1',
-                            (num,)).fetchone()
+                            (row['id'],)).fetchone()
         status = record[0] if record else 'pendente'
         if status == 'desfeito' or (undo and status == 'pendente') or (not undo and status == 'concluído'):
             continue
         check(undo or status != 'revertendo', 'Conclua a reversão')
+        batch.append((row, status))
+        if len(batch) == limit:
+            break
+    for row, _ in batch:  # confere as pastas de todo o lote antes do primeiro registro
+        path(root, row['origem'])
+        path(root, row['destino'])
+    for row, status in batch:
+        num = row['id']
         a, b = path(root, row['origem']), path(root, row['destino'])
         if undo:
             a, b = b, a
@@ -90,9 +99,6 @@ def execute(root, data, db, undo=False, limit=50):
             db.execute('INSERT INTO log(id,estado) VALUES (?,?)',
                        (num, 'desfeito' if undo else 'concluído'))
         print(num, a, '->', b)
-        limit -= 1
-        if not limit:
-            break
 
 
 def main():
