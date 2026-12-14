@@ -1,6 +1,6 @@
 # Histórico
 
-## Próxima versão (em integração)
+## 1.5.4
 
 - Licenças por tipo de arquivo, as duas sem uso comercial. O código (`.py`, `.sh`, workflows e `hooks/hooks.json`) passa à PolyForm Noncommercial 1.0.0. O conteúdo continua sob a CC BY-NC-SA 4.0. `LICENSE` traz o mapa, o aviso de copyright exigido pela PolyForm e a regra de autorização para uso comercial. Os textos integrais ficam em `LICENSES/`, copiados da lista SPDX (spdx/license-list-data). Os manifestos usam `CC-BY-NC-SA-4.0 AND PolyForm-Noncommercial-1.0.0`. A montagem copia `LICENSE` e `LICENSES/` para o plugin e para todos os pacotes; antes, o `.plugin` saía sem texto de licença. Motivo: a decisão de 12/12 (PolyForm para o código) não estava aplicada, e a Creative Commons não recomenda suas licenças para software. As versões anteriores mantêm a licença com que saíram. Controle: `test_licenses` confere o texto nos três tipos de pacote e o SPDX nos dois manifestos.
 - A montagem (`scripts/colecao.py`) calcula e confere tudo em memória antes de gravar. Gera os pacotes numa área temporária, confere o conteúdo e só então os move para `dist/`. Motivo: com `VERSION` nova e o README sem o link, `montar` falhava depois de já ter alterado os manifestos, o guia, o núcleo, a cópia do plugin e criado os pacotes (6 arquivos alterados e 2 criados num ensaio sobre a 1.5.3). Controle: com a mesma entrada, a montagem agora falha sem alterar nenhum arquivo.

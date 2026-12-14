@@ -10,11 +10,11 @@ Cada instrução pode ser usada como texto comum. A execução depende dos recur
 
 ## Comece em qualquer IA
 
-**O jeito mais simples:** baixe o [pacote universal](dist/metodo-ia-universal-v1.5.3.zip), entregue-o à sua IA e peça “Instale o Método IA seguindo o INSTALAR.md.” A IA identifica o ambiente e diz o que fazer, em geral um único passo. Depois disso, converse normalmente: não é preciso citar o método nem as skills.
+**O jeito mais simples:** baixe o [pacote universal](dist/metodo-ia-universal-v1.5.4.zip), entregue-o à sua IA e peça “Instale o Método IA seguindo o INSTALAR.md.” A IA identifica o ambiente e diz o que fazer, em geral um único passo. Depois disso, converse normalmente: não é preciso citar o método nem as skills.
 
 | Onde você usa | O que fica ativo sozinho |
 |---|---|
-| Claude Code com o [plugin](plugin/README.md) ([arquivo .plugin](dist/metodo-ia-v1.5.3.plugin)) | O guia é carregado no início de cada sessão por um hook, e as skills ficam disponíveis. |
+| Claude Code com o [plugin](plugin/README.md) ([arquivo .plugin](dist/metodo-ia-v1.5.4.plugin)) | O guia é carregado no início de cada sessão por um hook, e as skills ficam disponíveis. |
 | Codex, Copilot, Cursor e outros agentes que leem `AGENTS.md` | O `AGENTS.md` do pacote, copiado para a raiz do projeto. |
 | Apps de chat (Claude, ChatGPT, Gemini) | O texto colado uma vez nas instruções do projeto ou nas instruções personalizadas. Se o campo for curto, use `NUCLEO.md`. |
 
