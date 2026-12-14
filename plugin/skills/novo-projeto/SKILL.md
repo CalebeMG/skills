@@ -2,11 +2,14 @@
 name: novo-projeto
 description: >-
   Use quando pedirem para começar um projeto do zero ou chamar /novo-projeto.
+metadata:
+  requer: "entender-antes-de-fazer pesquisar-referencias projeto-sdd memoria-do-projeto"
+  opcional: "revisar-entrega"
 ---
 
 # Novo projeto
 
-> Versão 3.1 · 2026-12-14 · Fonte: github.com/CalebeMG/skills
+> Versão 3.2 · 2026-12-14 · Fonte: github.com/CalebeMG/skills
 
 Este fluxo só encadeia skills. As regras ficam nelas e não se repetem aqui. Se uma skill citada não estiver disponível, diga isso e peça o texto dela antes de seguir.
 

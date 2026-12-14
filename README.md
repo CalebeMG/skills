@@ -83,7 +83,7 @@ O guia substitui a antiga skill `coordenar-trabalho`. Se usava essa skill isolad
 
 ## Fluxos em linguagem natural
 
-Cada fluxo é um roteiro curto que encadeia as skills na ordem certa. As regras ficam só nas skills, por isso instale os dois juntos.
+Cada fluxo é um roteiro curto que encadeia as skills na ordem certa. As regras ficam só nas skills: cada fluxo declara as que exige (`requer`) e as opcionais. O pacote individual de um fluxo já traz as obrigatórias, e o texto em `colar/` começa dizendo quais colar junto.
 
 - [Iniciar projeto](fluxos/novo-projeto/SKILL.md)
 - [Retomar](fluxos/retomar/SKILL.md)

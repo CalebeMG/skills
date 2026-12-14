@@ -6,7 +6,7 @@ description: >-
 
 # Criar skill
 
-> Versão 2.2 · 2026-12-12 · Fonte: github.com/CalebeMG/skills
+> Versão 2.3 · 2026-12-14 · Fonte: github.com/CalebeMG/skills
 
 Crie instruções autônomas que também funcionem como texto colado. Integrações e ferramentas especializadas são opcionais.
 
@@ -26,10 +26,10 @@ Crie instruções autônomas que também funcionem como texto colado. Integraç�
 Escreva um fluxo que possa ser seguido com os recursos disponíveis.
 
 - **Pasta e nome**: `skills/<nome-em-kebab-case>/SKILL.md`, com nome em português, sem acento.
-- **Cabeçalho**: só `name` (igual ao nome da pasta) e `description`.
+- **Cabeçalho**: `name` (igual ao nome da pasta) e `description`. Se a skill ou o fluxo depende de outras, declare em `metadata`: `requer` (obrigatórias) e `opcional`, com os nomes separados por espaço.
 - **Description**: diz **quando usar** e o que a skill faz, em uma frase, com as palavras que o usuário usaria. É o que decide se a skill é acionada; o "quando usar" não fica escondido no corpo.
 - **Logo abaixo do título**: `> Versão 1.0 · AAAA-MM-DD · Fonte: github.com/CalebeMG/skills` (e "Inspirada em …", se houver referência).
-- **Corpo**: siga `templates/SKILL.md` do repositório. Indique quando usar e os passos essenciais. Descreva integrações só se necessárias.
+- **Corpo**: siga o [modelo](modelo.md) que acompanha esta skill. Indique quando usar e os passos essenciais. Descreva integrações só se necessárias.
 - **Tamanho**: o corpo deve ter até ~200 linhas. Detalhes longos vão para arquivos de apoio na pasta da skill.
 - **Funciona em qualquer IA**: diga o que fazer quando a IA consegue gravar arquivos e quando não consegue (apps de chat).
 

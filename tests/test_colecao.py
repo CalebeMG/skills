@@ -492,3 +492,60 @@ class DeclaredContent(unittest.TestCase):
             names = set(z.namelist())
         self.assertTrue({'skills/organizar-computador/organizar.py', 'skills/organizar-computador/USO.md',
                          'hooks/hooks.json', '.claude-plugin/icon.png'} <= names)
+
+
+class Dependencies(unittest.TestCase):
+    """Cada distribuição de um fluxo é utilizável sozinha ou anuncia o pré-requisito."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = copy_repo(Path(tmp.name) / 'repo')
+        old = (self.root / 'VERSION').read_text().strip()
+        (self.root / 'VERSION').write_text('9.9.9\n')
+        readme = self.root / 'README.md'
+        readme.write_text(readme.read_text(encoding='utf-8').replace(f'v{old}.', 'v9.9.9.'),
+                          encoding='utf-8', newline='\n')
+
+    def edit(self, rel, old, new):
+        path = self.root / rel
+        text = path.read_text(encoding='utf-8')
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new, 1), encoding='utf-8', newline='\n')
+
+    def test_each_distribution_alone(self):
+        colecao.run('montar', root=self.root)
+        colecao.run('pacote', '--all', root=self.root)
+        with colecao.ZipFile(self.root / 'dist/metodo-ia-universal-v9.9.9.zip') as z:
+            universal = {n: z.read(n).decode('utf-8') for n in z.namelist()}
+        for flow in (self.root / 'fluxos').iterdir():
+            required, optional = colecao.requires(flow / 'SKILL.md')
+            self.assertTrue(required, flow.name)
+            self.assertTrue(universal[f'colar/{flow.name}.md'].startswith('> Requer: '), flow.name)
+            for dep in required:
+                self.assertIn(f'colar/{dep}.md', universal)
+            package, = (self.root / 'dist/individuais').glob(f'{flow.name}-v*.zip')
+            with colecao.ZipFile(package) as z:
+                names = set(z.namelist())
+                pasted = z.read('colar.md').decode('utf-8')
+            for dep in required:
+                self.assertIn(f'{dep}/SKILL.md', names)
+                self.assertIn(universal[f'colar/{dep}.md'], pasted)
+        with colecao.ZipFile(self.root / 'dist/metodo-ia-v9.9.9.plugin') as z:
+            self.assertEqual(z.read('skills/criar-skill/modelo.md'), (ROOT / 'templates/SKILL.md').read_bytes())
+
+    def test_flow_must_declare_cited_skill(self):
+        self.edit('fluxos/salvar-memoria/SKILL.md', 'sem esperar o próximo marco.',
+                  'sem esperar o próximo marco, com **revisar-entrega**.')
+        with self.assertRaisesRegex(ValueError, 'declare em metadata'):
+            colecao.run('validar', root=self.root)
+
+    def test_unknown_dependency(self):
+        self.edit('fluxos/retomar/SKILL.md', 'opcional: "projeto-sdd"', 'opcional: "projeto-sdd skill-inexistente"')
+        with self.assertRaisesRegex(ValueError, 'dependência inválida'):
+            colecao.run('validar', root=self.root)
+
+    def test_template_copy_in_sync(self):
+        self.edit('templates/SKILL.md', 'Situação 1', 'Situação um')
+        with self.assertRaisesRegex(ValueError, 'modelo.md difere'):
+            colecao.run('validar', root=self.root)
