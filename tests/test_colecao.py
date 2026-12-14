@@ -1,8 +1,10 @@
 import json
+import re
 import os
 import shutil
 from pathlib import Path
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -100,6 +102,32 @@ class Collection(unittest.TestCase):
         version = (ROOT / 'VERSION').read_text().strip()
         with colecao.ZipFile(ROOT / 'dist' / f'metodo-ia-universal-v{version}.zip') as package:
             self.assertIn(nucleo.strip(), package.read('LEIAME.md').decode('utf-8'))
+    def test_install_preserves_existing_text(self):
+        text = (ROOT / 'INSTALAR.md').read_text(encoding='utf-8')
+        for rule in ('<!-- metodo-ia:inicio X.Y.Z -->', '<!-- metodo-ia:fim -->', 'nunca acrescente um segundo bloco',
+                     'não corte nada da pessoa', 'Nunca limpe o campo', '# Método IA (versão curta)'):
+            self.assertIn(rule, text)
+        for old in ('limpar o campo de instruções', 'copie o do pacote para a raiz'):
+            self.assertNotIn(old, text)
+        self.assertTrue((ROOT / 'NUCLEO.md').read_text(encoding='utf-8').startswith('# Método IA (versão curta)\n'))
+
+    def test_install_scope_and_commands(self):
+        install = (ROOT / 'INSTALAR.md').read_text(encoding='utf-8')
+        for fact in ('--scope local', '--scope project', 'claude plugin update metodo-ia@calebemg-skills',
+                     '/metodo-ia:retomar', 'AGENTS.override.md', '`$retomar`'):
+            self.assertIn(fact, install)
+        guide = (ROOT / 'plugin/README.md').read_text(encoding='utf-8')
+        self.assertFalse([c for c in re.findall(r'`/([a-z-]+)`', guide) if c in
+                          {p.parent.name for p in (ROOT / 'fluxos').glob('*/SKILL.md')} |
+                          {p.parent.name for p in (ROOT / 'skills').glob('*/SKILL.md')}])
+
+    def test_guide_harmony(self):
+        text = lambda rel: (ROOT / rel).read_text(encoding='utf-8')
+        self.assertIn('aprovação ou delegação, sim', text('NUCLEO.md'))
+        self.assertIn('Preferência não autoriza execução', text('NUCLEO.md'))
+        self.assertIn('Numa saída de formato exato', text('INSTRUCOES.md'))
+        self.assertIn('se permitido e útil', text('fluxos/novo-projeto/SKILL.md'))
+        self.assertIn('formato exato', text('skills/licoes-aprendidas/SKILL.md').split('---')[1])
 
     def test_portable(self):
         for folder in ('skills', 'fluxos'):
@@ -233,6 +261,61 @@ class Organizer(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.apply()
 
+    def logged(self):
+        return self.db.execute('SELECT id, estado FROM log ORDER BY rowid').fetchall()
+
+    def test_destination_parent_is_file(self):
+        (self.root / 'pasta').write_bytes(b'nota')
+        with self.assertRaisesRegex(ValueError, 'ancestral'):
+            org.plan(self.root, [self.item])
+        self.assertEqual((self.root / 'pasta').read_bytes(), b'nota')
+        self.assertEqual(self.a.read_bytes(), b'abc')
+
+    def test_parent_becomes_file_after_plan(self):
+        (self.root / 'pasta').write_bytes(b'nota')
+        with self.assertRaisesRegex(ValueError, 'ancestral'):
+            self.apply()
+        self.assertEqual(self.logged(), [])
+        self.assertEqual(self.a.read_bytes(), b'abc')
+        self.assertEqual((self.root / 'pasta').read_bytes(), b'nota')
+
+    def test_batch_checked_before_first_move(self):
+        c = self.root / 'c.txt'
+        c.write_bytes(b'c')
+        data = org.plan(self.root, [self.item, dict(origem='c.txt', destino='outra/c.txt', classe='texto')])
+        (self.root / 'outra').write_bytes(b'nota')
+        with self.assertRaisesRegex(ValueError, 'ancestral'):
+            org.execute(self.root, data, self.db)
+        self.assertEqual(self.logged(), [])
+        self.assertTrue(self.a.exists() and c.exists() and not self.b.exists())
+
+    def test_later_conflict_stops_at_item(self):
+        c = self.root / 'c.txt'
+        c.write_bytes(b'c')
+        data = org.plan(self.root, [self.item, dict(origem='c.txt', destino='outra/c.txt', classe='texto')])
+        (self.root / 'outra').mkdir()
+        (self.root / 'outra/c.txt').write_bytes(b'ocupado')
+        with self.assertRaisesRegex(ValueError, 'Arquivo diferente'):
+            org.execute(self.root, data, self.db)
+        self.assertEqual(self.logged(), [(1, 'movendo'), (1, 'concluído')])
+        self.assertEqual(self.b.read_bytes(), b'abc')
+        self.assertEqual(c.read_bytes(), b'c')
+        self.assertEqual((self.root / 'outra/c.txt').read_bytes(), b'ocupado')
+
+    def test_undo_when_origin_parent_is_file(self):
+        (self.root / 'orig').mkdir()
+        a = self.root / 'orig/a.txt'
+        a.write_bytes(b'abc')
+        data = org.plan(self.root, [dict(origem='orig/a.txt', destino='pasta/a.txt', classe='texto')])
+        org.execute(self.root, data, self.db)
+        (self.root / 'orig').rmdir()
+        (self.root / 'orig').write_bytes(b'nota')
+        with self.assertRaisesRegex(ValueError, 'ancestral'):
+            org.execute(self.root, data, self.db, True)
+        self.assertEqual(self.logged()[-1], (1, 'concluído'))
+        self.assertEqual((self.root / 'pasta/a.txt').read_bytes(), b'abc')
+        self.assertEqual((self.root / 'orig').read_bytes(), b'nota')
+
     def test_no_approval(self):
         plan = self.root / 'plan.json'
         plan.write_text(json.dumps(self.data))
@@ -240,6 +323,18 @@ class Organizer(unittest.TestCase):
             with self.assertRaises(ValueError):
                 org.main()
         self.assertTrue(self.a.exists())
+
+
+def hook_shell():
+    """O bash que o Claude Code usa: no Windows, o do Git (o bash.exe do sistema é o do WSL)."""
+    if os.name != 'nt':
+        return shutil.which('bash')
+    git = shutil.which('git')
+    if git:
+        for candidate in (Path(git).parents[1] / 'bin/bash.exe', Path(git).parents[1] / 'usr/bin/bash.exe'):
+            if candidate.exists():
+                return str(candidate)
+    return None
 
 
 def copy_repo(dest):
@@ -330,3 +425,170 @@ class Publication(unittest.TestCase):
             # Contrato: mesmo conteúdo. Na mesma máquina, os bytes também coincidem.
             self.assertEqual(colecao.zip_entries(first), colecao.zip_entries(second))
             self.assertEqual(first.read_bytes(), second.read_bytes())
+
+
+class Integrity(unittest.TestCase):
+    """Limites de nome e descrição, módulos citados e hook do guia."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.root = copy_repo(self.base / 'repo')
+
+    def assertInvalid(self, pattern):
+        with self.assertRaisesRegex(ValueError, pattern):
+            colecao.run('validar', root=self.root)
+
+    def set_hook(self, change):
+        path = self.root / 'plugin/hooks/hooks.json'
+        data = json.loads(path.read_bytes())
+        change(data)
+        path.write_text(json.dumps(data), encoding='utf-8')
+
+    def write_skill(self, name, description='Use para testar.'):
+        folder = self.root / 'skills' / name
+        folder.mkdir()
+        (folder / 'SKILL.md').write_text(
+            f'---\nname: {name}\ndescription: {description}\n---\n\n> Versão 1.0 · teste\n', encoding='utf-8')
+
+    def test_hook_that_only_prints_the_path(self):
+        def change(data):
+            data['hooks']['SessionStart'][0]['hooks'][0]['command'] = 'echo "${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md"'
+        self.set_hook(change)
+        self.assertInvalid('Hook diferente')
+
+    def test_extra_hook_event(self):
+        self.set_hook(lambda data: data['hooks'].update(PreToolUse=[]))
+        self.assertInvalid('só o SessionStart')
+
+    def test_name_over_limit(self):
+        self.write_skill('a' * 65)
+        self.assertInvalid('nome passa de 64')
+
+    def test_name_with_double_hyphen(self):
+        self.write_skill('a--b')
+        self.assertInvalid('a--b')
+
+    def test_description_over_limit(self):
+        self.write_skill('descricao-longa', 'x' * 1025)
+        self.assertInvalid('descrição passa de 1024')
+
+    def test_cited_module_must_exist(self):
+        flow = self.root / 'fluxos/retomar/SKILL.md'
+        flow.write_bytes(flow.read_bytes() + b'\n3. **Conferir** \xe2\x80\x94 **skill-inexistente**.\n')
+        self.assertInvalid('skill-inexistente')
+
+    @unittest.skipUnless(hook_shell(), 'Sem o bash que o Claude Code usa para executar o hook')
+    def test_hook_output_is_the_whole_guide(self):
+        plugin = self.root / 'plugin'
+        env = dict(os.environ, CLAUDE_PLUGIN_ROOT=plugin.as_posix())
+
+        def run(command):
+            done = subprocess.run([hook_shell(), '-c', command], env=env, capture_output=True, timeout=10)
+            self.assertEqual(done.returncode, 0, done.stderr.decode(errors='replace'))
+            return done.stdout
+
+        guide = (ROOT / 'INSTRUCOES.md').read_bytes()
+        self.assertEqual(run(colecao.HOOK_COMMAND), guide)
+        self.assertNotEqual(run('echo "${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md"'), guide)
+
+
+class DeclaredContent(unittest.TestCase):
+    """Os pacotes levam só arquivos declarados; uma nota imprevista para a montagem."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = copy_repo(Path(tmp.name) / 'repo')
+
+    def assertBlocked(self, note, individual=True):
+        note.write_text('Nota fictícia: não deve ser publicada.\n', encoding='utf-8')
+        before = snapshot(self.root)
+        actions = [('validar', None), ('montar', None)] + ([('pacote', '--all')] if individual else [])
+        for action, choice in actions:
+            with self.subTest(action=action):
+                with self.assertRaisesRegex(ValueError, 'não declarados|fora das fontes'):
+                    colecao.run(action, choice, root=self.root)
+        self.assertEqual(before, snapshot(self.root))
+        for package in (self.root / 'dist').rglob('*'):
+            if package.suffix in ('.zip', '.plugin'):
+                with colecao.ZipFile(package) as z:
+                    self.assertFalse(any(note.name in n for n in z.namelist()), package)
+
+    def test_note_in_skill(self):
+        self.assertBlocked(self.root / 'skills/memoria-do-projeto/nota-ficticia.md')
+
+    def test_note_in_flow(self):
+        self.assertBlocked(self.root / 'fluxos/retomar/nota-ficticia.md')
+
+    def test_note_in_plugin(self):
+        # Os pacotes individuais saem das fontes, não de plugin/.
+        self.assertBlocked(self.root / 'plugin/nota-ficticia.md', individual=False)
+
+    def test_note_in_plugin_copy_is_not_deleted(self):
+        self.assertBlocked(self.root / 'plugin/skills/retomar/nota-ficticia.md', individual=False)
+        self.assertTrue((self.root / 'plugin/skills/retomar/nota-ficticia.md').exists())
+
+    def test_declared_files_still_packaged(self):
+        with colecao.ZipFile(ROOT / 'dist' / f"metodo-ia-v{(ROOT / 'VERSION').read_text().strip()}.plugin") as z:
+            names = set(z.namelist())
+        self.assertTrue({'skills/organizar-computador/organizar.py', 'skills/organizar-computador/USO.md',
+                         'hooks/hooks.json', '.claude-plugin/icon.png'} <= names)
+
+
+class Dependencies(unittest.TestCase):
+    """Cada distribuição de um fluxo é utilizável sozinha ou anuncia o pré-requisito."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = copy_repo(Path(tmp.name) / 'repo')
+        old = (self.root / 'VERSION').read_text().strip()
+        (self.root / 'VERSION').write_text('9.9.9\n')
+        readme = self.root / 'README.md'
+        readme.write_text(readme.read_text(encoding='utf-8').replace(f'v{old}.', 'v9.9.9.'),
+                          encoding='utf-8', newline='\n')
+
+    def edit(self, rel, old, new):
+        path = self.root / rel
+        text = path.read_text(encoding='utf-8')
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new, 1), encoding='utf-8', newline='\n')
+
+    def test_each_distribution_alone(self):
+        colecao.run('montar', root=self.root)
+        colecao.run('pacote', '--all', root=self.root)
+        with colecao.ZipFile(self.root / 'dist/metodo-ia-universal-v9.9.9.zip') as z:
+            universal = {n: z.read(n).decode('utf-8') for n in z.namelist()}
+        for flow in (self.root / 'fluxos').iterdir():
+            required, optional = colecao.requires(flow / 'SKILL.md')
+            self.assertTrue(required, flow.name)
+            self.assertTrue(universal[f'colar/{flow.name}.md'].startswith('> Requer: '), flow.name)
+            for dep in required:
+                self.assertIn(f'colar/{dep}.md', universal)
+            package, = (self.root / 'dist/individuais').glob(f'{flow.name}-v*.zip')
+            with colecao.ZipFile(package) as z:
+                names = set(z.namelist())
+                pasted = z.read('colar.md').decode('utf-8')
+            for dep in required:
+                self.assertIn(f'{dep}/SKILL.md', names)
+                self.assertIn(universal[f'colar/{dep}.md'], pasted)
+        with colecao.ZipFile(self.root / 'dist/metodo-ia-v9.9.9.plugin') as z:
+            self.assertEqual(z.read('skills/criar-skill/modelo.md'), (ROOT / 'templates/SKILL.md').read_bytes())
+
+    def test_flow_must_declare_cited_skill(self):
+        self.edit('fluxos/salvar-memoria/SKILL.md', 'sem esperar o próximo marco.',
+                  'sem esperar o próximo marco, com **revisar-entrega**.')
+        with self.assertRaisesRegex(ValueError, 'declare em metadata'):
+            colecao.run('validar', root=self.root)
+
+    def test_unknown_dependency(self):
+        self.edit('fluxos/retomar/SKILL.md', 'opcional: "projeto-sdd"', 'opcional: "projeto-sdd skill-inexistente"')
+        with self.assertRaisesRegex(ValueError, 'dependência inválida'):
+            colecao.run('validar', root=self.root)
+
+    def test_template_copy_in_sync(self):
+        self.edit('templates/SKILL.md', 'Situação 1', 'Situação um')
+        with self.assertRaisesRegex(ValueError, 'modelo.md difere'):
+            colecao.run('validar', root=self.root)

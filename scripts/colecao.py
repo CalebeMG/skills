@@ -17,6 +17,15 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 NUCLEO_MAX = 1500
+NAME_MAX, DESCRIPTION_MAX = 64, 1024  # limites da especificação Agent Skills
+# O hook é comparado com este texto, nunca executado a partir do hooks.json de uma contribuição.
+HOOK_COMMAND = 'cat "${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md"'
+HOOK_MATCHER = 'startup|resume|clear|compact'
+# Só estes arquivos entram nos pacotes. Um arquivo fora da lista faz a validação falhar.
+MODULE_FILES = {'organizar-computador': {'USO.md', 'organizar.py'}, 'criar-skill': {'modelo.md'}}
+PLUGIN_FILES = {'.claude-plugin/plugin.json', '.claude-plugin/icon.png', 'INSTRUCOES.md', 'README.md',
+                'agents/revisor.md', 'hooks/hooks.json', 'LICENSE', 'LICENSES/CC-BY-NC-SA-4.0.txt',
+                'LICENSES/PolyForm-Noncommercial-1.0.0.txt'}
 SUMS = 'SHA256SUMS'
 SPDX = 'CC-BY-NC-SA-4.0 AND PolyForm-Noncommercial-1.0.0'
 
@@ -37,6 +46,10 @@ def header(p):
     data = yaml.safe_load(meta)
     require(not first and all(isinstance(data[k], str) and data[k].strip()
                               for k in ('name', 'description')), p)
+    if p.name == 'SKILL.md':
+        require(len(data['name']) <= NAME_MAX, f'{p}: nome passa de {NAME_MAX} caracteres')
+        require(len(data['description'].strip()) <= DESCRIPTION_MAX,
+                f'{p}: descrição passa de {DESCRIPTION_MAX} caracteres')
     if p.name == 'SKILL.md' and p.parent.name != 'templates':
         require(data['name'] == p.parent.name and re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', data['name']), p)
     return body.strip() + '\n'
@@ -91,6 +104,12 @@ def try_now(readme, nucleo):
     require(TRY_NOW in readme and len(BLOCK.findall(readme)) == 1, 'README sem a seção Experimente agora')
     block = f'<!-- nucleo:inicio -->\n```text\n{nucleo.strip()}\n```\n<!-- nucleo:fim -->'
     return BLOCK.sub(lambda _: block, readme)
+
+
+def requires(p):
+    """Dependências declaradas em metadata: requer (obrigatórias) e opcional."""
+    meta = yaml.safe_load(p.read_text(encoding='utf-8').split('---', 2)[1]).get('metadata') or {}
+    return tuple(str(meta.get(key, '')).split() for key in ('requer', 'opcional'))
 
 
 def stamp(path, ver, build):
@@ -219,13 +238,17 @@ def run(action, choice=None, root=ROOT):
     header(plugin / 'agents/revisor.md')
     readme = (root / 'README.md').read_text(encoding='utf-8')
     cases = json.loads((root / 'tests/cenarios.json').read_bytes())
-    sources, texts, versions, groups = {}, {}, {}, {'skills': [], 'fluxos': []}
+    sources, texts, versions, groups, deps, flows = {}, {}, {}, {'skills': [], 'fluxos': []}, {}, set()
     for group in ('skills', 'fluxos'):
         for folder in sorted((root / group).iterdir()):
             if not folder.is_dir():
                 continue
             name = folder.name
             require(name not in sources, name)
+            found = set(files(folder))
+            allowed = {'SKILL.md'} | MODULE_FILES.get(name, set())
+            require(found == allowed, f'{group}/{name}: arquivos não declarados {sorted(found - allowed)} '
+                    f'ou ausentes {sorted(allowed - found)}')
             body = header(folder / 'SKILL.md')
             versions[name] = module_version(folder / 'SKILL.md')
             link = f'({group}/{name}/SKILL.md)'
@@ -233,6 +256,28 @@ def run(action, choice=None, root=ROOT):
             groups[group].append(name)
             sources[name] = folder
             texts[name] = body.encode()
+            deps[name] = requires(folder / 'SKILL.md')
+            if group == 'fluxos':
+                flows.add(name)
+    for name, body in texts.items():
+        cited = set(re.findall(r'\*\*([a-z0-9]+(?:-[a-z0-9]+)+)\*\*', body.decode('utf-8')))
+        missing = sorted(cited - set(sources))
+        require(not missing, f'{name} cita módulo inexistente: {", ".join(missing)}')
+        required, optional = deps[name]
+        declared = set(required) | set(optional)
+        require(declared <= set(sources) - {name} and not set(required) & set(optional),
+                f'{name}: dependência inválida {sorted(declared)}')
+        if name in flows:
+            require(cited == declared, f'{name}: declare em metadata as skills citadas '
+                    f'(citadas {sorted(cited)}, declaradas {sorted(declared)})')
+    for name, (required, optional) in deps.items():
+        note = ''.join(f'> {label}: ' + ', '.join(f'{d} (colar/{d}.md)' for d in items) + '.\n'
+                       for label, items in (('Requer', required), ('Opcional', optional)) if items)
+        if note:
+            texts[name] = (note + '\n').encode() + texts[name]
+    if 'criar-skill' in sources:
+        require((sources['criar-skill'] / 'modelo.md').read_bytes() == (root / 'templates/SKILL.md').read_bytes(),
+                'skills/criar-skill/modelo.md difere de templates/SKILL.md')
     scenarios(cases, groups['skills'], groups['fluxos'])
     licenses = {'LICENSE': (root / 'LICENSE').read_bytes()}
     licenses.update({f'LICENSES/{k}': v for k, v in files(root / 'LICENSES').items()})
@@ -244,8 +289,9 @@ def run(action, choice=None, root=ROOT):
         require(not unknown, f'Módulo desconhecido: {", ".join(unknown)}. Opções: {", ".join(sources)}')
         archives = {}
         for name in names:
-            entries = {f'{name}/{f}': b for f, b in files(sources[name]).items()}
-            entries['colar.md'] = texts[name]
+            required = deps[name][0]
+            entries = {f'{n}/{f}': b for n in (name, *required) for f, b in files(sources[n]).items()}
+            entries['colar.md'] = b'\n---\n\n'.join(texts[n] for n in (name, *required))
             entries.update(licenses)
             target = dist / 'individuais' / f'{name}-v{versions[name]}.zip'
             if not published(target, entries):
@@ -284,8 +330,13 @@ def run(action, choice=None, root=ROOT):
     require(install.strip(), 'INSTALAR.md vazio')
     same_request(readme, install.decode('utf-8'))
     hooks = json.loads((plugin / 'hooks/hooks.json').read_bytes())
-    command = hooks['hooks']['SessionStart'][0]['hooks'][0]['command']
-    require('${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md' in command, 'Hook não carrega o guia')
+    require(list(hooks['hooks']) == ['SessionStart'] and len(hooks['hooks']['SessionStart']) == 1,
+            'hooks.json: só o SessionStart do guia é esperado')
+    entry = hooks['hooks']['SessionStart'][0]
+    require(entry.get('matcher') == HOOK_MATCHER and len(entry['hooks']) == 1, 'hooks.json: matcher ou lista')
+    hook = entry['hooks'][0]
+    require(hook.get('type') == 'command' and hook.get('command') == HOOK_COMMAND,
+            f'Hook diferente do revisado: {hook.get("command")!r}')
     guide = stamped['INSTRUCOES.md']
     require(guide.strip(), 'Guia vazio')
     generated = {plugin / 'INSTRUCOES.md': guide,
@@ -300,10 +351,14 @@ def run(action, choice=None, root=ROOT):
     expected = {f'{n}/{p}': b for n, src in sources.items() for p, b in files(src).items()}
     dest = plugin / 'skills'
     current = files(dest) if dest.exists() else {}
+    stray = sorted(set(current) - set(expected))
+    require(not stray, f'plugin/skills/: arquivos fora das fontes {stray}. Mova-os antes de montar.')
     skills_changed = current != expected
     require(build or not skills_changed, 'Adaptador desatualizado')
 
     plugin_files = {k: v for k, v in files(plugin).items() if not k.startswith('skills/')}
+    require(set(plugin_files) == PLUGIN_FILES, f'plugin/: arquivos não declarados '
+            f'{sorted(set(plugin_files) - PLUGIN_FILES)} ou ausentes {sorted(PLUGIN_FILES - set(plugin_files))}')
     plugin_files.update({f'skills/{k}': v for k, v in expected.items()})
     plugin_files['INSTRUCOES.md'] = guide
     plugin_files.update(licenses)

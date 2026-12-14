@@ -28,12 +28,12 @@ O guia geral ([INSTRUCOES.md](INSTRUCOES.md)) é carregado automaticamente no in
 
 | Comando | O que faz |
 |---|---|
-| `/novo-projeto` | Fluxo completo: perguntar → pesquisar → SPEC → estrutura → memória. |
-| `/retomar` | Lê a memória e diz a fase, o andamento e o próximo passo. |
-| `/salvar-memoria` | Atualiza o MEMORIA.md na hora. |
-| `/organizar-pasta` | Organiza uma pasta específica com o processo seguro. |
+| `/metodo-ia:novo-projeto` | Fluxo completo: perguntar → pesquisar → SPEC → estrutura → memória. |
+| `/metodo-ia:retomar` | Lê a memória e diz a fase, o andamento e o próximo passo. |
+| `/metodo-ia:salvar-memoria` | Atualiza o MEMORIA.md na hora. |
+| `/metodo-ia:organizar-pasta` | Organiza uma pasta específica com o processo seguro. |
 
-Todas as skills também funcionam como comando. Ex.: `/revisar-entrega`, `/licoes-aprendidas`, `/criar-skill`.
+Todas as skills também funcionam como comando, sempre com o prefixo do plugin. Ex.: `/metodo-ia:revisar-entrega`, `/metodo-ia:licoes-aprendidas`, `/metodo-ia:criar-skill`. Não é preciso digitar nada disso: a IA usa as skills quando fazem sentido.
 
 ### Agente
 
@@ -41,7 +41,7 @@ Todas as skills também funcionam como comando. Ex.: `/revisar-entrega`, `/licoe
 
 ## ⚙️ Como instalar
 
-- **Claude Code**: `/plugin marketplace add CalebeMG/skills` e depois `/plugin install metodo-ia@calebemg-skills`.
+- **Claude Code**: `/plugin marketplace add CalebeMG/skills`. Depois, `/plugin install metodo-ia@calebemg-skills` instala para todos os seus projetos; `/plugin install metodo-ia` abre a tela em que dá para escolher só este repositório (local) ou todos os colaboradores (projeto). Para receber versões novas, ligue a atualização automática do marketplace em `/plugin` → **Marketplaces**, ou rode `claude plugin update metodo-ia@calebemg-skills`.
 - **App desktop do Claude**: em **Plugins → Add marketplace**, informe `CalebeMG/skills` e instale o **metodo-ia**.
 - **Arquivo `.plugin`**: abra numa conversa do Claude e aceite a instalação pelo botão do cartão.
 

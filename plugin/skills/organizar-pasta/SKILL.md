@@ -2,11 +2,14 @@
 name: organizar-pasta
 description: >-
   Use quando o usuário digitar /organizar-pasta ou pedir para arrumar uma pasta específica (Downloads, área de trabalho, a pasta de um projeto): aplica o processo seguro da skill organizar-computador só a essa pasta.
+metadata:
+  requer: "organizar-computador"
+  opcional: "projeto-sdd revisar-entrega"
 ---
 
 # Organizar pasta
 
-> Versão 3.1 · 2026-12-14 · Fonte: github.com/CalebeMG/skills
+> Versão 3.2 · 2026-12-14 · Fonte: github.com/CalebeMG/skills
 
 Este fluxo só encadeia skills. As regras ficam nelas e não se repetem aqui. Se uma skill citada não estiver disponível, diga isso e peça o texto dela antes de seguir.
 
