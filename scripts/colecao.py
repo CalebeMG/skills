@@ -1,5 +1,11 @@
-"""Monta e valida a coleção a partir de fontes portáteis."""
+"""Monta e valida a coleção a partir de fontes portáteis.
+
+Tudo é calculado e conferido em memória antes de gravar. Se uma checagem falha,
+nada muda no repositório. Um pacote já publicado em dist/ não é regravado com
+outro conteúdo: uma mudança exige nova versão.
+"""
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -10,6 +16,9 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+NUCLEO_MAX = 1500
+SUMS = 'SHA256SUMS'
+SPDX = 'CC-BY-NC-SA-4.0 AND PolyForm-Noncommercial-1.0.0'
 
 
 def require(ok, msg):
@@ -33,53 +42,135 @@ def header(p):
     return body.strip() + '\n'
 
 
-NUCLEO_MAX = 1500
-
-
 def stamp(path, ver, build):
-    raw = path.read_text(encoding='utf-8')
-    new = re.sub(r'^> Versão \d+\.\d+\.\d+ ', f'> Versão {ver} ', raw, count=1, flags=re.M)
-    if build and new != raw:
-        path.write_text(new, encoding='utf-8', newline='\n')
-    require(f'> Versão {ver} ' in path.read_text(encoding='utf-8'), f'{path.name}: versão diferente de VERSION')
-
-
-def archive(target, entries, build):
+    """Devolve o texto com a versão carimbada, sem gravar."""
+    raw = path.read_bytes()
+    text = raw.decode('utf-8')
     if build:
-        target.parent.mkdir(exist_ok=True, parents=True)
-        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as tmp:
-            with ZipFile(tmp, 'w') as z:
-                for name, data in sorted(entries.items()):
-                    z.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
-        Path(tmp.name).replace(target)
-    with ZipFile(target) as z:
-        require(len(z.namelist()) == len(entries) and
-                {n: z.read(n) for n in z.namelist()} == entries, target)
+        text = re.sub(r'^> Versão \d+\.\d+\.\d+ ', f'> Versão {ver} ', text, count=1, flags=re.M)
+    require(f'> Versão {ver} ' in text, f'{path.name}: versão diferente de VERSION')
+    return text.encode('utf-8')
 
 
-def run(action, choice=None):
-    build = action == 'montar'
-    dist = ROOT / 'dist'
-    plugin = ROOT / 'plugin'
-    ver = (ROOT / 'VERSION').read_text().strip()
+def zip_bytes(entries):
+    with tempfile.SpooledTemporaryFile() as tmp:
+        with ZipFile(tmp, 'w') as z:
+            for name, data in sorted(entries.items()):
+                z.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+        tmp.seek(0)
+        return tmp.read()
+
+
+def zip_entries(path):
+    with ZipFile(path) as z:
+        names = z.namelist()
+        return {n: z.read(n) for n in names}, len(names)
+
+
+def published(target, entries):
+    """Confere se o pacote existente tem exatamente o conteúdo calculado."""
+    if not target.exists():
+        return False
+    found, count = zip_entries(target)
+    require(count == len(entries) and found == entries,
+            f'{target.name} já existe com outro conteúdo. Um pacote publicado não muda: '
+            'aumente a versão (VERSION ou a da skill) e monte de novo.')
+    return True
+
+
+def sums_text(lines):
+    return ''.join(f'{h}  {n}\n' for n, h in sorted(lines.items())).encode()
+
+
+def read_sums(dist):
+    path = dist / SUMS
+    lines = {}
+    if path.exists():
+        for line in path.read_text(encoding='utf-8').splitlines():
+            digest, name = line.split('  ', 1)
+            require(re.fullmatch('[0-9a-f]{64}', digest) and name not in lines, f'{SUMS}: {line}')
+            lines[name] = digest
+    return lines
+
+
+def packages(dist):
+    return sorted(p.name for p in dist.glob('*') if p.suffix in ('.zip', '.plugin'))
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def commit(root, texts, archives, skills_tree, record=False):
+    """Grava o que foi calculado. Só é chamada depois de todas as checagens."""
+    dist = root / 'dist'
+    with tempfile.TemporaryDirectory(dir=root) as temp:
+        stage = Path(temp)
+        staged = {}
+        for target, entries in archives.items():
+            data = zip_bytes(entries)
+            tmp = stage / target.name
+            tmp.write_bytes(data)
+            require(zip_entries(tmp)[0] == entries, target)
+            staged[target] = tmp
+        if record:
+            sums = read_sums(dist)
+            for name in packages(dist):
+                sums.setdefault(name, sha((dist / name).read_bytes()))
+            for target, tmp in staged.items():
+                sums[target.name] = sha(tmp.read_bytes())
+            texts = dict(texts)
+            texts[dist / SUMS] = sums_text(sums)
+        for target, tmp in staged.items():
+            target.parent.mkdir(exist_ok=True, parents=True)
+            shutil.move(str(tmp), str(target))
+    for path, data in texts.items():
+        if not path.exists() or path.read_bytes() != data:
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_bytes(data)
+    if skills_tree is not None:
+        plugin, sources = skills_tree
+        dest = plugin / 'skills'
+        with tempfile.TemporaryDirectory(dir=plugin) as temp:
+            stage = Path(temp) / 'skills'
+            for name, src in sources.items():
+                shutil.copytree(src, stage / name, ignore=shutil.ignore_patterns('__pycache__', '.DS_Store'))
+            old = Path(temp) / 'anterior'
+            if dest.exists():
+                dest.rename(old)
+            try:
+                stage.rename(dest)
+            except OSError:
+                if old.exists():
+                    old.rename(dest)
+                raise
+
+
+def check_sums(dist):
+    sums = read_sums(dist)
+    present = packages(dist)
+    missing = [n for n in present if n not in sums]
+    require(not missing, f'{SUMS} sem registro de {", ".join(missing)}')
+    for name, digest in sums.items():
+        require((dist / name).exists(), f'{SUMS} cita {name}, que não existe')
+        require(sha((dist / name).read_bytes()) == digest,
+                f'{name} mudou depois de publicado ({SUMS}). Restaure o arquivo e publique uma nova versão.')
+
+
+def run(action, choice=None, root=ROOT):
+    build = action in ('montar', 'pacote')
+    root = Path(root)
+    dist = root / 'dist'
+    plugin = root / 'plugin'
+    ver = (root / 'VERSION').read_text().strip()
     require(re.fullmatch(r'\d+\.\d+\.\d+', ver), 'VERSION')
-    for manifest in (plugin / '.claude-plugin/plugin.json', ROOT / '.claude-plugin/marketplace.json'):
-        data = json.loads(manifest.read_bytes())
-        entry = data if manifest.name == 'plugin.json' else data['plugins'][0]
-        if manifest.name == 'marketplace.json':
-            require(entry['source'] == './plugin', manifest)
-        if build and entry['version'] != ver:
-            entry['version'] = ver
-            manifest.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n',
-                                encoding='utf-8', newline='\n')
-        require(entry['version'] == ver, manifest)
-    header(ROOT / 'templates/SKILL.md')
+    header(root / 'templates/SKILL.md')
     header(plugin / 'agents/revisor.md')
-    readme = (ROOT / 'README.md').read_text(encoding='utf-8')
-    cases = json.loads((ROOT / 'tests/cenarios.json').read_bytes())
+    readme = (root / 'README.md').read_text(encoding='utf-8')
+    cases = json.loads((root / 'tests/cenarios.json').read_bytes())
     sources, texts, versions = {}, {}, {}
     for group in ('skills', 'fluxos'):
-        for folder in sorted((ROOT / group).iterdir()):
+        for folder in sorted((root / group).iterdir()):
             if not folder.is_dir():
                 continue
             name = folder.name
@@ -94,50 +185,77 @@ def run(action, choice=None):
                 require(all(len(cases[name][key]) >= 2 for key in ('sim', 'nao')), name)
             sources[name] = folder
             texts[name] = body.encode()
+    licenses = {'LICENSE': (root / 'LICENSE').read_bytes()}
+    licenses.update({f'LICENSES/{k}': v for k, v in files(root / 'LICENSES').items()})
+    require(len(licenses) == 3 and all(v.strip() for v in licenses.values()), 'LICENSE e LICENSES/ incompletos')
+
     if action == 'pacote':
-        for name in sources if choice == '--all' else [choice]:
-            src = sources[name]
-            entries = {f'{name}/{f}': b for f, b in files(src).items()}
+        names = list(sources) if choice == '--all' else [choice]
+        unknown = [n for n in names if n not in sources]
+        require(not unknown, f'Módulo desconhecido: {", ".join(unknown)}. Opções: {", ".join(sources)}')
+        archives = {}
+        for name in names:
+            entries = {f'{name}/{f}': b for f, b in files(sources[name]).items()}
             entries['colar.md'] = texts[name]
-            entries['LICENSE'] = (ROOT / 'LICENSE').read_bytes()
-            archive(dist / 'individuais' / f'{name}-v{versions[name]}.zip', entries, True)
+            entries.update(licenses)
+            target = dist / 'individuais' / f'{name}-v{versions[name]}.zip'
+            if not published(target, entries):
+                archives[target] = entries
+        commit(root, {}, archives, None)
         return
+
+    writes = {}
+    manifests = {}
+    for manifest in (plugin / '.claude-plugin/plugin.json', root / '.claude-plugin/marketplace.json'):
+        raw = manifest.read_bytes()
+        data = json.loads(raw)
+        entry = data if manifest.name == 'plugin.json' else data['plugins'][0]
+        if manifest.name == 'marketplace.json':
+            require(entry['source'] == './plugin', manifest)
+        require(entry.get('license') == SPDX, f'{manifest.name}: licença diferente de {SPDX}')
+        if build and entry['version'] != ver:
+            entry['version'] = ver
+            raw = (json.dumps(data, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
+            writes[manifest] = raw
+        require(entry['version'] == ver, manifest)
+        manifests[manifest] = raw
+    stamped = {}
     for name in ('INSTRUCOES.md', 'NUCLEO.md'):
-        stamp(ROOT / name, ver, build)
-    nucleo = (ROOT / 'NUCLEO.md').read_text(encoding='utf-8')
+        stamped[name] = stamp(root / name, ver, build)
+        if stamped[name] != (root / name).read_bytes():
+            writes[root / name] = stamped[name]
+    nucleo = stamped['NUCLEO.md'].decode('utf-8')
     require(len(nucleo.strip()) <= NUCLEO_MAX, f'NUCLEO.md passa de {NUCLEO_MAX} caracteres')
-    install = (ROOT / 'INSTALAR.md').read_bytes()
+    install = (root / 'INSTALAR.md').read_bytes()
     require(install.strip(), 'INSTALAR.md vazio')
     hooks = json.loads((plugin / 'hooks/hooks.json').read_bytes())
     command = hooks['hooks']['SessionStart'][0]['hooks'][0]['command']
     require('${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md' in command, 'Hook não carrega o guia')
-    guide = (ROOT / 'INSTRUCOES.md').read_bytes()
+    guide = stamped['INSTRUCOES.md']
     require(guide.strip(), 'Guia vazio')
-    generated = {'plugin/INSTRUCOES.md': guide,
-                 'extras/memoria-do-projeto/colar-nas-instrucoes.md': texts['memoria-do-projeto']}
+    generated = {plugin / 'INSTRUCOES.md': guide,
+                 root / 'extras/memoria-do-projeto/colar-nas-instrucoes.md': texts['memoria-do-projeto']}
+    generated.update({plugin / name: data for name, data in licenses.items()})
     for file, data in generated.items():
         if build:
-            (ROOT / file).write_bytes(data)
-        require((ROOT / file).read_bytes() == data, file)
-    dest = plugin / 'skills'
-    if build:
-        with tempfile.TemporaryDirectory(dir=plugin) as temp:
-            stage = Path(temp) / 'skills'
-            for name, src in sources.items():
-                shutil.copytree(src, stage / name, ignore=shutil.ignore_patterns('__pycache__', '.DS_Store'))
-            old = Path(temp) / 'anterior'
-            if dest.exists():
-                dest.rename(old)
-            try:
-                stage.rename(dest)
-            except OSError:
-                if old.exists():
-                    old.rename(dest)
-                raise
+            if not file.exists() or file.read_bytes() != data:
+                writes[file] = data
+        else:
+            require(file.exists() and file.read_bytes() == data, f'{file.relative_to(root)} desatualizado: rode montar')
     expected = {f'{n}/{p}': b for n, src in sources.items() for p, b in files(src).items()}
-    require(files(dest) == expected, 'Adaptador desatualizado')
-    portable = {f'{s.parent.name}/{s.name}/{p}': b for s in sources.values() for p,b in files(s).items()}
-    portable.update({f'colar/{n}.md': b for n,b in texts.items()})
+    dest = plugin / 'skills'
+    current = files(dest) if dest.exists() else {}
+    skills_changed = current != expected
+    require(build or not skills_changed, 'Adaptador desatualizado')
+
+    plugin_files = {k: v for k, v in files(plugin).items() if not k.startswith('skills/')}
+    plugin_files.update({f'skills/{k}': v for k, v in expected.items()})
+    plugin_files['INSTRUCOES.md'] = guide
+    plugin_files.update(licenses)
+    plugin_files['.claude-plugin/plugin.json'] = manifests[plugin / '.claude-plugin/plugin.json']
+
+    portable = {f'{s.parent.name}/{s.name}/{p}': b for s in sources.values() for p, b in files(s).items()}
+    portable.update({f'colar/{n}.md': b for n, b in texts.items()})
     portable['LEIAME.md'] = (readme.split('## Comece')[0] +
         '## Primeiro passo\n\nEntregue esta pasta ou o zip à sua IA e peça: '
         '“Instale o Método IA seguindo o INSTALAR.md.” Ela identifica o ambiente e indica o que fazer.\n\n'
@@ -145,14 +263,32 @@ def run(action, choice=None):
         'Em colar/ escolha apenas o módulo necessário. '
         'Para agentes compatíveis, use skills/ e fluxos/. Não envie dados privados. '
         'O utilitário de organização é opcional e exige leitura prévia de USO.md.\n').encode()
-    portable.update({'INSTRUCOES.md': guide, 'AGENTS.md': guide, 'NUCLEO.md': (ROOT / 'NUCLEO.md').read_bytes(),
-                     'INSTALAR.md': install, 'LICENSE': (ROOT / 'LICENSE').read_bytes()})
-    archive(dist / f'metodo-ia-universal-v{ver}.zip', portable, build)
-    archive(dist / f'metodo-ia-v{ver}.plugin', files(plugin), build)
-    for filename in (f'metodo-ia-universal-v{ver}.zip', f'metodo-ia-v{ver}.plugin'):
-        require(f'(dist/{filename})' in readme, filename)
+    portable.update({'INSTRUCOES.md': guide, 'AGENTS.md': guide, 'NUCLEO.md': stamped['NUCLEO.md'],
+                     'INSTALAR.md': install})
+    portable.update(licenses)
+
+    current_packages = [f'dist/metodo-ia-universal-v{ver}.zip', f'dist/metodo-ia-v{ver}.plugin']
+    for link in current_packages:
+        require(f'({link})' in readme, f'README sem o link para {link}')
     for link in re.findall(r'\]\(([^)#]+)\)', readme):
-        require('://' in link or (ROOT / link).exists(), link)
+        require('://' in link or (root / link).exists() or (build and link in current_packages), link)
+
+    archives = {}
+    for target, entries in ((dist / f'metodo-ia-universal-v{ver}.zip', portable),
+                            (dist / f'metodo-ia-v{ver}.plugin', plugin_files)):
+        if build:
+            if not published(target, entries):
+                archives[target] = entries
+        else:
+            require(target.exists(), f'{target.name} não foi montado')
+            published(target, entries)
+    if build:
+        check_sums_before = read_sums(dist)
+        for name, digest in check_sums_before.items():
+            require((dist / name).exists() and sha((dist / name).read_bytes()) == digest,
+                    f'{name} mudou depois de publicado ({SUMS}). Restaure o arquivo e publique uma nova versão.')
+        commit(root, writes, archives, (plugin, sources) if skills_changed else None, record=True)
+    check_sums(dist)
     print(f'{len(sources)} módulos, cabeçalhos, catálogo, adaptador e pacotes OK')
 
 
