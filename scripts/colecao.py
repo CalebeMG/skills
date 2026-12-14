@@ -24,7 +24,8 @@ HOOK_MATCHER = 'startup|resume|clear|compact'
 # Só estes arquivos entram nos pacotes. Um arquivo fora da lista faz a validação falhar.
 MODULE_FILES = {'organizar-computador': {'USO.md', 'organizar.py'}, 'criar-skill': {'modelo.md'}}
 PLUGIN_FILES = {'.claude-plugin/plugin.json', '.claude-plugin/icon.png', 'INSTRUCOES.md', 'README.md',
-                'agents/revisor.md', 'hooks/hooks.json'}
+                'agents/revisor.md', 'hooks/hooks.json', 'LICENSE', 'LICENSES/CC-BY-NC-SA-4.0.txt',
+                'LICENSES/PolyForm-Noncommercial-1.0.0.txt'}
 SUMS = 'SHA256SUMS'
 SPDX = 'CC-BY-NC-SA-4.0 AND PolyForm-Noncommercial-1.0.0'
 
