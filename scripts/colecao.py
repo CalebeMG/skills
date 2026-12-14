@@ -21,6 +21,10 @@ NAME_MAX, DESCRIPTION_MAX = 64, 1024  # limites da especificação Agent Skills
 # O hook é comparado com este texto, nunca executado a partir do hooks.json de uma contribuição.
 HOOK_COMMAND = 'cat "${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md"'
 HOOK_MATCHER = 'startup|resume|clear|compact'
+# Só estes arquivos entram nos pacotes. Um arquivo fora da lista faz a validação falhar.
+MODULE_FILES = {'organizar-computador': {'USO.md', 'organizar.py'}}
+PLUGIN_FILES = {'.claude-plugin/plugin.json', '.claude-plugin/icon.png', 'INSTRUCOES.md', 'README.md',
+                'agents/revisor.md', 'hooks/hooks.json'}
 SUMS = 'SHA256SUMS'
 SPDX = 'CC-BY-NC-SA-4.0 AND PolyForm-Noncommercial-1.0.0'
 
@@ -234,6 +238,10 @@ def run(action, choice=None, root=ROOT):
                 continue
             name = folder.name
             require(name not in sources, name)
+            found = set(files(folder))
+            allowed = {'SKILL.md'} | MODULE_FILES.get(name, set())
+            require(found == allowed, f'{group}/{name}: arquivos não declarados {sorted(found - allowed)} '
+                    f'ou ausentes {sorted(allowed - found)}')
             body = header(folder / 'SKILL.md')
             versions[name] = module_version(folder / 'SKILL.md')
             link = f'({group}/{name}/SKILL.md)'
@@ -317,10 +325,14 @@ def run(action, choice=None, root=ROOT):
     expected = {f'{n}/{p}': b for n, src in sources.items() for p, b in files(src).items()}
     dest = plugin / 'skills'
     current = files(dest) if dest.exists() else {}
+    stray = sorted(set(current) - set(expected))
+    require(not stray, f'plugin/skills/: arquivos fora das fontes {stray}. Mova-os antes de montar.')
     skills_changed = current != expected
     require(build or not skills_changed, 'Adaptador desatualizado')
 
     plugin_files = {k: v for k, v in files(plugin).items() if not k.startswith('skills/')}
+    require(set(plugin_files) == PLUGIN_FILES, f'plugin/: arquivos não declarados '
+            f'{sorted(set(plugin_files) - PLUGIN_FILES)} ou ausentes {sorted(PLUGIN_FILES - set(plugin_files))}')
     plugin_files.update({f'skills/{k}': v for k, v in expected.items()})
     plugin_files['INSTRUCOES.md'] = guide
     plugin_files.update(licenses)

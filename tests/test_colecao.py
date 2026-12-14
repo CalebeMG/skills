@@ -449,3 +449,46 @@ class Integrity(unittest.TestCase):
         guide = (ROOT / 'INSTRUCOES.md').read_bytes()
         self.assertEqual(run(colecao.HOOK_COMMAND), guide)
         self.assertNotEqual(run('echo "${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md"'), guide)
+
+
+class DeclaredContent(unittest.TestCase):
+    """Os pacotes levam só arquivos declarados; uma nota imprevista para a montagem."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = copy_repo(Path(tmp.name) / 'repo')
+
+    def assertBlocked(self, note, individual=True):
+        note.write_text('Nota fictícia: não deve ser publicada.\n', encoding='utf-8')
+        before = snapshot(self.root)
+        actions = [('validar', None), ('montar', None)] + ([('pacote', '--all')] if individual else [])
+        for action, choice in actions:
+            with self.subTest(action=action):
+                with self.assertRaisesRegex(ValueError, 'não declarados|fora das fontes'):
+                    colecao.run(action, choice, root=self.root)
+        self.assertEqual(before, snapshot(self.root))
+        for package in (self.root / 'dist').rglob('*'):
+            if package.suffix in ('.zip', '.plugin'):
+                with colecao.ZipFile(package) as z:
+                    self.assertFalse(any(note.name in n for n in z.namelist()), package)
+
+    def test_note_in_skill(self):
+        self.assertBlocked(self.root / 'skills/memoria-do-projeto/nota-ficticia.md')
+
+    def test_note_in_flow(self):
+        self.assertBlocked(self.root / 'fluxos/retomar/nota-ficticia.md')
+
+    def test_note_in_plugin(self):
+        # Os pacotes individuais saem das fontes, não de plugin/.
+        self.assertBlocked(self.root / 'plugin/nota-ficticia.md', individual=False)
+
+    def test_note_in_plugin_copy_is_not_deleted(self):
+        self.assertBlocked(self.root / 'plugin/skills/retomar/nota-ficticia.md', individual=False)
+        self.assertTrue((self.root / 'plugin/skills/retomar/nota-ficticia.md').exists())
+
+    def test_declared_files_still_packaged(self):
+        with colecao.ZipFile(ROOT / 'dist' / f"metodo-ia-v{(ROOT / 'VERSION').read_text().strip()}.plugin") as z:
+            names = set(z.namelist())
+        self.assertTrue({'skills/organizar-computador/organizar.py', 'skills/organizar-computador/USO.md',
+                         'hooks/hooks.json', '.claude-plugin/icon.png'} <= names)
