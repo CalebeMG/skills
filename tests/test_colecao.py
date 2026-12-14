@@ -16,6 +16,7 @@ import colecao
 
 
 class Collection(unittest.TestCase):
+
     def test_distribution(self):
         colecao.run('validar')
 
@@ -71,6 +72,35 @@ class Collection(unittest.TestCase):
                     for name, data in expected.items():
                         self.assertEqual(data, z.read(name), f'{package.name}: {name}')
 
+    def test_module_origin(self):
+        for folder in ('skills', 'fluxos'):
+            for file in (ROOT / folder).glob('*/SKILL.md'):
+                self.assertRegex(file.read_text(encoding='utf-8'),
+                                 r'(?m)^> Versão \d+\.\d+ · \d{4}-\d{2}-\d{2} · Fonte: github\.com/CalebeMG/skills')
+        with tempfile.TemporaryDirectory() as tmp:
+            src = ROOT / 'fluxos/retomar/SKILL.md'
+            broken = Path(tmp) / 'retomar/SKILL.md'
+            broken.parent.mkdir()
+            broken.write_text(src.read_text(encoding='utf-8').replace(' · Fonte: github.com/CalebeMG/skills', ''),
+                              encoding='utf-8')
+            with self.assertRaises(ValueError):
+                colecao.module_version(broken)
+
+    def test_try_now(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        nucleo = (ROOT / 'NUCLEO.md').read_text(encoding='utf-8')
+        install = (ROOT / 'INSTALAR.md').read_text(encoding='utf-8')
+        self.assertIn(nucleo.strip(), readme)
+        self.assertLess(readme.index('## Experimente agora'), readme.index('## Instalar no projeto'))
+        colecao.same_request(readme, install)
+        self.assertEqual(colecao.try_now(readme, nucleo), readme)
+        self.assertNotEqual(colecao.try_now(readme, nucleo.replace('Antes de agir', 'Antes de tudo')), readme)
+        with self.assertRaises(ValueError):
+            colecao.same_request(readme, install.replace('controlar meus gastos?', 'controlar as compras?'))
+        version = (ROOT / 'VERSION').read_text().strip()
+        with colecao.ZipFile(ROOT / 'dist' / f'metodo-ia-universal-v{version}.zip') as package:
+            self.assertIn(nucleo.strip(), package.read('LEIAME.md').decode('utf-8'))
+
     def test_portable(self):
         for folder in ('skills', 'fluxos'):
             for file in (ROOT / folder).glob('*/SKILL.md'):
@@ -83,13 +113,29 @@ class Collection(unittest.TestCase):
         self.assertLess(s.index('Pesquisar'), s.index('Especificar'))
 
     def test_scenarios(self):
-        cases = json.loads((ROOT / 'tests/cenarios.json').read_bytes())
-        self.assertEqual(set(cases), {f.parent.name for f in (ROOT/'skills').glob('*/SKILL.md')})
-        for pair in cases.values():
-            self.assertFalse(set(pair['sim']) & set(pair['nao']))
+        data = json.loads((ROOT / 'tests/cenarios.json').read_bytes())
+        skills = sorted(f.parent.name for f in (ROOT / 'skills').glob('*/SKILL.md'))
+        flows = sorted(f.parent.name for f in (ROOT / 'fluxos').glob('*/SKILL.md'))
+        colecao.scenarios(data, skills, flows)
+        self.assertEqual({c['modulo'] for c in data['casos']}, set(skills + flows))
+
+    def test_scenarios_reject(self):
+        data = json.loads((ROOT / 'tests/cenarios.json').read_bytes())
+        skills = sorted(f.parent.name for f in (ROOT / 'skills').glob('*/SKILL.md'))
+        flows = sorted(f.parent.name for f in (ROOT / 'fluxos').glob('*/SKILL.md'))
+        repeated = json.loads(json.dumps(data))
+        repeated['casos'].append(dict(repeated['casos'][0]))
+        without_flow = json.loads(json.dumps(data))
+        without_flow['casos'] = [c for c in without_flow['casos'] if c['modulo'] != 'retomar']
+        no_reference = json.loads(json.dumps(data))
+        no_reference['tarefas'][0]['referencia'] = ' '
+        for broken in (repeated, without_flow, no_reference):
+            with self.assertRaises(ValueError):
+                colecao.scenarios(broken, skills, flows)
 
 
 class Organizer(unittest.TestCase):
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -142,6 +188,7 @@ class Organizer(unittest.TestCase):
                 org.path(self.root, name)
 
     @unittest.skipIf(os.name == 'nt', 'No Windows o movimento usa rename')
+
     def test_interrupted_link(self):
         with patch.object(Path, 'unlink', side_effect=OSError):
             with self.assertRaises(OSError):
@@ -152,6 +199,7 @@ class Organizer(unittest.TestCase):
         self.assertEqual(self.a.read_bytes(), b'abc')
 
     @unittest.skipUnless(os.name == 'nt', 'Renomeação exclusiva do Windows')
+
     def test_interrupted_rename(self):
         rename = os.rename
 

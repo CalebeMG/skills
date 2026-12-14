@@ -42,6 +42,57 @@ def header(p):
     return body.strip() + '\n'
 
 
+TIPOS = ('positivo', 'negativo', 'controle-proximo', 'ambiguo', 'inedito')
+
+
+def scenarios(data, skills, flows):
+    """Confere IDs, tipos e cobertura dos casos de avaliação."""
+    cases, tasks = data['casos'], data['tarefas']
+    ids = [c['id'] for c in cases] + [t['id'] for t in tasks]
+    require(len(ids) == len(set(ids)), 'cenarios.json: ID repetido')
+    for c in cases:
+        require(re.fullmatch(r'[a-z0-9-]+-\d{2}', c['id']) and c['id'].startswith(c['modulo'] + '-'), c['id'])
+        require(c['modulo'] in skills + flows and c['tipo'] in TIPOS, c['id'])
+        require(c['pedido'].strip() and c['esperado'].strip(), c['id'])
+    for name in skills + flows:
+        mine = [c for c in cases if c['modulo'] == name]
+        pos = {c['pedido'] for c in mine if c['tipo'] == 'positivo'}
+        neg = {c['pedido'] for c in mine if c['tipo'] in ('negativo', 'controle-proximo')}
+        least = 2 if name in skills else 1
+        require(len(pos) >= least and len(neg) >= least and not pos & neg, f'cenarios.json: {name}')
+    require(set(TIPOS) == {c['tipo'] for c in cases}, 'cenarios.json: falta um tipo de caso')
+    for t in tasks:
+        require(re.fullmatch(r'T-[A-Z0-9-]+', t['id']) and t['pedido'].strip() and t['referencia'].strip()
+                and t['criterios'], t['id'])
+
+
+def module_version(p):
+    """Versão de um módulo; exige versão, data e origem na linha do cabeçalho."""
+    version = re.search(r'^> Versão (\d+\.\d+(?:\.\d+)?) · \d{4}-\d{2}-\d{2} · Fonte: \S+',
+                        header(p), re.M)
+    require(version, f'{p}: cabeçalho sem versão, data ou Fonte')
+    return version[1]
+
+
+TRY_NOW = '## Experimente agora'
+BLOCK = re.compile(r'<!-- nucleo:inicio -->\n```text\n.*?\n```\n<!-- nucleo:fim -->', re.S)
+
+
+def same_request(readme, install):
+    """O pedido de exemplo do README é o mesmo do teste do passo 5 do INSTALAR.md."""
+    request = re.search(r'^### 5\..*?^> ([^\n]+)$', install, re.M | re.S)
+    section = readme.split(TRY_NOW, 1)[-1].split('\n## ', 1)[0]
+    require(request and f'\n> {request[1]}\n' in section,
+            'O pedido de exemplo do README difere do teste do INSTALAR.md')
+
+
+def try_now(readme, nucleo):
+    """Devolve o README com a cópia exata de NUCLEO.md na seção Experimente agora."""
+    require(TRY_NOW in readme and len(BLOCK.findall(readme)) == 1, 'README sem a seção Experimente agora')
+    block = f'<!-- nucleo:inicio -->\n```text\n{nucleo.strip()}\n```\n<!-- nucleo:fim -->'
+    return BLOCK.sub(lambda _: block, readme)
+
+
 def stamp(path, ver, build):
     """Devolve o texto com a versão carimbada, sem gravar."""
     raw = path.read_bytes()
@@ -168,7 +219,7 @@ def run(action, choice=None, root=ROOT):
     header(plugin / 'agents/revisor.md')
     readme = (root / 'README.md').read_text(encoding='utf-8')
     cases = json.loads((root / 'tests/cenarios.json').read_bytes())
-    sources, texts, versions = {}, {}, {}
+    sources, texts, versions, groups = {}, {}, {}, {'skills': [], 'fluxos': []}
     for group in ('skills', 'fluxos'):
         for folder in sorted((root / group).iterdir()):
             if not folder.is_dir():
@@ -176,15 +227,13 @@ def run(action, choice=None, root=ROOT):
             name = folder.name
             require(name not in sources, name)
             body = header(folder / 'SKILL.md')
-            version = re.search(r'^> Versão (\d+\.\d+(?:\.\d+)?) ', body, re.M)
-            require(version, folder)
-            versions[name] = version[1]
+            versions[name] = module_version(folder / 'SKILL.md')
             link = f'({group}/{name}/SKILL.md)'
             require(link in readme, link)
-            if group == 'skills':
-                require(all(len(cases[name][key]) >= 2 for key in ('sim', 'nao')), name)
+            groups[group].append(name)
             sources[name] = folder
             texts[name] = body.encode()
+    scenarios(cases, groups['skills'], groups['fluxos'])
     licenses = {'LICENSE': (root / 'LICENSE').read_bytes()}
     licenses.update({f'LICENSES/{k}': v for k, v in files(root / 'LICENSES').items()})
     require(len(licenses) == 3 and all(v.strip() for v in licenses.values()), 'LICENSE e LICENSES/ incompletos')
@@ -225,9 +274,15 @@ def run(action, choice=None, root=ROOT):
         if stamped[name] != (root / name).read_bytes():
             writes[root / name] = stamped[name]
     nucleo = stamped['NUCLEO.md'].decode('utf-8')
+    fresh = try_now(readme, nucleo)
+    if fresh != readme:
+        require(build, 'README: o texto de Experimente agora difere de NUCLEO.md')
+        writes[root / 'README.md'] = fresh.encode('utf-8')
+        readme = fresh
     require(len(nucleo.strip()) <= NUCLEO_MAX, f'NUCLEO.md passa de {NUCLEO_MAX} caracteres')
     install = (root / 'INSTALAR.md').read_bytes()
     require(install.strip(), 'INSTALAR.md vazio')
+    same_request(readme, install.decode('utf-8'))
     hooks = json.loads((plugin / 'hooks/hooks.json').read_bytes())
     command = hooks['hooks']['SessionStart'][0]['hooks'][0]['command']
     require('${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md' in command, 'Hook não carrega o guia')
@@ -256,10 +311,10 @@ def run(action, choice=None, root=ROOT):
 
     portable = {f'{s.parent.name}/{s.name}/{p}': b for s in sources.values() for p, b in files(s).items()}
     portable.update({f'colar/{n}.md': b for n, b in texts.items()})
-    portable['LEIAME.md'] = (readme.split('## Comece')[0] +
-        '## Primeiro passo\n\nEntregue esta pasta ou o zip à sua IA e peça: '
+    head, rest = readme.split(TRY_NOW, 1)
+    portable['LEIAME.md'] = (head + TRY_NOW + rest.split('\n## ', 1)[0].rstrip('\n') + '\n\n'
+        '## Instalar\n\nPara o método valer sempre, entregue esta pasta ou o zip à sua IA e peça: '
         '“Instale o Método IA seguindo o INSTALAR.md.” Ela identifica o ambiente e indica o que fazer.\n\n'
-        '## Uso sem instalação\n\nCole INSTRUCOES.md e seu pedido. Se o campo de instruções for curto, use NUCLEO.md. '
         'Em colar/ escolha apenas o módulo necessário. '
         'Para agentes compatíveis, use skills/ e fluxos/. Não envie dados privados. '
         'O utilitário de organização é opcional e exige leitura prévia de USO.md.\n').encode()

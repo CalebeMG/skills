@@ -6,7 +6,7 @@ description: >-
 
 # Organizar pasta
 
-> Versão 3.0 · 2026-12-13
+> Versão 3.1 · 2026-12-14 · Fonte: github.com/CalebeMG/skills
 
 Este fluxo só encadeia skills. As regras ficam nelas e não se repetem aqui. Se uma skill citada não estiver disponível, diga isso e peça o texto dela antes de seguir.
 
