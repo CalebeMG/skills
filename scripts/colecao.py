@@ -74,6 +74,25 @@ def module_version(p):
     return version[1]
 
 
+TRY_NOW = '## Experimente agora'
+BLOCK = re.compile(r'<!-- nucleo:inicio -->\n```text\n.*?\n```\n<!-- nucleo:fim -->', re.S)
+
+
+def same_request(readme, install):
+    """O pedido de exemplo do README é o mesmo do teste do passo 5 do INSTALAR.md."""
+    request = re.search(r'^### 5\..*?^> ([^\n]+)$', install, re.M | re.S)
+    section = readme.split(TRY_NOW, 1)[-1].split('\n## ', 1)[0]
+    require(request and f'\n> {request[1]}\n' in section,
+            'O pedido de exemplo do README difere do teste do INSTALAR.md')
+
+
+def try_now(readme, nucleo):
+    """Devolve o README com a cópia exata de NUCLEO.md na seção Experimente agora."""
+    require(TRY_NOW in readme and len(BLOCK.findall(readme)) == 1, 'README sem a seção Experimente agora')
+    block = f'<!-- nucleo:inicio -->\n```text\n{nucleo.strip()}\n```\n<!-- nucleo:fim -->'
+    return BLOCK.sub(lambda _: block, readme)
+
+
 def stamp(path, ver, build):
     """Devolve o texto com a versão carimbada, sem gravar."""
     raw = path.read_bytes()
@@ -255,9 +274,15 @@ def run(action, choice=None, root=ROOT):
         if stamped[name] != (root / name).read_bytes():
             writes[root / name] = stamped[name]
     nucleo = stamped['NUCLEO.md'].decode('utf-8')
+    fresh = try_now(readme, nucleo)
+    if fresh != readme:
+        require(build, 'README: o texto de Experimente agora difere de NUCLEO.md')
+        writes[root / 'README.md'] = fresh.encode('utf-8')
+        readme = fresh
     require(len(nucleo.strip()) <= NUCLEO_MAX, f'NUCLEO.md passa de {NUCLEO_MAX} caracteres')
     install = (root / 'INSTALAR.md').read_bytes()
     require(install.strip(), 'INSTALAR.md vazio')
+    same_request(readme, install.decode('utf-8'))
     hooks = json.loads((plugin / 'hooks/hooks.json').read_bytes())
     command = hooks['hooks']['SessionStart'][0]['hooks'][0]['command']
     require('${CLAUDE_PLUGIN_ROOT}/INSTRUCOES.md' in command, 'Hook não carrega o guia')
@@ -286,10 +311,10 @@ def run(action, choice=None, root=ROOT):
 
     portable = {f'{s.parent.name}/{s.name}/{p}': b for s in sources.values() for p, b in files(s).items()}
     portable.update({f'colar/{n}.md': b for n, b in texts.items()})
-    portable['LEIAME.md'] = (readme.split('## Comece')[0] +
-        '## Primeiro passo\n\nEntregue esta pasta ou o zip à sua IA e peça: '
+    head, rest = readme.split(TRY_NOW, 1)
+    portable['LEIAME.md'] = (head + TRY_NOW + rest.split('\n## ', 1)[0].rstrip('\n') + '\n\n'
+        '## Instalar\n\nPara o método valer sempre, entregue esta pasta ou o zip à sua IA e peça: '
         '“Instale o Método IA seguindo o INSTALAR.md.” Ela identifica o ambiente e indica o que fazer.\n\n'
-        '## Uso sem instalação\n\nCole INSTRUCOES.md e seu pedido. Se o campo de instruções for curto, use NUCLEO.md. '
         'Em colar/ escolha apenas o módulo necessário. '
         'Para agentes compatíveis, use skills/ e fluxos/. Não envie dados privados. '
         'O utilitário de organização é opcional e exige leitura prévia de USO.md.\n').encode()

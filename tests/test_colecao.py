@@ -16,6 +16,7 @@ import colecao
 
 
 class Collection(unittest.TestCase):
+
     def test_distribution(self):
         colecao.run('validar')
 
@@ -85,6 +86,21 @@ class Collection(unittest.TestCase):
             with self.assertRaises(ValueError):
                 colecao.module_version(broken)
 
+    def test_try_now(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        nucleo = (ROOT / 'NUCLEO.md').read_text(encoding='utf-8')
+        install = (ROOT / 'INSTALAR.md').read_text(encoding='utf-8')
+        self.assertIn(nucleo.strip(), readme)
+        self.assertLess(readme.index('## Experimente agora'), readme.index('## Instalar no projeto'))
+        colecao.same_request(readme, install)
+        self.assertEqual(colecao.try_now(readme, nucleo), readme)
+        self.assertNotEqual(colecao.try_now(readme, nucleo.replace('Antes de agir', 'Antes de tudo')), readme)
+        with self.assertRaises(ValueError):
+            colecao.same_request(readme, install.replace('controlar meus gastos?', 'controlar as compras?'))
+        version = (ROOT / 'VERSION').read_text().strip()
+        with colecao.ZipFile(ROOT / 'dist' / f'metodo-ia-universal-v{version}.zip') as package:
+            self.assertIn(nucleo.strip(), package.read('LEIAME.md').decode('utf-8'))
+
     def test_portable(self):
         for folder in ('skills', 'fluxos'):
             for file in (ROOT / folder).glob('*/SKILL.md'):
@@ -119,6 +135,7 @@ class Collection(unittest.TestCase):
 
 
 class Organizer(unittest.TestCase):
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -171,6 +188,7 @@ class Organizer(unittest.TestCase):
                 org.path(self.root, name)
 
     @unittest.skipIf(os.name == 'nt', 'No Windows o movimento usa rename')
+
     def test_interrupted_link(self):
         with patch.object(Path, 'unlink', side_effect=OSError):
             with self.assertRaises(OSError):
@@ -181,6 +199,7 @@ class Organizer(unittest.TestCase):
         self.assertEqual(self.a.read_bytes(), b'abc')
 
     @unittest.skipUnless(os.name == 'nt', 'Renomeação exclusiva do Windows')
+
     def test_interrupted_rename(self):
         rename = os.rename
 
