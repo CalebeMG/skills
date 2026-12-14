@@ -1,12 +1,12 @@
 ---
 name: licoes-aprendidas
 description: >-
-  Use no fim de uma etapa, de um projeto ou de uma sessão longa, ou quando o usuário corrigir a IA ou pedir uma retrospectiva: registra o que funcionou e o que não funcionou e propõe melhorias nas skills e instruções, que só entram com aprovação.
+  Use no fim de uma etapa, de um projeto ou de uma sessão longa, ou quando o usuário corrigir a IA ou pedir uma retrospectiva: registra o que funcionou e o que não funcionou e propõe melhorias nas skills e instruções, que só entram com aprovação. Não acrescente retrospectiva a uma resposta de formato exato.
 ---
 
 # Lições aprendidas
 
-> Versão 2.2 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada nas skills de self-improvement
+> Versão 2.3 · 2026-12-14 · Fonte: github.com/CalebeMG/skills · Inspirada nas skills de self-improvement
 
 ## 1. Retrospectiva curta
 
