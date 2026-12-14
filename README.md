@@ -76,6 +76,7 @@ Para publicar uma versão, ajuste `VERSION` e os links dos pacotes neste README 
 ## 🔒 Boas práticas
 
 - Não coloque senhas, tokens nem dados pessoais nas skills: este repositório é público.
+- Memória de desenvolvimento, respostas de testes e registros privados ficam fora deste repositório. A montagem só empacota os arquivos declarados em `scripts/colecao.py` e para se encontrar outro.
 - Mantenha cada skill focada em **um tipo de tarefa**.
 - Prefira instruções claras e concretas a textos longos e genéricos.
 
