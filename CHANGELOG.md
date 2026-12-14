@@ -1,5 +1,9 @@
 # Histórico
 
+## Próxima versão (em integração)
+
+- `INSTALAR.md` preserva as instruções que a pessoa já tem: o método entra sempre como um bloco com marcadores de início e fim (também em arquivo novo e em campos de apps), uma nova instalação atualiza o bloco existente em vez de duplicar, um campo cheio não tem texto da pessoa cortado, e desfazer remove só o bloco. Motivo: na 1.5.3 um `AGENTS.md` novo era copiado sem marcadores, o que impedia a atualização seletiva, e o passo de desfazer mandava limpar o campo inteiro de instruções. Teste estrutural em `tests/test_colecao.py` (`test_install_preserves_existing_text`); a instalação real em pasta isolada (arquivo novo, arquivo com conteúdo, repetir, atualizar um bloco 1.5.3 e desfazer) ainda não foi testada. Controle: a frase do app e a pergunta de versão do passo 5.
+
 ## 1.5.3
 
 - `INSTALAR.md` avisa que uma cópia do guia (`AGENTS.md`, `CLAUDE.md` ou texto colado) não se atualiza sozinha: antes de instalar, a IA procura um guia já presente e propõe retirá-lo quando o plugin for entregar o guia, e no teste de versão trata duas versões citadas como sinal de cópia antiga. Motivo: depois do merge da 1.5.2, o plugin se atualizou sozinho, mas numa pasta com `AGENTS.md` 1.5.1 a IA tratou a versão antiga como a do projeto (tests/resultados.md). Sem mudança no guia, nas skills ou nos fluxos.

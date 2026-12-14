@@ -46,6 +46,15 @@ class Collection(unittest.TestCase):
                 self.assertEqual((ROOT / name).read_bytes(), package.read(name))
             self.assertIn('INSTALAR.md', package.read('LEIAME.md').decode('utf-8'))
 
+    def test_install_preserves_existing_text(self):
+        text = (ROOT / 'INSTALAR.md').read_text(encoding='utf-8')
+        for rule in ('<!-- metodo-ia:inicio X.Y.Z -->', '<!-- metodo-ia:fim -->', 'nunca acrescente um segundo bloco',
+                     'não corte nada da pessoa', 'Nunca limpe o campo', '# Método IA (versão curta)'):
+            self.assertIn(rule, text)
+        for old in ('limpar o campo de instruções', 'copie o do pacote para a raiz'):
+            self.assertNotIn(old, text)
+        self.assertTrue((ROOT / 'NUCLEO.md').read_text(encoding='utf-8').startswith('# Método IA (versão curta)\n'))
+
     def test_portable(self):
         for folder in ('skills', 'fluxos'):
             for file in (ROOT / folder).glob('*/SKILL.md'):
