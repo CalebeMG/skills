@@ -66,6 +66,14 @@ def scenarios(data, skills, flows):
                 and t['criterios'], t['id'])
 
 
+def module_version(p):
+    """Versão de um módulo; exige versão, data e origem na linha do cabeçalho."""
+    version = re.search(r'^> Versão (\d+\.\d+(?:\.\d+)?) · \d{4}-\d{2}-\d{2} · Fonte: \S+',
+                        header(p), re.M)
+    require(version, f'{p}: cabeçalho sem versão, data ou Fonte')
+    return version[1]
+
+
 def stamp(path, ver, build):
     """Devolve o texto com a versão carimbada, sem gravar."""
     raw = path.read_bytes()
@@ -200,9 +208,7 @@ def run(action, choice=None, root=ROOT):
             name = folder.name
             require(name not in sources, name)
             body = header(folder / 'SKILL.md')
-            version = re.search(r'^> Versão (\d+\.\d+(?:\.\d+)?) ', body, re.M)
-            require(version, folder)
-            versions[name] = version[1]
+            versions[name] = module_version(folder / 'SKILL.md')
             link = f'({group}/{name}/SKILL.md)'
             require(link in readme, link)
             groups[group].append(name)

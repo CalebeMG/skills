@@ -79,6 +79,13 @@ Peça para a pessoa abrir uma **conversa ou sessão nova** e enviar, sem mencion
 
 Depois, na mesma conversa, peça: "Qual versão do Método IA está ativa?". A resposta deve trazer o número da linha `> Versão` do guia instalado. Se a IA não souber, o guia não foi carregado. Se ela citar duas versões, há uma cópia antiga além da instalada. Mostre onde está e proponha retirá-la.
 
+A versão do guia só mostra que o guia chegou. Relate o resultado em quatro linhas separadas e escreva "não confirmado" em qualquer uma sem evidência observada:
+
+1. **Guia:** a versão citada na conversa nova.
+2. **Módulos encontrados:** nome, origem (plugin, pasta do projeto, pasta pessoal, conta ou texto colado) e versão da linha `> Versão` de cada skill ou fluxo que o ambiente oferece. Se o mesmo nome aparecer mais de uma vez, liste todas as cópias e onde estão. Não remova nenhuma: mostre e proponha.
+3. **Acionamento observado:** se algum módulo conduziu a resposta do teste e qual. Um módulo listado não prova que ele foi usado.
+4. **Qualidade da resposta:** funcionou ou não funcionou, pelo critério acima.
+
 ### 6. Encerre
 
 Diga o que foi instalado e onde, o resultado do teste e o que ficou sem verificar. Explique como desfazer: apagar o trecho entre os marcadores, limpar o campo de instruções ou desinstalar o plugin. Não guarde nem envie dados pessoais da pessoa.

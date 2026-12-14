@@ -71,6 +71,20 @@ class Collection(unittest.TestCase):
                     for name, data in expected.items():
                         self.assertEqual(data, z.read(name), f'{package.name}: {name}')
 
+    def test_module_origin(self):
+        for folder in ('skills', 'fluxos'):
+            for file in (ROOT / folder).glob('*/SKILL.md'):
+                self.assertRegex(file.read_text(encoding='utf-8'),
+                                 r'(?m)^> Versão \d+\.\d+ · \d{4}-\d{2}-\d{2} · Fonte: github\.com/CalebeMG/skills')
+        with tempfile.TemporaryDirectory() as tmp:
+            src = ROOT / 'fluxos/retomar/SKILL.md'
+            broken = Path(tmp) / 'retomar/SKILL.md'
+            broken.parent.mkdir()
+            broken.write_text(src.read_text(encoding='utf-8').replace(' · Fonte: github.com/CalebeMG/skills', ''),
+                              encoding='utf-8')
+            with self.assertRaises(ValueError):
+                colecao.module_version(broken)
+
     def test_portable(self):
         for folder in ('skills', 'fluxos'):
             for file in (ROOT / folder).glob('*/SKILL.md'):
