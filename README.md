@@ -10,11 +10,11 @@ Cada instrução pode ser usada como texto comum. A execução depende dos recur
 
 ## Comece em qualquer IA
 
-**O jeito mais simples:** baixe o [pacote universal](dist/metodo-ia-universal-v1.5.3.zip), entregue-o à sua IA e peça “Instale o Método IA seguindo o INSTALAR.md.” A IA identifica o ambiente e diz o que fazer, em geral um único passo. Depois disso, converse normalmente: não é preciso citar o método nem as skills.
+**O jeito mais simples:** baixe o [pacote universal](dist/metodo-ia-universal-v1.5.4.zip), entregue-o à sua IA e peça “Instale o Método IA seguindo o INSTALAR.md.” A IA identifica o ambiente e diz o que fazer, em geral um único passo. Depois disso, converse normalmente: não é preciso citar o método nem as skills.
 
 | Onde você usa | O que fica ativo sozinho |
 |---|---|
-| Claude Code com o [plugin](plugin/README.md) ([arquivo .plugin](dist/metodo-ia-v1.5.3.plugin)) | O guia é carregado no início de cada sessão por um hook, e as skills ficam disponíveis. |
+| Claude Code com o [plugin](plugin/README.md) ([arquivo .plugin](dist/metodo-ia-v1.5.4.plugin)) | O guia é carregado no início de cada sessão por um hook, e as skills ficam disponíveis. |
 | Codex, Copilot, Cursor e outros agentes que leem `AGENTS.md` | O `AGENTS.md` do pacote, copiado para a raiz do projeto. |
 | Apps de chat (Claude, ChatGPT, Gemini) | O texto colado uma vez nas instruções do projeto ou nas instruções personalizadas. Se o campo for curto, use `NUCLEO.md`. |
 
@@ -83,4 +83,4 @@ Para publicar uma versão, ajuste `VERSION` e os links dos pacotes neste README 
 
 ## 📄 Licença
 
-[CC BY-NC-SA 4.0](LICENSE): use, compartilhe e adapte à vontade, **sem fins comerciais**, dando o crédito e mantendo a mesma licença nas adaptações. Uso comercial só com autorização.
+Duas licenças, ambas **sem fins comerciais** ([LICENSE](LICENSE)). O conteúdo (guias, skills, fluxos e documentação) usa a [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt): use, compartilhe e adapte, dando o crédito e mantendo a mesma licença nas adaptações. O código (arquivos `.py` e `.sh`, workflows e o hook do plugin) usa a [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.txt). Uso comercial só com autorização. As versões anteriores à 1.5.4 saíram só sob a CC BY-NC-SA 4.0.

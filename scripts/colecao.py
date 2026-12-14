@@ -18,6 +18,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 NUCLEO_MAX = 1500
 SUMS = 'SHA256SUMS'
+SPDX = 'CC-BY-NC-SA-4.0 AND PolyForm-Noncommercial-1.0.0'
 
 
 def require(ok, msg):
@@ -125,6 +126,7 @@ def commit(root, texts, archives, skills_tree, record=False):
             shutil.move(str(tmp), str(target))
     for path, data in texts.items():
         if not path.exists() or path.read_bytes() != data:
+            path.parent.mkdir(exist_ok=True, parents=True)
             path.write_bytes(data)
     if skills_tree is not None:
         plugin, sources = skills_tree
@@ -183,7 +185,9 @@ def run(action, choice=None, root=ROOT):
                 require(all(len(cases[name][key]) >= 2 for key in ('sim', 'nao')), name)
             sources[name] = folder
             texts[name] = body.encode()
-    license_text = (root / 'LICENSE').read_bytes()
+    licenses = {'LICENSE': (root / 'LICENSE').read_bytes()}
+    licenses.update({f'LICENSES/{k}': v for k, v in files(root / 'LICENSES').items()})
+    require(len(licenses) == 3 and all(v.strip() for v in licenses.values()), 'LICENSE e LICENSES/ incompletos')
 
     if action == 'pacote':
         names = list(sources) if choice == '--all' else [choice]
@@ -193,7 +197,7 @@ def run(action, choice=None, root=ROOT):
         for name in names:
             entries = {f'{name}/{f}': b for f, b in files(sources[name]).items()}
             entries['colar.md'] = texts[name]
-            entries['LICENSE'] = license_text
+            entries.update(licenses)
             target = dist / 'individuais' / f'{name}-v{versions[name]}.zip'
             if not published(target, entries):
                 archives[target] = entries
@@ -208,6 +212,7 @@ def run(action, choice=None, root=ROOT):
         entry = data if manifest.name == 'plugin.json' else data['plugins'][0]
         if manifest.name == 'marketplace.json':
             require(entry['source'] == './plugin', manifest)
+        require(entry.get('license') == SPDX, f'{manifest.name}: licença diferente de {SPDX}')
         if build and entry['version'] != ver:
             entry['version'] = ver
             raw = (json.dumps(data, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
@@ -230,12 +235,13 @@ def run(action, choice=None, root=ROOT):
     require(guide.strip(), 'Guia vazio')
     generated = {plugin / 'INSTRUCOES.md': guide,
                  root / 'extras/memoria-do-projeto/colar-nas-instrucoes.md': texts['memoria-do-projeto']}
+    generated.update({plugin / name: data for name, data in licenses.items()})
     for file, data in generated.items():
         if build:
             if not file.exists() or file.read_bytes() != data:
                 writes[file] = data
         else:
-            require(file.read_bytes() == data, file)
+            require(file.exists() and file.read_bytes() == data, f'{file.relative_to(root)} desatualizado: rode montar')
     expected = {f'{n}/{p}': b for n, src in sources.items() for p, b in files(src).items()}
     dest = plugin / 'skills'
     current = files(dest) if dest.exists() else {}
@@ -245,6 +251,7 @@ def run(action, choice=None, root=ROOT):
     plugin_files = {k: v for k, v in files(plugin).items() if not k.startswith('skills/')}
     plugin_files.update({f'skills/{k}': v for k, v in expected.items()})
     plugin_files['INSTRUCOES.md'] = guide
+    plugin_files.update(licenses)
     plugin_files['.claude-plugin/plugin.json'] = manifests[plugin / '.claude-plugin/plugin.json']
 
     portable = {f'{s.parent.name}/{s.name}/{p}': b for s in sources.values() for p, b in files(s).items()}
@@ -257,7 +264,8 @@ def run(action, choice=None, root=ROOT):
         'Para agentes compatíveis, use skills/ e fluxos/. Não envie dados privados. '
         'O utilitário de organização é opcional e exige leitura prévia de USO.md.\n').encode()
     portable.update({'INSTRUCOES.md': guide, 'AGENTS.md': guide, 'NUCLEO.md': stamped['NUCLEO.md'],
-                     'INSTALAR.md': install, 'LICENSE': license_text})
+                     'INSTALAR.md': install})
+    portable.update(licenses)
 
     current_packages = [f'dist/metodo-ia-universal-v{ver}.zip', f'dist/metodo-ia-v{ver}.plugin']
     for link in current_packages:

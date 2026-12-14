@@ -1,12 +1,12 @@
 {
   "name": "metodo-ia",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "description": "Método completo para trabalhar com IA: coordenar e diagnosticar, pesquisar referências, especificar (SDD), organizar pastas (PARA), manter memória entre sessões, revisar com evidência e aprender com cada projeto.",
   "author": {
     "name": "CalebeMG"
   },
   "repository": "https://github.com/CalebeMG/skills",
-  "license": "CC-BY-NC-SA-4.0",
+  "license": "CC-BY-NC-SA-4.0 AND PolyForm-Noncommercial-1.0.0",
   "keywords": [
     "sdd",
     "spec-driven-development",
