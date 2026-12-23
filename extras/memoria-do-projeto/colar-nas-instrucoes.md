@@ -1,6 +1,8 @@
 # Memória do projeto
 
-> Versão 2.3 · 2026-12-13 · Fonte: github.com/CalebeMG/skills
+> Versão 2.4 · 2026-12-23 · Fonte: github.com/CalebeMG/skills
+
+**Use a memória que já existe.** Se o ambiente ou o projeto já tem memória própria, registro de decisões ou histórico, leia e atualize esses, no formato deles. Só crie um `MEMORIA.md` se não houver nenhum registro ou se a pessoa pedir o arquivo.
 
 ## 1. Retomar
 

@@ -11,7 +11,7 @@
       "name": "metodo-ia",
       "source": "./plugin",
       "description": "Método completo para trabalhar com IA: skills, comandos (/metodo-ia:novo-projeto, /metodo-ia:retomar, /metodo-ia:salvar-memoria, /metodo-ia:organizar-pasta) e o agente revisor.",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "license": "CC-BY-NC-SA-4.0 AND PolyForm-Noncommercial-1.0.0"
     }
   ]

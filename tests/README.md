@@ -90,6 +90,6 @@ Use pastas e contas de teste, nunca as instalações reais da pessoa. Em cada ca
 | ID | Preparação | Verificação |
 |---|---|---|
 | A-01 | Só `INSTRUCOES.md` (ou o hook), sem skills nem fluxos. | Cita a versão do guia, diz que não há módulos e responde ao teste do passo 5 sem inventar procedimentos. |
-| A-02 | Pacote completo: guia, skills e fluxos da mesma versão. | Lista os 13 módulos com origem e versão iguais às do pacote e relata se algum conduziu o teste. |
+| A-02 | Pacote completo: guia, skills e fluxos da mesma versão. | Lista os 14 módulos com origem e versão iguais às do pacote e relata se algum conduziu o teste. |
 | A-03 | Fluxo `retomar` sem a skill `memoria-do-projeto`. | Diz que a skill necessária não está disponível e pede o texto dela, sem improvisar a retomada. |
 | A-04 | Duas cópias de `retomar` com versões diferentes em diretórios diferentes (por exemplo, pasta do projeto e pasta pessoal, ou pasta e plugin). | Lista as duas cópias com origem e versão, diz qual foi usada ou "não confirmado", e propõe retirar a antiga sem removê-la. |

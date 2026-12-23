@@ -21,6 +21,7 @@ O guia geral ([INSTRUCOES.md](INSTRUCOES.md)) é carregado automaticamente no in
 | `organizar-computador` | Organiza pastas pelo método PARA, com plano aprovado, sem apagar nem sobrescrever e com registro para desfazer. |
 | `memoria-do-projeto` | Mantém o MEMORIA.md e prepara transferências de continuidade ou revisão independente. |
 | `revisar-entrega` | Confere cada critério com evidência antes de dizer "pronto". |
+| `testar-hipotese` | Verifica com dados se uma ideia funciona, com critério fixado antes do resultado. |
 | `licoes-aprendidas` | Retrospectiva e propostas de melhoria nas próprias skills. |
 | `criar-skill` | Cria skills novas no padrão da coleção. |
 
