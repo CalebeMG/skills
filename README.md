@@ -26,7 +26,7 @@ Numa conversa nova, o método não continua ativo: cole o texto de novo ou insta
 ```text
 # Método IA (versão curta)
 
-> Versão 1.7.0 · Se perguntarem a versão ativa, responda com este número.
+> Versão 1.8.0 · Se perguntarem a versão ativa, responda com este número.
 
 Antes de agir, identifique o pedido. "Valeria a pena criar um app?" pede avaliação: discuta sem iniciar o projeto. Sugestão ou anexo não autoriza mudanças. Se faltar o pedido, pergunte. Respeite autorizações dadas e o escopo de cada etapa.
 
@@ -42,11 +42,11 @@ Se houver INSTRUCOES.md, essa versão completa prevalece.
 
 ## Instalar no projeto
 
-Para o método valer sempre, sem colar a cada conversa: baixe o [pacote universal](dist/metodo-ia-universal-v1.7.0.zip), entregue-o à sua IA e peça “Instale o Método IA seguindo o INSTALAR.md.” A IA identifica o ambiente, mostra o plano, pede seu OK e testa no fim. Depois disso, converse normalmente: não é preciso citar o método nem as skills.
+Para o método valer sempre, sem colar a cada conversa: baixe o [pacote universal](dist/metodo-ia-universal-v1.8.0.zip), entregue-o à sua IA e peça “Instale o Método IA seguindo o INSTALAR.md.” A IA identifica o ambiente, mostra o plano, pede seu OK e testa no fim. Depois disso, converse normalmente: não é preciso citar o método nem as skills.
 
 | Onde você usa | O que fica ativo sozinho |
 |---|---|
-| Claude Code com o [plugin](plugin/README.md) ([arquivo .plugin](dist/metodo-ia-v1.7.0.plugin)) | O guia é carregado no início de cada sessão por um hook, e as skills ficam disponíveis. |
+| Claude Code com o [plugin](plugin/README.md) ([arquivo .plugin](dist/metodo-ia-v1.8.0.plugin)) | O guia é carregado no início de cada sessão por um hook, e as skills ficam disponíveis. |
 | Codex, Copilot, Cursor e outros agentes que leem `AGENTS.md` | O `AGENTS.md` do pacote, copiado para a raiz do projeto. |
 | Apps de chat (Claude, ChatGPT, Gemini) | O texto colado uma vez nas instruções do projeto ou nas instruções personalizadas. Se o campo for curto, use `NUCLEO.md`. |
 
@@ -77,6 +77,7 @@ O guia substitui a antiga skill `coordenar-trabalho`. Se usava essa skill isolad
 | [**projeto-sdd**](skills/projeto-sdd/SKILL.md) | Organização | Organiza objetivos e tarefas conforme o tamanho do projeto. |
 | [**organizar-computador**](skills/organizar-computador/SKILL.md) | Organização | Planeja pelo método PARA e permite simular, mover e desfazer com registro local e aprovação. |
 | [**revisar-entrega**](skills/revisar-entrega/SKILL.md) | Qualidade | Confere critérios com evidências e sinaliza o que ficou sem verificação. |
+| [**testar-hipotese**](skills/testar-hipotese/SKILL.md) | Qualidade | Fixa o critério antes do resultado, compara com uma alternativa simples e aceita "não" como resposta. |
 | [**licoes-aprendidas**](skills/licoes-aprendidas/SKILL.md) | Qualidade | Retrospectiva no fim de etapas e projetos: registra o que funcionou e o que não funcionou e propõe melhorias nas skills, que só entram com aprovação. |
 | [**criar-skill**](skills/criar-skill/SKILL.md) | Meta | Cria e testa instruções portáteis. |
 | [**diagnosticar-problema**](skills/diagnosticar-problema/SKILL.md) | Qualidade | Investiga causas e verifica regressões. |

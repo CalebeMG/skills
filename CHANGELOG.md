@@ -1,5 +1,11 @@
 # Histórico
 
+## 1.8.0
+
+- Skill nova `testar-hipotese` 1.0: verifica com dados se uma ideia, um modelo ou uma regra funciona. Fixa pergunta, critério, comparação simples e dados separados antes do resultado, registra todas as tentativas, tenta derrubar o achado e aceita "não" ou "inconclusivo". Motivo: nenhuma skill cobria a avaliação de uma hipótese; `revisar-entrega` confere critérios que já existem e `diagnosticar-problema` parte de uma falha. Casos `testar-hipotese-01` e `-02`; controles `testar-hipotese-03` e `-04`. Ainda não testada com modelos.
+- `memoria-do-projeto` 2.4 usa a memória, o registro de decisões ou o histórico que o projeto já tem, em vez de criar um `MEMORIA.md` paralelo. Motivo: em ambientes com memória própria, a mesma decisão ficava em dois lugares. Caso `memoria-do-projeto-07`; controle `memoria-do-projeto-01`. Ainda não testada com modelos.
+- `revisar-entrega` 2.3 traz a evidência que vale para modelos, previsões e simulações: dados não usados no ajuste, critério escrito antes e comparação com uma alternativa simples. Motivo: a tabela não cobria esse tipo de entrega, e um bom resultado no histórico podia passar como prova. Caso `revisar-entrega-06`; controle `revisar-entrega-01`. Ainda não testada com modelos.
+
 ## 1.7.0
 
 - Escopo, comandos e atualização por cliente no `INSTALAR.md` e no README do plugin: três escopos (só você neste projeto, todos que usam o projeto, todos os seus projetos); no Claude Code, `--scope local` e `--scope project`, já que `/plugin install metodo-ia@calebemg-skills` instala direto em todos os projetos; como ligar a atualização automática do marketplace, que vem desligada, ou atualizar com `claude plugin update`; comandos com o prefixo do plugin (`/metodo-ia:retomar`); no Codex, o `AGENTS.override.md`, o limite de 32 KiB e a chamada `$nome`. Fontes: documentação do Claude Code (Install and manage plugins) e do Codex (AGENTS.md e Skills), consultadas em 14/12/2026. Motivo: o INSTALAR preferia "só este projeto", mas o comando dado instalava para todos, e o README listava `/retomar`, que não existe com plugin. Teste estrutural `test_install_scope_and_commands`; a instalação por escopo em ambiente isolado ainda não foi testada.

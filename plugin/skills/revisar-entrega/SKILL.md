@@ -6,7 +6,7 @@ description: >-
 
 # Revisar a entrega
 
-> Versão 2.2 · 2026-12-12 · Fonte: github.com/CalebeMG/skills · Inspirada em verification-before-completion (obra/superpowers)
+> Versão 2.3 · 2026-12-23 · Fonte: github.com/CalebeMG/skills · Inspirada em verification-before-completion (obra/superpowers)
 
 ## 1. Delimite a revisão
 
@@ -28,6 +28,7 @@ Exemplos de evidência, por tipo de trabalho:
 | Código | saída do teste ou do build rodado agora, com o número de testes que passaram | "deve funcionar", "o código parece certo" |
 | Documento | a seção ou página que atende o critério, citada | "está tudo no documento" |
 | Planilha ou conta | o valor recalculado e conferido | "a fórmula está certa" |
+| Modelo, previsão ou simulação | o resultado em dados não usados para ajustar, contra o critério escrito antes e uma alternativa simples | "acertou no histórico" |
 | Vídeo ou design | o trecho, a tela ou o quadro que mostra o critério | "ficou bom" |
 | Organização de pastas | a listagem da pasta depois da mudança e o registro | "movi tudo" |
 | Eletrônica ou hardware | a medição, o log ou a foto do teste | "liguei e funcionou" |
